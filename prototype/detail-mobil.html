@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Unit | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main id="main">
+    <!-- 1. Full-Bleed Atmospheric Vehicle Stage (Polestar / Porsche inspired) -->
+    <section class="vdp-hero" id="vdp-hero"></section>
+
+    <!-- 2. Interactive Trim / Variant Selector Cards -->
+    <section class="section section-white" id="vdp-variants-sec">
+      <div class="container">
+        <div class="section-flex-head">
+          <div>
+            <span class="eyebrow">Konfigurasi Awal</span>
+            <h2 class="section-title vw-heading" data-heading-reveal>Pilih <strong>Varian</strong></h2>
+          </div>
+          <span class="vdp-var-hint" id="variant-count-label"></span>
+        </div>
+        <div class="trim-cards-grid" id="detail-variants" role="radiogroup" aria-label="Pilih varian unit"></div>
+      </div>
+    </section>
+
+    <!-- 3. Dark Architectural Blueprint & Specs Matrix -->
+    <section class="section section-dark-stage" id="vdp-specs-sec">
+      <div class="container">
+        <div class="section-flex-head">
+          <div>
+            <span class="eyebrow eyebrow-on-dark">Spesifikasi Teknis</span>
+            <h2 class="section-title title-light vw-heading" data-heading-reveal>Dimensi &amp; <strong>Performa</strong></h2>
+          </div>
+          <a href="tel:09113682299" class="btn btn-outline-light btn-sm">Telepon (0911) 3682299</a>
+        </div>
+        <div class="vdp-blueprint-grid" id="vdp-blueprint"></div>
+      </div>
+    </section>
+
+    <!-- 4. Related Models (VW Horizon-Break) -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-flex-head">
+          <h2 class="section-title vw-heading" data-heading-reveal>Model <strong>Lainnya</strong></h2>
+          <a href="/katalog.html" class="btn btn-outline btn-sm">
+            <span>Semua Unit</span>
+            <span class="btn-arrow-box" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="katalog-stage-grid katalog-related-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/detail-mobil.js"></script>
+</body>
+</html>

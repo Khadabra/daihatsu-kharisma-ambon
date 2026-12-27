@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokasi Showroom | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main id="main">
+    <section class="subpage-head">
+      <div class="container subpage-head-row">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/index.html">Beranda</a><span>/</span><span>Lokasi Showroom</span>
+          </nav>
+          <h1 class="subpage-title vw-heading">Lokasi <strong>Showroom Passo</strong></h1>
+        </div>
+        <div id="loc-status-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container lokasi-split">
+        <aside class="dealer-dark-card">
+          <div>
+            <span class="eyebrow eyebrow-on-dark">Alamat Resmi</span>
+            <p class="loc-address-lead" id="loc-address-text">Jl. Laksdya Leo Wattimena, Kelurahan Passo, Kecamatan Baguala, Kota Ambon, Maluku 97232</p>
+            <button type="button" class="loc-copy-btn" id="loc-copy-addr">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Salin Alamat</span>
+            </button>
+          </div>
+
+          <dl class="dealer-dark-dl" id="loc-schedule">
+            <div class="loc-schedule-row" data-day="weekday">
+              <dt>Senin - Jumat</dt>
+              <dd>08.00 - 16.30 WIT</dd>
+            </div>
+            <div class="loc-schedule-row" data-day="saturday">
+              <dt>Sabtu</dt>
+              <dd>08.00 - 12.00 WIT</dd>
+            </div>
+            <div class="loc-schedule-row" data-day="sunday">
+              <dt>Minggu &amp; Libur</dt>
+              <dd>Tutup</dd>
+            </div>
+            <div>
+              <dt>Telepon</dt>
+              <dd><a href="tel:09113682299">(0911) 3682299</a></dd>
+            </div>
+          </dl>
+
+          <div class="dealer-dark-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=PT+Kharisma+Sentosa+Daihatsu+Passo+Ambon" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+              <span>Petunjuk Arah Google Maps</span>
+              <span class="btn-arrow-box" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </a>
+            <a href="/servis.html" class="btn btn-outline-light btn-full">Booking Servis Bengkel</a>
+          </div>
+        </aside>
+
+        <div class="lokasi-map-stage">
+          <iframe
+            title="Peta lokasi PT Kharisma Sentosa Daihatsu Ambon"
+            src="https://maps.google.com/maps?q=PT+Kharisma+Sentosa+Daihatsu+Passo+Ambon&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="facility-strip-grid" data-reveal>
+          <div class="doc-strip-item">
+            <span class="doc-num">01</span>
+            <h2>Showroom Unit</h2>
+            <span>Konsultasi lineup, kredit &amp; test drive</span>
+          </div>
+          <div class="doc-strip-item">
+            <span class="doc-num">02</span>
+            <h2>Bengkel Resmi 3S</h2>
+            <span>Servis berkala &amp; perbaikan umum</span>
+          </div>
+          <div class="doc-strip-item">
+            <span class="doc-num">03</span>
+            <h2>Suku Cadang Asli</h2>
+            <span>Cek stok komponen Daihatsu di Passo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/lokasi.js"></script>
+</body>
+</html>

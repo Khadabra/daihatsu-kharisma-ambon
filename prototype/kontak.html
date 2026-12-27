@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main id="main">
+    <section class="subpage-head">
+      <div class="container subpage-head-row">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/index.html">Beranda</a><span>/</span><span>Hubungi Kami</span>
+          </nav>
+          <h1 class="subpage-title vw-heading">Hubungi <strong>Dealer Ambon</strong></h1>
+        </div>
+        <div id="cnt-status-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container contact-page-grid">
+        <div class="form-card-v2">
+          <div class="form-v2-head">
+            <h2>Kirim Permintaan</h2>
+            <span>Pilih topik agar tim sales menyiapkan info yang tepat</span>
+          </div>
+
+          <div id="cnt-receipt" class="receipt-card" hidden role="status"></div>
+
+          <form id="cnt-form" novalidate>
+            <div class="form-section-block">
+              <span class="mini-label">Keperluan</span>
+              <div class="slot-pills topic-pills" id="cnt-topic-pills" role="group" aria-label="Pilih keperluan">
+                <button type="button" class="sim-pill-btn is-active" data-topic="Tanya Harga / Promo">Harga / Promo</button>
+                <button type="button" class="sim-pill-btn" data-topic="Simulasi Kredit">Simulasi Kredit</button>
+                <button type="button" class="sim-pill-btn" data-topic="Jadwal Test Drive">Test Drive</button>
+                <button type="button" class="sim-pill-btn" data-topic="Tukar Tambah">Tukar Tambah</button>
+                <button type="button" class="sim-pill-btn" data-topic="Pertanyaan Umum">Umum</button>
+              </div>
+            </div>
+
+            <div class="interest-chip-row" id="cnt-interest-chip" hidden>
+              <span>Terakhir dilihat: <strong id="cnt-interest-text"></strong></span>
+              <button type="button" id="cnt-interest-clear" aria-label="Hapus unit otomatis">&times;</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="cnt-name">Nama Lengkap *</label>
+                <input type="text" id="cnt-name" autocomplete="name" required placeholder="Nama Anda">
+              </div>
+              <div class="field">
+                <label for="cnt-phone">WhatsApp / Telepon *</label>
+                <input type="tel" id="cnt-phone" autocomplete="tel" required placeholder="0812xxxxxxxx">
+              </div>
+              <div class="field field-full">
+                <label for="cnt-unit">Unit Pilihan (opsional)</label>
+                <input type="text" id="cnt-unit" placeholder="Cth: All New Xenia">
+              </div>
+
+              <!-- Conditional: Test Drive -->
+              <div class="field field-full" id="cnt-td-wrap" hidden>
+                <label for="cnt-td-date">Rencana Tanggal Test Drive (Senin - Sabtu)</label>
+                <input type="date" id="cnt-td-date">
+                <p class="field-error" id="cnt-td-err" hidden></p>
+              </div>
+
+              <!-- Conditional: Trade-In -->
+              <div class="field field-full" id="cnt-ti-wrap" hidden>
+                <label for="cnt-ti-car">Kendaraan Lama (Merek, Tipe &amp; Tahun)</label>
+                <input type="text" id="cnt-ti-car" placeholder="Cth: Daihatsu Xenia 2018">
+              </div>
+
+              <div class="field field-full">
+                <label for="cnt-msg">Pesan Tambahan</label>
+                <textarea id="cnt-msg" placeholder="Tuliskan pertanyaan singkat Anda..."></textarea>
+              </div>
+            </div>
+
+            <p class="field-error" id="cnt-form-err" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full" id="cnt-submit" style="margin-top:16px;">
+              <span>Kirim Permintaan</span>
+              <span class="btn-arrow-box" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <aside class="dealer-dark-card">
+          <div id="cnt-dark-status"></div>
+          <h2>PT Kharisma Sentosa Daihatsu Ambon</h2>
+          <dl class="dealer-dark-dl">
+            <div>
+              <dt>Alamat</dt>
+              <dd>Jl. Laksdya Leo Wattimena, Passo, Baguala, Kota Ambon, Maluku 97232</dd>
+            </div>
+            <div>
+              <dt>Telepon</dt>
+              <dd><a href="tel:09113682299">(0911) 3682299</a></dd>
+            </div>
+            <div>
+              <dt>Senin - Jumat</dt>
+              <dd>08.00 - 16.30 WIT</dd>
+            </div>
+            <div>
+              <dt>Sabtu</dt>
+              <dd>08.00 - 12.00 WIT</dd>
+            </div>
+          </dl>
+          <div class="dealer-dark-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=PT+Kharisma+Sentosa+Daihatsu+Passo+Ambon" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Petunjuk Arah Google Maps</a>
+            <a href="/tim-sales.html" class="btn btn-outline-light btn-full">Pilih Konsultan Sales</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/kontak.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/*
+Theme Name:   Kharisma Dealer
+Theme URI:    https://daihatsukharismaambon.example
+Author:       PT Kharisma Sentosa Daihatsu Ambon
+Description:  Tema WordPress kustom bergaya editorial otomotif untuk PT Kharisma Sentosa Daihatsu Ambon. Dirancang responsif, cepat, aksesibel, dan bebas ketergantungan plugin berbayar.
+Version:      1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+License:      GPL-2.0-or-later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  kharisma-dealer
+*/
+
+/* Seluruh token dan styling utama dimuat melalui assets/css/tokens.css dan assets/css/main.css */

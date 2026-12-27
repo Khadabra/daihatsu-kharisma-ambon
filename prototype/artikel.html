@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <div class="read-progress-bar" aria-hidden="true"><span id="read-progress"></span></div>
+
+  <main id="main">
+    <section class="artikel-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/index.html">Beranda</a><span>/</span>
+          <a href="/berita.html">Berita</a><span>/</span>
+          <span id="art-crumb">Artikel</span>
+        </nav>
+        <div class="news-meta" id="art-meta" style="margin-bottom:10px;"></div>
+        <h1 class="artikel-title" id="art-title">Artikel</h1>
+      </div>
+    </section>
+
+    <div class="container artikel-hero-wrap">
+      <img id="art-hero-img" src="/assets/hero/hero-3-service.jpg" alt="" class="artikel-hero-img" width="1280" height="720" fetchpriority="high">
+    </div>
+
+    <article class="section section-white artikel-body-sec">
+      <div class="container artikel-layout">
+        <div>
+          <div class="prose" id="art-body"></div>
+          <div class="artikel-bottom-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="art-copy-link">Salin Tautan</button>
+            <a href="/berita.html" class="btn btn-outline btn-sm">Semua Berita</a>
+          </div>
+        </div>
+
+        <aside class="artikel-side">
+          <div class="artikel-side-card">
+            <span class="eyebrow eyebrow-on-dark">Layanan Cepat</span>
+            <h2>Butuh Info Unit atau Servis?</h2>
+            <div class="artikel-side-links">
+              <a href="/katalog.html" class="btn btn-primary btn-sm btn-full">Katalog Mobil</a>
+              <a href="/simulasi.html" class="btn btn-outline-light btn-sm btn-full">Simulasi Kredit</a>
+              <a href="/servis.html" class="btn btn-outline-light btn-sm btn-full">Booking Servis</a>
+              <a href="tel:09113682299" class="artikel-side-phone">(0911) 3682299</a>
+            </div>
+          </div>
+
+          <div class="artikel-rel-box">
+            <h3>Artikel Lainnya</h3>
+            <div id="art-related"></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/artikel.js"></script>
+</body>
+</html>

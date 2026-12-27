@@ -1,0 +1,30 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": false
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "kharisma-core/kharisma-core.php"
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "kharisma-dealer"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; update_option('blogname', 'Daihatsu Kharisma Sentosa Ambon'); update_option('blogdescription', 'Dealer Resmi Daihatsu, Passo Ambon'); $hw = get_page_by_path('hello-world', OBJECT, 'post'); if ($hw) { wp_delete_post($hw->ID, true); } if ( class_exists('Kharisma_Core_Seeder') ) { Kharisma_Core_Seeder::seed_all(); } global $wp_rewrite; $wp_rewrite->set_permalink_structure('/%postname%/'); $wp_rewrite->flush_rules(true); echo 'SEED_OK'; ?>"
+    }
+  ]
+}

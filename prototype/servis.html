@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servis &amp; Bengkel Resmi | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main id="main">
+    <section class="subpage-head">
+      <div class="container subpage-head-row">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/index.html">Beranda</a><span>/</span><span>Servis &amp; Bengkel</span>
+          </nav>
+          <h1 class="subpage-title vw-heading">Servis &amp; <strong>Bengkel Resmi</strong></h1>
+        </div>
+        <div id="svc-status-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container svc-page-grid">
+        <div class="svc-visual-col">
+          <div class="svc-hero-photo">
+            <img src="/assets/hero/hero-3-service.jpg" alt="Bengkel resmi Daihatsu Kharisma Sentosa Passo Ambon" width="960" height="580" fetchpriority="high">
+          </div>
+          <div class="svc-scope-list">
+            <div class="svc-scope-item">
+              <span class="svc-scope-num">01</span>
+              <div>
+                <h2>Perawatan Berkala</h2>
+                <p>Interval km, oli mesin, rem, aki, &amp; AC.</p>
+              </div>
+            </div>
+            <div class="svc-scope-item">
+              <span class="svc-scope-num">02</span>
+              <div>
+                <h2>Diagnosa &amp; Perbaikan</h2>
+                <p>Teknisi bengkel resmi Passo, Baguala.</p>
+              </div>
+            </div>
+            <div class="svc-scope-item">
+              <span class="svc-scope-num">03</span>
+              <div>
+                <h2>Suku Cadang Asli</h2>
+                <p>Cek stok komponen via (0911) 3682299.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card-v2">
+          <div class="form-v2-head">
+            <h2>Booking Servis</h2>
+            <span>Pilih jadwal Senin - Sabtu (WIT)</span>
+          </div>
+
+          <div id="svc-receipt" class="receipt-card" hidden role="status"></div>
+
+          <form id="svc-form" novalidate>
+            <div class="form-section-block">
+              <span class="mini-label">Jenis Layanan</span>
+              <div class="slot-pills svc-type-pills" id="svc-type-pills" role="group" aria-label="Pilih jenis layanan servis">
+                <button type="button" class="sim-pill-btn is-active" data-val="Servis Berkala">Servis Berkala</button>
+                <button type="button" class="sim-pill-btn" data-val="Ganti Oli">Ganti Oli</button>
+                <button type="button" class="sim-pill-btn" data-val="Cek AC / Rem">Cek AC / Rem</button>
+                <button type="button" class="sim-pill-btn" data-val="Suku Cadang">Suku Cadang</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="svc-name">Nama Lengkap *</label>
+                <input type="text" id="svc-name" autocomplete="name" required placeholder="Nama Anda">
+              </div>
+              <div class="field">
+                <label for="svc-phone">WhatsApp / Telepon *</label>
+                <input type="tel" id="svc-phone" autocomplete="tel" required placeholder="0812xxxxxxxx">
+              </div>
+              <div class="field">
+                <label for="svc-car">Unit &amp; Tahun *</label>
+                <input type="text" id="svc-car" required placeholder="Cth: Xenia 2023">
+              </div>
+              <div class="field">
+                <label for="svc-date">Tanggal Kunjungan *</label>
+                <input type="date" id="svc-date" required>
+              </div>
+            </div>
+
+            <p class="field-error" id="svc-date-err" hidden></p>
+
+            <div class="form-section-block" id="svc-slot-block">
+              <span class="mini-label">Estimasi Jam Kedatangan (<span id="svc-slot-day">WIT</span>)</span>
+              <div class="slot-pills" id="svc-slot-pills" role="group" aria-label="Pilih jam kedatangan"></div>
+            </div>
+
+            <div class="field">
+              <label for="svc-note">Keluhan Ringan (opsional)</label>
+              <textarea id="svc-note" placeholder="Cth: Bunyi kaki-kaki depan"></textarea>
+            </div>
+
+            <p class="field-error" id="svc-form-err" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full" id="svc-submit" style="margin-top:16px;">
+              <span>Buat Ringkasan Booking</span>
+              <span class="btn-arrow-box" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/servis.js"></script>
+</body>
+</html>

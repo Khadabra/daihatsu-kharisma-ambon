@@ -1,0 +1,79 @@
+:root {
+	/* Showroom Jepang Modern & Presisi (R-29: dark stage + crisp neutral + crimson accent) */
+	--ks-stage-dark: #111317;
+	--ks-stage-deep: #0b0d10;
+	--ks-stage-surface: #1a1d24;
+	--ks-stage-border: rgba(255, 255, 255, 0.14);
+
+	--ks-bg: #ffffff;
+	--ks-surface: #ffffff;
+	--ks-surface-alt: #f3f2ee;
+	--ks-pedestal: #f5f4f0;
+	--ks-dark: #0b0d10;
+	--ks-dark-surface: #161920;
+
+	/* Ink & Contrast (WCAG AA/AAA) */
+	--ks-ink: #111317;
+	--ks-ink-muted: #4b525c;
+	--ks-dark-ink: #f4f5f7;
+	--ks-dark-muted: #c2c8d2;
+
+	/* Borders */
+	--ks-border: #e0dfd9;
+	--ks-border-strong: #c2c0b8;
+
+	/* Daihatsu Crimson Accent */
+	--ks-accent: #c8102e;
+	--ks-accent-hover: #a10c24;
+	--ks-accent-soft: #fdf2f4;
+	--ks-accent-line: #eab8c1;
+
+	/* WhatsApp Action (WCAG AA >= 4.5:1 with white text) */
+	--ks-wa: #0f7a40;
+	--ks-wa-hover: #0b5e31;
+
+	/* Feedback */
+	--ks-ok-bg: #edf7f1;
+	--ks-ok-ink: #0f5f35;
+	--ks-err-bg: #fdf1f2;
+	--ks-err-ink: #9d1227;
+
+	/* Font Pairing: Mechanical display + legible technical body */
+	--ks-font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+	--ks-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+	--ks-text-xs: 0.78rem;
+	--ks-text-sm: 0.875rem;
+	--ks-text-base: 1rem;
+	--ks-text-lg: 1.1rem;
+	--ks-text-xl: 1.35rem;
+	--ks-text-2xl: clamp(2rem, 3.4vw, 2.85rem);
+	--ks-text-3xl: clamp(2.65rem, 5.2vw, 4.4rem);
+
+	/* Spacing */
+	--ks-space-1: 4px;
+	--ks-space-2: 8px;
+	--ks-space-3: 12px;
+	--ks-space-4: 16px;
+	--ks-space-5: 20px;
+	--ks-space-6: 24px;
+	--ks-space-8: 32px;
+	--ks-space-10: 40px;
+	--ks-space-12: 56px;
+	--ks-space-16: 88px;
+	--ks-container: 1240px;
+
+	/* Sharp Precision Radii (R-11) */
+	--ks-radius-sm: 2px;
+	--ks-radius-md: 4px;
+	--ks-radius-lg: 8px;
+
+	/* Elevation (R-12: overlays & sticky bars only) */
+	--ks-shadow-sm: 0 2px 10px rgba(11, 13, 16, 0.08);
+	--ks-shadow-md: 0 12px 32px rgba(11, 13, 16, 0.16);
+	--ks-shadow-lg: 0 20px 48px rgba(11, 13, 16, 0.24);
+
+	/* Motion */
+	--ks-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--ks-dur: 180ms;
+}

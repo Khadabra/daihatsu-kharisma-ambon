@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog &amp; Bandingkan Unit | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main id="main">
+    <section class="subpage-head">
+      <div class="container subpage-head-row">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/index.html">Beranda</a><span>/</span><span>Model Mobil</span>
+          </nav>
+          <h1 class="subpage-title vw-heading">Lineup <strong>Daihatsu Ambon</strong></h1>
+        </div>
+        <span class="subpage-counter" id="catalog-count">10 Unit</span>
+      </div>
+    </section>
+
+    <section class="section section-white katalog-main-sec">
+      <div class="container">
+        <div class="katalog-toolbar">
+          <div class="cat-tabs katalog-tabs" role="tablist" aria-label="Filter kategori mobil">
+            <button type="button" class="cat-tab is-active" data-filter="all" role="tab" aria-selected="true">Semua <span class="tab-n">10</span></button>
+            <button type="button" class="cat-tab" data-filter="SUV" role="tab" aria-selected="false">SUV <span class="tab-n">3</span></button>
+            <button type="button" class="cat-tab" data-filter="MPV" role="tab" aria-selected="false">MPV <span class="tab-n">3</span></button>
+            <button type="button" class="cat-tab" data-filter="Hatchback" role="tab" aria-selected="false">Hatchback <span class="tab-n">2</span></button>
+            <button type="button" class="cat-tab" data-filter="Niaga" role="tab" aria-selected="false">Niaga <span class="tab-n">2</span></button>
+          </div>
+          <div class="katalog-tools-right">
+            <div class="search-box">
+              <label for="catalog-search" class="sr-only">Cari model mobil</label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="catalog-search" placeholder="Cari model...">
+            </div>
+            <a href="#bandingkan" class="btn btn-outline btn-sm katalog-jump-cmp">
+              <span>Bandingkan</span>
+              <span class="btn-arrow-box" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="katalog-stage-grid" id="catalog-grid"></div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+          <h3>Model tidak ditemukan</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="catalog-reset" style="margin-top:12px;">Reset Filter</button>
+        </div>
+
+        <p class="price-footnote">*Harga estimasi referensi awal. Konfirmasi OTR Ambon final melalui tim sales.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark-stage" id="bandingkan">
+      <div class="container">
+        <div class="compare-head-row">
+          <div>
+            <span class="eyebrow eyebrow-on-dark">Perbandingan Visual</span>
+            <h2 class="section-title title-light vw-heading" data-heading-reveal>Bandingkan <strong>2 Unit</strong></h2>
+          </div>
+          <button type="button" class="btn btn-outline-light btn-sm" id="compare-swap" aria-label="Tukar posisi kedua unit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Tukar</span>
+          </button>
+        </div>
+
+        <div class="compare-duel-bar" id="compare-duel"></div>
+        <div class="compare-visual-matrix" id="compare-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-tray" id="compare-tray" role="status" aria-live="polite" hidden>
+    <div class="compare-tray-items" id="compare-tray-items"></div>
+    <a href="#bandingkan" class="btn btn-primary btn-sm">
+      <span>Bandingkan</span>
+    </a>
+    <button type="button" class="compare-tray-clear" id="compare-clear" aria-label="Hapus pilihan bandingkan">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/katalog.js"></script>
+</body>
+</html>

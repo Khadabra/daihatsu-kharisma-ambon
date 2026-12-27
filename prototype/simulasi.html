@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Kredit &amp; Trade-In | Daihatsu Kharisma Sentosa Ambon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D4002A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15' fill='%23fff'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main id="main">
+    <section class="subpage-head">
+      <div class="container subpage-head-row">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/index.html">Beranda</a><span>/</span><span>Simulasi Kredit</span>
+          </nav>
+          <h1 class="subpage-title vw-heading">Simulasi <strong>Kredit &amp; Tukar Tambah</strong></h1>
+        </div>
+        <span class="subpage-counter">Ilustrasi 6,5%/thn*</span>
+      </div>
+    </section>
+
+    <section class="section section-white sim-main-sec">
+      <div class="container sim-config-grid">
+        <!-- Left: Sticky Visual Car Preview & Live Math Breakdown -->
+        <aside class="sim-stage-card" aria-live="polite">
+          <div class="sim-stage-visual">
+            <div class="sim-stage-bg" id="sim-stage-bg" aria-hidden="true"></div>
+            <span class="vw-card-shadow sim-stage-shadow" aria-hidden="true"></span>
+            <img id="sim-stage-car" src="/assets/cars/all-new-xenia-stage.png" alt="Daihatsu All New Xenia" class="sim-stage-car" width="640" height="380">
+          </div>
+
+          <div class="sim-stage-meta">
+            <div>
+              <span class="sim-cat-tag" id="sim-stage-cat">MPV</span>
+              <h2 class="sim-car-title" id="sim-stage-name">All New Xenia</h2>
+            </div>
+            <strong class="sim-base-price" id="sim-stage-price">Rp 229.650.000*</strong>
+          </div>
+
+          <div class="sim-readout-hero">
+            <span class="sim-readout-label">Estimasi Angsuran</span>
+            <div class="sim-monthly-row">
+              <strong id="calc-out-monthly">Rp 0</strong>
+              <span>/ bln*</span>
+            </div>
+          </div>
+
+          <div class="sim-sub-readouts">
+            <div>
+              <span id="calc-dp-label">Uang Muka (DP 25%)</span>
+              <strong id="calc-out-dp">Rp 0</strong>
+            </div>
+            <div>
+              <span>Pokok Pinjaman</span>
+              <strong id="calc-out-principal">Rp 0</strong>
+            </div>
+          </div>
+
+          <!-- Live 3-Segment Stacked Composition Bar -->
+          <div class="sim-breakdown-wrap">
+            <div class="sim-breakdown-bar" role="img" aria-label="Komposisi pembayaran DP, pokok kredit, dan estimasi bunga">
+              <span class="seg-dp" id="bar-dp" style="width:25%"></span>
+              <span class="seg-principal" id="bar-principal" style="width:55%"></span>
+              <span class="seg-interest" id="bar-interest" style="width:20%"></span>
+            </div>
+            <div class="sim-breakdown-legend">
+              <div><i class="dot-dp"></i><span>DP</span><strong id="sim-pct-dp">25%</strong></div>
+              <div><i class="dot-principal"></i><span>Pokok</span><strong id="sim-pct-principal">55%</strong></div>
+              <div><i class="dot-interest"></i><span>Bunga</span><strong id="sim-pct-interest">20%</strong></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Tactile Configurator Controls -->
+        <div class="sim-controls-card">
+          <div class="sim-block">
+            <div class="sim-block-head">
+              <span class="sim-step-num">01</span>
+              <h3>Pilih Model</h3>
+            </div>
+            <div class="sim-model-picker" id="sim-model-picker" role="radiogroup" aria-label="Pilih model Daihatsu"></div>
+          </div>
+
+          <div class="sim-block">
+            <div class="sim-block-head">
+              <span class="sim-step-num">02</span>
+              <h3>Uang Muka (DP)</h3>
+              <strong class="sim-val-badge" id="calc-dp-pct">25%</strong>
+            </div>
+            <div class="sim-pill-group" id="dp-pills" role="group" aria-label="Pilihan cepat persentase DP">
+              <button type="button" class="sim-pill-btn" data-dp="20">20%</button>
+              <button type="button" class="sim-pill-btn is-active" data-dp="25">25%</button>
+              <button type="button" class="sim-pill-btn" data-dp="30">30%</button>
+              <button type="button" class="sim-pill-btn" data-dp="40">40%</button>
+              <button type="button" class="sim-pill-btn" data-dp="50">50%</button>
+            </div>
+            <label for="calc-dp" class="sr-only">Geser persentase DP</label>
+            <input type="range" id="calc-dp" class="sim-range" min="20" max="50" step="5" value="25">
+          </div>
+
+          <div class="sim-block">
+            <div class="sim-block-head">
+              <span class="sim-step-num">03</span>
+              <h3>Tenor Cicilan</h3>
+              <strong class="sim-val-badge" id="calc-tenor-label">60 Bulan</strong>
+            </div>
+            <div class="sim-pill-group" id="tenor-pills" role="group" aria-label="Pilihan tenor cicilan">
+              <button type="button" class="sim-pill-btn" data-tenor="12">12 bln</button>
+              <button type="button" class="sim-pill-btn" data-tenor="24">24 bln</button>
+              <button type="button" class="sim-pill-btn" data-tenor="36">36 bln</button>
+              <button type="button" class="sim-pill-btn" data-tenor="48">48 bln</button>
+              <button type="button" class="sim-pill-btn is-active" data-tenor="60">60 bln</button>
+            </div>
+          </div>
+
+          <div class="sim-block sim-tradein-box">
+            <div class="sim-tradein-top">
+              <div class="sim-block-head" style="margin:0;">
+                <span class="sim-step-num">04</span>
+                <h3>Tukar Tambah (Trade-In)</h3>
+              </div>
+              <label class="sim-switch" aria-label="Aktifkan potongan tukar tambah">
+                <input type="checkbox" id="tradein-toggle">
+                <span class="sim-switch-track"></span>
+              </label>
+            </div>
+            <div class="sim-tradein-body" id="tradein-body" hidden>
+              <div class="sim-tradein-readout">
+                <span>Estimasi nilai unit lama</span>
+                <strong id="tradein-val-label">- Rp 60.000.000</strong>
+              </div>
+              <label for="tradein-val" class="sr-only">Geser estimasi nilai tukar tambah</label>
+              <input type="range" id="tradein-val" class="sim-range" min="20000000" max="180000000" step="10000000" value="60000000">
+            </div>
+          </div>
+
+          <div class="sim-cta-area">
+            <a id="calc-to-contact" href="/kontak.html?topik=Simulasi+Kredit" class="btn btn-primary btn-lg btn-full">
+              <span>Minta Hitungan Resmi Sales</span>
+              <span class="btn-arrow-box" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </a>
+            <p class="sim-disclaimer">*Ilustrasi bunga flat 6,5%/thn. Hitungan final mengikuti leasing &amp; OTR Ambon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Prose 4-Item Document Strip -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-flex-head" style="margin-bottom:24px;">
+          <h2 class="section-title vw-heading" data-heading-reveal>Syarat <strong>Dokumen Dasar</strong></h2>
+        </div>
+        <div class="doc-strip-grid">
+          <div class="doc-strip-item">
+            <span class="doc-num">01</span>
+            <h3>KTP &amp; KK</h3>
+            <span>Pemohon &amp; pasangan</span>
+          </div>
+          <div class="doc-strip-item">
+            <span class="doc-num">02</span>
+            <h3>NPWP</h3>
+            <span>Pribadi / badan usaha</span>
+          </div>
+          <div class="doc-strip-item">
+            <span class="doc-num">03</span>
+            <h3>Bukti Domisili</h3>
+            <span>PBB / rekening listrik</span>
+          </div>
+          <div class="doc-strip-item">
+            <span class="doc-num">04</span>
+            <h3>Bukti Penghasilan</h3>
+            <span>Slip gaji / mutasi 3 bln</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/src/pages/simulasi.js"></script>
+</body>
+</html>
