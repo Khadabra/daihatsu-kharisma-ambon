@@ -1,18 +1,16 @@
 import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { SALES_TEAM, VEHICLES, DEALER } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus, getLastInterest, copyTextToClipboard, escapeHtml } from '../utils/human-logic.js';
 
-gsap.registerPlugin(Flip);
 initLayout('tim-sales');
 
 const reduced = isReducedMotion();
 const status = getAmbonShowroomStatus();
 const last = getLastInterest();
 
-// 1. Live WIT Status Pill in Dark Hero
+// 1. Live WIT Status Pill
 const statusMount = document.getElementById('sales-status-mount');
 if (statusMount) {
   statusMount.innerHTML = `
@@ -23,130 +21,115 @@ if (statusMount) {
   `;
 }
 
-// 2. Contextual Last-Viewed Vehicle Chip (with thumbnail!)
+// 2. Clean Contextual Last-Viewed Chip
 const heroInterest = document.getElementById('sales-hero-interest');
 if (heroInterest && last) {
   const carMatch = VEHICLES.find((v) => v.id === last.id || v.name === last.name);
   heroInterest.hidden = false;
   heroInterest.innerHTML = `
-    ${carMatch ? `<img src="${carMatch.stageImage}" alt="${carMatch.name}" width="92" height="54">` : ''}
+    ${carMatch ? `<img src="${carMatch.stageImage}" alt="${carMatch.name}" width="76" height="44">` : ''}
     <div class="sales-interest-meta">
       <span>Terakhir Dilihat</span>
       <strong>${escapeHtml(last.summary)}</strong>
     </div>
-    <a href="/kontak.html?unit=${encodeURIComponent(last.summary)}&topik=Tanya+Harga+%2F+Promo" class="btn btn-primary btn-sm">Tanya</a>
   `;
 }
 
-// 3. Render All 6 Editorial Portrait Cards Once (enables seamless GSAP Flip)
+// 3. Render Hierarchical Team Roster (Rank 1 Lead -> Rank 2 Senior -> Rank 3 Executive)
 const grid = document.getElementById('sales-page-grid');
-const emptyEl = document.getElementById('sales-empty');
-const resetBtn = document.getElementById('sales-reset');
-const countEl = document.getElementById('sales-visible-count');
-const searchEl = document.getElementById('sales-search');
-const pills = Array.from(document.querySelectorAll('#sales-filter-pills .sales-pill'));
-
+const tabs = Array.from(document.querySelectorAll('#sales-filter-pills .cat-tab'));
 let activeTag = 'all';
 
-if (grid) {
-  grid.innerHTML = SALES_TEAM.map((s) => `
-    <article
-      class="sales-portrait-card"
-      data-id="${s.id}"
-      data-tag="${s.tag}"
-      data-search="${(s.name + ' ' + s.role + ' ' + s.area + ' ' + s.tag + ' ' + (s.focusModels || []).join(' ')).toLowerCase()}"
-      tabindex="0"
-      role="button"
-      aria-label="Buka profil ${s.name}, ${s.role}"
-    >
-      <img src="${s.image}" alt="${s.name}" class="sales-portrait-img" width="600" height="800" loading="lazy">
-      <div class="sales-portrait-scrim${s.isSlotPlaceholder ? ' is-slot' : ''}" aria-hidden="true"></div>
-      ${s.isSlotPlaceholder ? `<div class="sales-slot-monogram" aria-hidden="true"><span>${s.initials}</span><small>Slot Foto Resmi</small></div>` : ''}
+function renderCardHtml(s, isLead = false) {
+  if (isLead) {
+    return `
+      <article class="sales-lead-card" data-id="${s.id}" tabindex="0" role="button" aria-label="Buka profil ${s.name}, ${s.role}">
+        <div class="sales-lead-media">
+          <img src="${s.image}" alt="${s.name}" width="540" height="640" fetchpriority="high">
+        </div>
+        <div class="sales-lead-body">
+          <span class="sales-tier-eyebrow">${s.tierLabel}</span>
+          <h2>${s.name}</h2>
+          <p class="sales-lead-role">${s.role}</p>
+          <p class="sales-lead-area">${s.area}</p>
+          <div class="sales-lead-foot">
+            <span class="sales-open-cta">
+              <span>Hubungi ${s.role}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
 
-      <div class="sales-portrait-top">
-        <span class="sales-card-idx">${s.index}</span>
-        <span class="sales-spec-pill">${s.tag}</span>
+  return `
+    <article class="sales-tier-card tier-${s.tier}" data-id="${s.id}" tabindex="0" role="button" aria-label="Buka profil ${s.name}, ${s.role}">
+      <div class="sales-tier-media">
+        <img src="${s.image}" alt="${s.name}" width="520" height="620" loading="lazy">
+        ${s.isSlotPlaceholder ? `<div class="sales-slot-monogram is-light-slot" aria-hidden="true"><span>${s.initials}</span><small>Slot Foto Resmi</small></div>` : ''}
       </div>
-
-      <div class="sales-portrait-content">
-        <h2 class="sales-portrait-name">${s.name}</h2>
-        <p class="sales-portrait-role">${s.role}</p>
-        <div class="sales-model-tags">
-          ${(s.focusModels || []).map((m) => `<span>${m}</span>`).join('')}
-        </div>
-        <div class="sales-portrait-action-bar">
-          <span class="sales-open-label">Susun Pesan</span>
-          <span class="sales-arrow-circle" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </span>
-        </div>
+      <div class="sales-tier-body">
+        <span class="sales-tier-eyebrow">${s.tierLabel}</span>
+        <h3>${s.name}</h3>
+        <p class="sales-tier-role">${s.role}</p>
+        <p class="sales-tier-area">${s.area}</p>
       </div>
     </article>
-  `).join('');
+  `;
 }
 
-const cards = grid ? Array.from(grid.querySelectorAll('.sales-portrait-card')) : [];
+function renderRoster() {
+  if (!grid) return;
+  const list = activeTag === 'all' ? SALES_TEAM : SALES_TEAM.filter((s) => s.tag === activeTag);
 
-// Entrance choreography on initial render
-if (!reduced && cards.length) {
-  gsap.fromTo(
-    cards,
-    { opacity: 0.01, y: 26 },
-    { opacity: 1, y: 0, duration: 0.68, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity' }
-  );
-}
-
-// 4. GSAP Flip Filtering + Search
-function applyFilter() {
-  const q = (searchEl?.value || '').trim().toLowerCase();
-
-  pills.forEach((p) => {
-    const active = p.dataset.tag === activeTag;
-    p.classList.toggle('is-active', active);
-    p.setAttribute('aria-selected', String(active));
-  });
-
-  const state = !reduced ? Flip.getState(cards) : null;
-  let visible = 0;
-
-  cards.forEach((card) => {
-    const matchTag = activeTag === 'all' || card.dataset.tag === activeTag;
-    const matchQ = !q || card.dataset.search.includes(q);
-    const show = matchTag && matchQ;
-    card.hidden = !show;
-    if (show) visible += 1;
-  });
-
-  if (grid) {
-    grid.classList.toggle('is-staggered', visible >= 4);
+  if (activeTag === 'all') {
+    const tier1 = list.filter((s) => s.tier === 1);
+    const tier2 = list.filter((s) => s.tier === 2);
+    const tier3 = list.filter((s) => s.tier >= 3);
+    grid.innerHTML = `
+      ${tier1.length ? `<div class="sales-tier-group">${tier1.map((s) => renderCardHtml(s, true)).join('')}</div>` : ''}
+      ${tier2.length ? `<div class="sales-tier-row-2">${tier2.map((s) => renderCardHtml(s, false)).join('')}</div>` : ''}
+      ${tier3.length ? `<div class="sales-tier-row-3">${tier3.map((s) => renderCardHtml(s, false)).join('')}</div>` : ''}
+    `;
+  } else {
+    grid.innerHTML = `<div class="sales-tier-group">${list.map((s) => renderCardHtml(s, true)).join('')}</div>`;
   }
-  if (countEl) countEl.textContent = `${visible} Slot Konsultan`;
-  if (emptyEl) emptyEl.hidden = visible > 0;
 
-  if (state && !reduced) {
-    Flip.from(state, {
-      duration: 0.52,
-      ease: 'power3.out',
-      stagger: 0.03,
-      scale: true,
-      absolute: false,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', clearProps: 'transform,opacity' })
+  const allCards = Array.from(grid.querySelectorAll('[data-id]'));
+  allCards.forEach((card) => {
+    const sObj = SALES_TEAM.find((x) => x.id === card.dataset.id);
+    card.addEventListener('click', () => openSheet(sObj, card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSheet(sObj, card);
+      }
     });
+  });
+
+  if (!reduced && allCards.length) {
+    gsap.fromTo(
+      allCards,
+      { opacity: 0.01, y: 18 },
+      { opacity: 1, y: 0, duration: 0.48, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+    );
   }
 }
 
-pills.forEach((p) => p.addEventListener('click', () => {
-  activeTag = p.dataset.tag;
-  applyFilter();
-}));
-searchEl?.addEventListener('input', applyFilter);
-resetBtn?.addEventListener('click', () => {
-  activeTag = 'all';
-  if (searchEl) searchEl.value = '';
-  applyFilter();
+tabs.forEach((t) => {
+  t.addEventListener('click', () => {
+    activeTag = t.dataset.tag;
+    tabs.forEach((x) => {
+      const a = x === t;
+      x.classList.toggle('is-active', a);
+      x.setAttribute('aria-selected', String(a));
+    });
+    renderRoster();
+  });
 });
 
-// 5. Right-Side Editorial Concierge Slide-Over Sheet
+// 4. Right-Side Editorial Concierge Slide-Over Sheet
 const sheet = document.getElementById('sales-sheet');
 const sheetBackdrop = document.getElementById('sales-sheet-backdrop');
 const sheetBody = document.getElementById('sales-sheet-body');
@@ -185,7 +168,7 @@ function openSheet(salesObj, triggerEl) {
     <div class="sheet-portrait-wrap">
       <img src="${salesObj.image}" alt="${salesObj.name}" width="600" height="420">
       <div class="sheet-portrait-meta">
-        <span class="sales-spec-pill">${salesObj.tag}</span>
+        <span class="sales-spec-pill">${salesObj.tierLabel}</span>
         <h2 id="sheet-name">${salesObj.name}</h2>
         <p>${salesObj.role}</p>
       </div>
@@ -279,20 +262,6 @@ function closeSheet() {
   if (activeCardEl) activeCardEl.focus();
 }
 
-cards.forEach((card) => {
-  const sObj = SALES_TEAM.find((x) => x.id === card.dataset.id);
-  card.addEventListener('click', (e) => {
-    if (e.target.closest('a')) return;
-    openSheet(sObj, card);
-  });
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openSheet(sObj, card);
-    }
-  });
-});
-
 sheetClose?.addEventListener('click', closeSheet);
 sheetBackdrop?.addEventListener('click', closeSheet);
 document.addEventListener('keydown', (e) => {
@@ -301,4 +270,5 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+renderRoster();
 requestAnimationFrame(() => initScrollChoreography());

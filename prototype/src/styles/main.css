@@ -7168,3 +7168,290 @@ html.lenis body {
     transition: none !important;
   }
 }
+
+/* =====================================================================
+   REVISION: CLEAN LIGHT TIM SALES HIERARCHY + ARCHITECTURAL STEP ICONS
+   ===================================================================== */
+
+/* --- Architectural Step Icon Box (Tim Sales, Simulasi, Lokasi, Tentang, Servis) --- */
+.step-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.step-icon-row .doc-num {
+  margin-bottom: 0;
+}
+
+.step-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.about-pillar:hover .step-icon-box,
+.doc-strip-item:hover .step-icon-box,
+.svc-scope-item:hover .step-icon-box {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.svc-scope-item {
+  grid-template-columns: 44px 1fr;
+}
+
+/* --- Clean Light Tim Sales Header & Toolbar --- */
+.sales-head-light {
+  padding-bottom: 0;
+}
+
+.sales-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sales-hero-interest.is-light {
+  background: var(--surface-soft);
+  border-color: var(--border-strong);
+  padding: 6px 12px 6px 8px;
+}
+
+.sales-hero-interest.is-light .sales-interest-meta span {
+  color: var(--accent);
+}
+
+.sales-hero-interest.is-light .sales-interest-meta strong {
+  color: var(--ink);
+}
+
+.sales-clean-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+  padding-top: 4px;
+}
+
+.sales-clean-phone {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sales-clean-phone:hover {
+  color: var(--accent);
+}
+
+/* --- Hierarchical Team Roster (Supervisor -> Senior -> Executive) --- */
+.sales-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sales-tier-group {
+  display: grid;
+  gap: 24px;
+}
+
+.sales-lead-card {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  cursor: pointer;
+  transition: border-color 220ms var(--ease), background-color 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.sales-lead-card:hover {
+  border-color: var(--ink);
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.sales-lead-media {
+  aspect-ratio: 4 / 4.4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e9eaec;
+}
+
+.sales-lead-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 420ms var(--ease);
+}
+
+.sales-lead-card:hover .sales-lead-media img {
+  transform: scale(1.04);
+}
+
+.sales-tier-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.sales-lead-body h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sales-lead-role {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.sales-lead-area {
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  max-width: 48ch;
+}
+
+.sales-open-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sales-lead-card:hover .sales-open-cta {
+  color: var(--accent);
+}
+
+.sales-tier-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sales-tier-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sales-tier-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.sales-tier-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.sales-tier-media {
+  position: relative;
+  aspect-ratio: 4 / 3.8;
+  background: #e9eaec;
+  overflow: hidden;
+}
+
+.sales-tier-card.tier-3 .sales-tier-media {
+  aspect-ratio: 4 / 3.3;
+}
+
+.sales-tier-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  transition: transform 420ms var(--ease);
+}
+
+.sales-tier-card:hover .sales-tier-media img {
+  transform: scale(1.04);
+}
+
+.sales-slot-monogram.is-light-slot {
+  background: rgba(17, 19, 23, 0.62);
+  padding-bottom: 0;
+}
+
+.sales-tier-body {
+  padding: 18px 20px 20px;
+}
+
+.sales-tier-body h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sales-tier-role {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.sales-tier-area {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .sales-lead-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sales-tier-row-2,
+  .sales-tier-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-clean-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 10px;
+  }
+}
