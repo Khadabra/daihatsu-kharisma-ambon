@@ -4,10 +4,22 @@ import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initPanoramaStrips, initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES, ARTICLES } from '../data/dealer-data.js';
+import { getAmbonShowroomStatus } from '../utils/human-logic.js';
 
 initLayout('beranda');
 
 const reduced = isReducedMotion();
+
+const homeBentoStatus = document.getElementById('home-bento-status');
+if (homeBentoStatus) {
+  const st = getAmbonShowroomStatus();
+  homeBentoStatus.innerHTML = `
+    <span class="status-pill ${st.isOpen ? 'is-open' : 'is-closed'}">
+      <i class="status-dot" aria-hidden="true"></i>
+      <span>${st.badge} &middot; ${st.detail}</span>
+    </span>
+  `;
+}
 
 // 1. Hero Full-Bleed Photographic Carousel (Embla + Synchronized Progress Rail)
 const heroViewport = document.getElementById('hero-viewport');

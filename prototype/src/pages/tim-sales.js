@@ -35,45 +35,108 @@ if (heroInterest && last) {
   `;
 }
 
-// 3. Render Hierarchical Team Roster (Rank 1 Lead -> Rank 2 Senior -> Rank 3 Executive)
+// 3. Render 2-Zone Editorial Team Roster (Full-Width Lead Spotlight + Flush 3-Column Row)
 const grid = document.getElementById('sales-page-grid');
 const tabs = Array.from(document.querySelectorAll('#sales-filter-pills .cat-tab'));
 let activeTag = 'all';
 
-function renderCardHtml(s, isLead = false) {
-  if (isLead) {
-    return `
-      <article class="sales-lead-card" data-id="${s.id}" tabindex="0" role="button" aria-label="Buka profil ${s.name}, ${s.role}">
-        <div class="sales-lead-media">
-          <img src="${s.image}" alt="${s.name}" width="540" height="640" fetchpriority="high">
-        </div>
-        <div class="sales-lead-body">
-          <span class="sales-tier-eyebrow">${s.tierLabel}</span>
-          <h2>${s.name}</h2>
-          <p class="sales-lead-role">${s.role}</p>
-          <p class="sales-lead-area">${s.area}</p>
-          <div class="sales-lead-foot">
-            <span class="sales-open-cta">
-              <span>Hubungi ${s.role}</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </span>
-          </div>
-        </div>
-      </article>
-    `;
-  }
+function renderSpotlightCard(s) {
+  const modelsHtml = (s.focusModels || [])
+    .map((m) => `<span class="sales-model-chip">${escapeHtml(m)}</span>`)
+    .join('');
+  const servicesText = (s.services || []).join(' · ');
 
   return `
-    <article class="sales-tier-card tier-${s.tier}" data-id="${s.id}" tabindex="0" role="button" aria-label="Buka profil ${s.name}, ${s.role}">
-      <div class="sales-tier-media">
-        <img src="${s.image}" alt="${s.name}" width="520" height="620" loading="lazy">
-        ${s.isSlotPlaceholder ? `<div class="sales-slot-monogram is-light-slot" aria-hidden="true"><span>${s.initials}</span><small>Slot Foto Resmi</small></div>` : ''}
+    <article class="sales-spotlight-card" data-sales-card="${s.id}">
+      <div class="sales-spotlight-media">
+        <img src="${s.image}" alt="${escapeHtml(s.name)}" width="640" height="760" fetchpriority="high">
+        <div class="sales-card-badges">
+          <span class="sales-idx-pill">${s.index}</span>
+          <span class="sales-sample-pill">${escapeHtml(s.sampleLabel || 'Slot Contoh')}</span>
+        </div>
       </div>
-      <div class="sales-tier-body">
-        <span class="sales-tier-eyebrow">${s.tierLabel}</span>
-        <h3>${s.name}</h3>
-        <p class="sales-tier-role">${s.role}</p>
-        <p class="sales-tier-area">${s.area}</p>
+
+      <div class="sales-spotlight-body">
+        <div class="sales-spotlight-top">
+          <span class="sales-tier-eyebrow">${escapeHtml(s.tierLabel)} &middot; ${escapeHtml(s.tag)}</span>
+          <h2>${escapeHtml(s.name)}</h2>
+          <p class="sales-spotlight-role">${escapeHtml(s.role)}</p>
+          <p class="sales-spotlight-desc">${escapeHtml(s.area)}</p>
+        </div>
+
+        <div class="sales-spotlight-matrix">
+          <div class="sales-matrix-cell">
+            <span>Wilayah Layanan</span>
+            <strong>${escapeHtml(s.coverage || 'Kota Ambon & Passo')}</strong>
+          </div>
+          <div class="sales-matrix-cell">
+            <span>Fokus Pendampingan</span>
+            <strong>${escapeHtml(servicesText || s.tag)}</strong>
+          </div>
+          <div class="sales-matrix-cell">
+            <span>Bahasa &amp; Jam</span>
+            <strong>${escapeHtml(s.languages)} &middot; ${escapeHtml(s.responseNote)}</strong>
+          </div>
+        </div>
+
+        <div class="sales-spotlight-bottom">
+          <div class="sales-chip-group" aria-label="Unit fokus">
+            <span class="sales-chip-label">Unit Fokus:</span>
+            ${modelsHtml}
+          </div>
+          <div class="sales-spotlight-actions">
+            <button type="button" class="btn btn-primary" data-open-sheet="${s.id}">
+              <span>Susun Pesan Konsultasi</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <a href="/kontak.html?topik=Jadwal+Test+Drive" class="btn btn-outline">Jadwalkan Test Drive</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderGridCard(s) {
+  const modelsHtml = (s.focusModels || [])
+    .map((m) => `<span class="sales-model-chip">${escapeHtml(m)}</span>`)
+    .join('');
+
+  return `
+    <article class="sales-member-card" data-sales-card="${s.id}" data-open-sheet="${s.id}" tabindex="0" role="button" aria-label="Buka profil ${escapeHtml(s.name)}, ${escapeHtml(s.role)}">
+      <div class="sales-member-media">
+        <img src="${s.image}" alt="${escapeHtml(s.name)}" width="540" height="640" loading="lazy">
+        <div class="sales-card-badges">
+          <span class="sales-idx-pill">${s.index}</span>
+          <span class="sales-sample-pill">${escapeHtml(s.sampleLabel || 'Slot Contoh')}</span>
+        </div>
+        <span class="sales-tag-ribbon">${escapeHtml(s.tag)}</span>
+      </div>
+
+      <div class="sales-member-body">
+        <div class="sales-member-head">
+          <span class="sales-tier-eyebrow">${escapeHtml(s.tierLabel)}</span>
+          <h3>${escapeHtml(s.name)}</h3>
+          <p class="sales-member-role">${escapeHtml(s.role)}</p>
+        </div>
+
+        <p class="sales-member-area">${escapeHtml(s.area)}</p>
+
+        <div class="sales-chip-group">
+          ${modelsHtml}
+        </div>
+
+        <div class="sales-member-foot">
+          <div class="sales-member-cov">
+            <span>Area: ${escapeHtml(s.coverage || 'Kota Ambon')}</span>
+          </div>
+          <span class="sales-member-cta">
+            <span>Profil &amp; Pesan</span>
+            <span class="sales-member-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </span>
+        </div>
       </div>
     </article>
   `;
@@ -84,35 +147,51 @@ function renderRoster() {
   const list = activeTag === 'all' ? SALES_TEAM : SALES_TEAM.filter((s) => s.tag === activeTag);
 
   if (activeTag === 'all') {
-    const tier1 = list.filter((s) => s.tier === 1);
-    const tier2 = list.filter((s) => s.tier === 2);
-    const tier3 = list.filter((s) => s.tier >= 3);
+    const lead = list.find((s) => s.tier === 1) || list[0];
+    const members = list.filter((s) => s.id !== lead.id);
     grid.innerHTML = `
-      ${tier1.length ? `<div class="sales-tier-group">${tier1.map((s) => renderCardHtml(s, true)).join('')}</div>` : ''}
-      ${tier2.length ? `<div class="sales-tier-row-2">${tier2.map((s) => renderCardHtml(s, false)).join('')}</div>` : ''}
-      ${tier3.length ? `<div class="sales-tier-row-3">${tier3.map((s) => renderCardHtml(s, false)).join('')}</div>` : ''}
+      <div class="sales-zone-lead">
+        ${lead ? renderSpotlightCard(lead) : ''}
+      </div>
+      <div class="sales-zone-divider">
+        <span>Konsultan Spesialis &amp; Eksekutif (${members.length} Slot)</span>
+      </div>
+      <div class="sales-team-grid-3">
+        ${members.map((s) => renderGridCard(s)).join('')}
+      </div>
     `;
   } else {
-    grid.innerHTML = `<div class="sales-tier-group">${list.map((s) => renderCardHtml(s, true)).join('')}</div>`;
+    grid.innerHTML = `
+      <div class="sales-zone-lead">
+        ${list.map((s) => renderSpotlightCard(s)).join('')}
+      </div>
+    `;
   }
 
-  const allCards = Array.from(grid.querySelectorAll('[data-id]'));
-  allCards.forEach((card) => {
-    const sObj = SALES_TEAM.find((x) => x.id === card.dataset.id);
-    card.addEventListener('click', () => openSheet(sObj, card));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openSheet(sObj, card);
-      }
+  // Bind sheet triggers (buttons inside spotlight OR whole member cards)
+  grid.querySelectorAll('[data-open-sheet]').forEach((el) => {
+    const sObj = SALES_TEAM.find((x) => x.id === el.dataset.openSheet);
+    if (!sObj) return;
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      openSheet(sObj, el);
     });
+    if (el.getAttribute('role') === 'button') {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSheet(sObj, el);
+        }
+      });
+    }
   });
 
-  if (!reduced && allCards.length) {
+  const animatedItems = Array.from(grid.querySelectorAll('[data-sales-card]'));
+  if (!reduced && animatedItems.length) {
     gsap.fromTo(
-      allCards,
-      { opacity: 0.01, y: 18 },
-      { opacity: 1, y: 0, duration: 0.48, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+      animatedItems,
+      { opacity: 0.01, y: 22 },
+      { opacity: 1, y: 0, duration: 0.55, stagger: 0.075, ease: 'power3.out', clearProps: 'transform,opacity' }
     );
   }
 }
@@ -166,19 +245,20 @@ function openSheet(salesObj, triggerEl) {
 
   sheetBody.innerHTML = `
     <div class="sheet-portrait-wrap">
-      <img src="${salesObj.image}" alt="${salesObj.name}" width="600" height="420">
+      <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="600" height="420">
       <div class="sheet-portrait-meta">
-        <span class="sales-spec-pill">${salesObj.tierLabel}</span>
-        <h2 id="sheet-name">${salesObj.name}</h2>
-        <p>${salesObj.role}</p>
+        <span class="sales-spec-pill">${escapeHtml(salesObj.tierLabel)}</span>
+        <h2 id="sheet-name">${escapeHtml(salesObj.name)}</h2>
+        <p>${escapeHtml(salesObj.role)}</p>
       </div>
     </div>
 
     <div class="sheet-content">
       <div class="sheet-facts">
-        <div><span>Fokus</span><strong>${salesObj.area}</strong></div>
-        <div><span>Bahasa</span><strong>${salesObj.languages}</strong></div>
-        <div><span>Status WIT</span><strong>${status.badge} (${status.detail})</strong></div>
+        <div><span>Fokus</span><strong>${escapeHtml(salesObj.area)}</strong></div>
+        <div><span>Area</span><strong>${escapeHtml(salesObj.coverage || 'Kota Ambon & Passo')}</strong></div>
+        <div><span>Bahasa</span><strong>${escapeHtml(salesObj.languages)}</strong></div>
+        <div><span>Status WIT</span><strong>${escapeHtml(status.badge)} (${escapeHtml(status.detail)})</strong></div>
       </div>
 
       <div class="sheet-composer">
@@ -202,9 +282,9 @@ function openSheet(salesObj, triggerEl) {
     </div>
 
     <div class="sales-sheet-actions sheet-sticky-foot">
-      <button type="button" class="btn btn-primary btn-full" id="sheet-copy-btn">Salin Pesan</button>
+      <button type="button" class="btn btn-primary btn-full" id="sheet-copy-btn">Salin Pesan Konsultasi</button>
       <div class="sheet-foot-row">
-        <a href="/kontak.html" class="btn btn-outline btn-sm" id="sheet-to-form">Form Kontak</a>
+        <a href="/kontak.html" class="btn btn-outline btn-sm" id="sheet-to-form">Lanjut ke Form Kontak</a>
         <a href="${DEALER.phoneHref}" class="btn btn-outline btn-sm">${DEALER.phone}</a>
       </div>
     </div>
@@ -241,7 +321,7 @@ function openSheet(salesObj, triggerEl) {
   copyBtn?.addEventListener('click', async () => {
     const ok = await copyTextToClipboard(buildMessage());
     copyBtn.textContent = ok ? 'Pesan Tersalin' : 'Gagal Menyalin';
-    setTimeout(() => { copyBtn.textContent = 'Salin Pesan'; }, 2200);
+    setTimeout(() => { copyBtn.textContent = 'Salin Pesan Konsultasi'; }, 2200);
   });
 
   sheetBackdrop.hidden = false;

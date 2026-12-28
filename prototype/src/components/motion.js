@@ -68,7 +68,7 @@ export function initScrollChoreography() {
     box.dataset.motionBound = '1';
     const img = box.querySelector('img');
     gsap.set(box, { clipPath: 'inset(100% 0% 0% 0%)' });
-    if (img) gsap.set(img, { scale: 1.14 });
+    if (img) gsap.set(img, { scale: 1.09 });
     ScrollTrigger.create({
       trigger: box,
       start: 'top 90%',
@@ -76,14 +76,14 @@ export function initScrollChoreography() {
       onEnter: () => {
         gsap.to(box, {
           clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.85,
+          duration: 0.82,
           ease: 'power4.out',
           clearProps: 'clipPath'
         });
         if (img) {
           gsap.to(img, {
             scale: 1,
-            duration: 1.0,
+            duration: 0.96,
             ease: 'power3.out',
             clearProps: 'transform'
           });
@@ -92,11 +92,39 @@ export function initScrollChoreography() {
     });
   });
 
+  // Factual integer counter animation (tabular-nums, runs once on scroll)
+  document.querySelectorAll('[data-counter]').forEach((el) => {
+    if (el.dataset.motionBound || !el.isConnected) return;
+    el.dataset.motionBound = '1';
+    const target = parseInt(el.dataset.counter || '', 10);
+    if (!Number.isFinite(target) || target <= 0) return;
+    const state = { val: 0 };
+    el.textContent = '0';
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => {
+        gsap.to(state, {
+          val: target,
+          duration: 0.95,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = String(Math.round(state.val));
+          },
+          onComplete: () => {
+            el.textContent = String(target);
+          }
+        });
+      }
+    });
+  });
+
   // Subtle GPU-only reveals for general sections (avoid scrollTrigger kill race on nested elements)
   document.querySelectorAll('[data-reveal]').forEach((el) => {
     if (el.dataset.motionBound || !el.isConnected) return;
     el.dataset.motionBound = '1';
-    gsap.set(el, { opacity: 0.01, y: 18 });
+    gsap.set(el, { opacity: 0.01, y: 20 });
     ScrollTrigger.create({
       trigger: el,
       start: 'top 92%',
@@ -105,7 +133,7 @@ export function initScrollChoreography() {
         gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 0.58,
+          duration: 0.6,
           ease: 'power3.out',
           clearProps: 'transform,opacity'
         });
@@ -113,7 +141,7 @@ export function initScrollChoreography() {
     });
   });
 
-  // Staggered reveals for grouped items
+  // Staggered cascade reveals for grouped items
   document.querySelectorAll('[data-reveal-group]').forEach((group) => {
     if (group.dataset.motionBound) return;
     group.dataset.motionBound = '1';
@@ -121,12 +149,12 @@ export function initScrollChoreography() {
     if (!items.length) return;
     gsap.fromTo(
       items,
-      { opacity: 0.01, y: 16 },
+      { opacity: 0.01, y: 20 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.52,
-        stagger: 0.045,
+        duration: 0.56,
+        stagger: 0.07,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
