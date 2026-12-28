@@ -1,24 +1,31 @@
 import EmblaCarousel from 'embla-carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initLayout } from '../components/layout.js';
 import { initPanoramaStrips, initScrollChoreography, isReducedMotion } from '../components/motion.js';
-import { VEHICLES, ARTICLES } from '../data/dealer-data.js';
+import { VEHICLES, ARTICLES, formatRupiah } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
 
+gsap.registerPlugin(ScrollTrigger);
 initLayout('beranda');
 
 const reduced = isReducedMotion();
+const witStatus = getAmbonShowroomStatus();
 
 const homeBentoStatus = document.getElementById('home-bento-status');
 if (homeBentoStatus) {
-  const st = getAmbonShowroomStatus();
   homeBentoStatus.innerHTML = `
-    <span class="status-pill ${st.isOpen ? 'is-open' : 'is-closed'}">
+    <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}">
       <i class="status-dot" aria-hidden="true"></i>
-      <span>${st.badge} &middot; ${st.detail}</span>
+      <span>${witStatus.badge} &middot; ${witStatus.detail}</span>
     </span>
   `;
+}
+
+const workshopWitEl = document.getElementById('sb-workshop-wit');
+if (workshopWitEl) {
+  workshopWitEl.textContent = `${witStatus.badge} · Passo`;
 }
 
 // 1. Hero Full-Bleed Photographic Carousel (Embla + Synchronized Progress Rail)
@@ -113,7 +120,7 @@ const catalogViewport = document.getElementById('vw-catalog-viewport');
 const catalogTrack = document.getElementById('lineup-grid');
 const vwPrev = document.getElementById('vw-prev');
 const vwNext = document.getElementById('vw-next');
-const catTabs = Array.from(document.querySelectorAll('.cat-tab'));
+const catTabs = Array.from(document.querySelectorAll('#katalog .cat-tab'));
 
 let catalogEmbla = null;
 
@@ -199,6 +206,252 @@ catTabs.forEach((tab) => {
 
 // 3. Opsi A: Expanding Panorama Strips (Services 3S on Dark Stage)
 initPanoramaStrips(document.getElementById('panorama-strips'));
+
+// 3B. Interactive 5-Cell Studio Bento Mechanics
+// (a) Cursor-tracked radial spotlight across Bento cards (desktop pointers)
+const bentoGridEl = document.getElementById('studio-bento-grid');
+if (bentoGridEl && !reduced && window.matchMedia('(pointer: fine)').matches) {
+  const sbCards = Array.from(bentoGridEl.querySelectorAll('.sb-card'));
+  bentoGridEl.addEventListener('pointermove', (e) => {
+    sbCards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  }, { passive: true });
+}
+
+// (b) Cell 1: Interactive Studio Segment & Model Switcher
+const STUDIO_SEGMENTS = [
+  {
+    id: 'rocky-hybrid',
+    watermark: 'ROCKY HYBRID',
+    cutImg: '/assets/cars/rocky-hybrid-cut.png',
+    title: 'Rocky e-Smart Hybrid',
+    desc: 'SUV hybrid kompak dengan efisiensi bahan bakar tinggi untuk mobilitas modern Kota Ambon.',
+    seats: '5 Penumpang',
+    engine: '1.2L Hybrid · e-Smart',
+    price: 'Rp 299.850.000*'
+  },
+  {
+    id: 'all-new-xenia',
+    watermark: 'ALL NEW XENIA',
+    cutImg: '/assets/cars/all-new-xenia-cut.png',
+    title: 'All New Xenia',
+    desc: 'MPV keluarga 7 penumpang dengan kabin fleksibel dan pilihan transmisi Manual atau CVT.',
+    seats: '7 Penumpang',
+    engine: '1.3L / 1.5L · MT / CVT',
+    price: 'Rp 229.650.000*'
+  },
+  {
+    id: 'new-sirion',
+    watermark: 'NEW SIRION',
+    cutImg: '/assets/cars/new-sirion-cut.png',
+    title: 'New Sirion',
+    desc: 'City hatchback lincah dan mudah diparkir untuk rute padat harian dalam Kota Ambon.',
+    seats: '5 Penumpang',
+    engine: '1.3L Dual VVT-i · CVT',
+    price: 'Rp 236.350.000*'
+  },
+  {
+    id: 'gran-max-pickup',
+    watermark: 'GRAN MAX PU',
+    cutImg: '/assets/cars/gran-max-pickup-cut.png',
+    title: 'Gran Max Pick Up',
+    desc: 'Kendaraan niaga bak terbuka tangguh untuk logistik toko, proyek, dan usaha di Maluku.',
+    seats: '3 Penumpang',
+    engine: '1.3L / 1.5L · Manual',
+    price: 'Konfirmasi OTR Ambon'
+  }
+];
+
+const segBtns = Array.from(document.querySelectorAll('#sb-seg-tabs .sb-seg-btn'));
+const sbPodium = document.getElementById('sb-podium');
+const sbCarImg = document.getElementById('sb-car-img');
+const sbWatermark = document.getElementById('sb-watermark');
+const sbTitle = document.getElementById('sb-model-title');
+const sbDesc = document.getElementById('sb-model-desc');
+const sbSeats = document.getElementById('sb-spec-seats');
+const sbEngine = document.getElementById('sb-spec-engine');
+const sbPrice = document.getElementById('sb-spec-price');
+const sbCtaDetail = document.getElementById('sb-cta-detail');
+const sbCtaCompare = document.getElementById('sb-cta-compare');
+
+let activeSegIdx = 0;
+
+function setStudioSegment(nextIdx) {
+  if (nextIdx === activeSegIdx || !STUDIO_SEGMENTS[nextIdx]) return;
+  const dir = nextIdx > activeSegIdx ? 1 : -1;
+  activeSegIdx = nextIdx;
+  const item = STUDIO_SEGMENTS[nextIdx];
+
+  segBtns.forEach((btn, i) => {
+    const active = i === nextIdx;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  const applyContent = () => {
+    if (sbCarImg) {
+      sbCarImg.src = item.cutImg;
+      sbCarImg.alt = `Daihatsu ${item.title}`;
+    }
+    if (sbWatermark) sbWatermark.textContent = item.watermark;
+    if (sbTitle) sbTitle.textContent = item.title;
+    if (sbDesc) sbDesc.textContent = item.desc;
+    if (sbSeats) sbSeats.textContent = item.seats;
+    if (sbEngine) sbEngine.textContent = item.engine;
+    if (sbPrice) sbPrice.textContent = item.price;
+    if (sbCtaDetail) sbCtaDetail.href = `/detail-mobil.html?id=${item.id}`;
+    if (sbCtaCompare) sbCtaCompare.href = `/katalog.html?compare=${item.id}#bandingkan`;
+  };
+
+  if (reduced || !sbCarImg) {
+    applyContent();
+    return;
+  }
+
+  gsap.killTweensOf([sbCarImg, sbWatermark]);
+  gsap.to(sbCarImg, {
+    opacity: 0,
+    x: -28 * dir,
+    scale: 0.97,
+    duration: 0.18,
+    ease: 'power2.in',
+    onComplete: () => {
+      applyContent();
+      gsap.fromTo(
+        sbCarImg,
+        { opacity: 0, x: 34 * dir, scale: 0.97 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.48, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+      if (sbWatermark) {
+        gsap.fromTo(
+          sbWatermark,
+          { opacity: 0.2, x: -18 * dir },
+          { opacity: 1, x: 0, duration: 0.52, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+  });
+}
+
+segBtns.forEach((btn) => {
+  btn.addEventListener('click', () => setStudioSegment(Number(btn.dataset.seg)));
+});
+
+// Subtle mouse-move studio depth parallax on Cell 1 Podium
+if (sbPodium && sbCarImg && sbWatermark && !reduced && window.matchMedia('(pointer: fine)').matches) {
+  sbPodium.addEventListener('pointermove', (e) => {
+    const r = sbPodium.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    gsap.to(sbCarImg, { x: nx * 8, y: ny * 4, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+    gsap.to(sbWatermark, { x: nx * -12, duration: 0.55, ease: 'power2.out', overwrite: 'auto' });
+  }, { passive: true });
+
+  sbPodium.addEventListener('pointerleave', () => {
+    gsap.to([sbCarImg, sbWatermark], { x: 0, y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+  });
+}
+
+// (c) Cell 2: Live Mini Credit Instrument (60 Months Tenor)
+const calcModelBtns = Array.from(document.querySelectorAll('#sb-calc-models .sb-m-pill'));
+const calcDpBtns = Array.from(document.querySelectorAll('#sb-calc-dps .sb-dp-btn'));
+const calcMonthlyEl = document.getElementById('sb-calc-monthly');
+const calcDpRpEl = document.getElementById('sb-calc-dp-rp');
+const calcOtrRpEl = document.getElementById('sb-calc-otr-rp');
+const calcDpPctLbl = document.getElementById('sb-dp-pct-lbl');
+const gaugeDpEl = document.getElementById('sb-gauge-dp');
+const gaugeLoanEl = document.getElementById('sb-gauge-loan');
+const calcLinkEl = document.getElementById('sb-calc-link');
+
+let miniModelId = 'all-new-xenia';
+let miniDpPct = 25;
+let currentMonthlyVal = 0;
+
+function updateMiniCalc(animateNum = true) {
+  const car = VEHICLES.find((v) => v.id === miniModelId) || VEHICLES[2];
+  const price = car.priceRef || 229650000;
+  const dpAmount = price * (miniDpPct / 100);
+  const principal = Math.max(0, price - dpAmount);
+  const totalInterest = principal * 0.065 * 5; // 60 months (5 years)
+  const monthly = Math.round((principal + totalInterest) / 60);
+
+  if (calcDpPctLbl) calcDpPctLbl.textContent = `${miniDpPct}%`;
+  if (calcDpRpEl) calcDpRpEl.textContent = formatRupiah(dpAmount);
+  if (calcOtrRpEl) calcOtrRpEl.textContent = `${car.priceLabel}*`;
+  if (gaugeDpEl) gaugeDpEl.style.width = `${miniDpPct}%`;
+  if (gaugeLoanEl) gaugeLoanEl.style.width = `${100 - miniDpPct}%`;
+  if (calcLinkEl) calcLinkEl.href = `/simulasi.html?model=${car.id}`;
+
+  if (!calcMonthlyEl) return;
+  if (!animateNum || reduced || currentMonthlyVal === 0) {
+    currentMonthlyVal = monthly;
+    calcMonthlyEl.textContent = formatRupiah(monthly);
+    return;
+  }
+
+  const tweenObj = { val: currentMonthlyVal };
+  currentMonthlyVal = monthly;
+  gsap.killTweensOf(tweenObj);
+  gsap.to(tweenObj, {
+    val: monthly,
+    duration: 0.48,
+    ease: 'power2.out',
+    onUpdate: () => {
+      calcMonthlyEl.textContent = formatRupiah(tweenObj.val);
+    }
+  });
+}
+
+calcModelBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.cid === miniModelId) return;
+    miniModelId = btn.dataset.cid;
+    calcModelBtns.forEach((b) => {
+      const a = b === btn;
+      b.classList.toggle('is-active', a);
+      b.setAttribute('aria-checked', String(a));
+    });
+    updateMiniCalc(true);
+  });
+});
+
+calcDpBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const nextDp = Number(btn.dataset.dp);
+    if (nextDp === miniDpPct) return;
+    miniDpPct = nextDp;
+    calcDpBtns.forEach((b) => {
+      const a = b === btn;
+      b.classList.toggle('is-active', a);
+      b.setAttribute('aria-checked', String(a));
+    });
+    updateMiniCalc(true);
+  });
+});
+
+updateMiniCalc(false);
+
+// (d) Cell 5: Animated SVG Passo Route Stroke on Scroll
+const routePath = document.getElementById('sb-route-path');
+if (routePath && !reduced && typeof routePath.getTotalLength === 'function') {
+  const len = Math.ceil(routePath.getTotalLength());
+  gsap.set(routePath, { strokeDasharray: len, strokeDashoffset: len });
+  ScrollTrigger.create({
+    trigger: routePath,
+    start: 'top 90%',
+    once: true,
+    onEnter: () => {
+      gsap.to(routePath, {
+        strokeDashoffset: 0,
+        duration: 1.25,
+        ease: 'power3.out'
+      });
+    }
+  });
+}
 
 // 4. Balanced Asymmetric Editorial News Grid (1 Lead + 3 Indexed Rows)
 const newsGrid = document.getElementById('home-news-grid');

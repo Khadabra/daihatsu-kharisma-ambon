@@ -269,94 +269,229 @@
       </div>
     </section>
 
-    <!-- 3B. Asymmetric Architectural Bento Showcase (High-Density Regional Proof & Ownership Tools) -->
-    <section class="section arch-bento-sec" id="keunggulan-home">
+    <!-- 3B. Interactive 5-Cell Automotive Studio Bento (Live Segment Stage + Live Credit Instrument + 3S Visual Cards) -->
+    <section class="section studio-bento-sec" id="keunggulan-home">
       <div class="container">
         <div class="section-flex-head">
           <div>
             <span class="eyebrow">Ekosistem Kepemilikan Passo</span>
-            <h2 class="section-title vw-heading" data-heading-reveal>Satu Pusat Resmi untuk <strong>Jalanan Ambon &amp; Maluku</strong></h2>
+            <h2 class="section-title vw-heading" data-heading-reveal>Eksplorasi Segmen, <strong>Kredit &amp; Layanan 3S</strong></h2>
           </div>
           <div id="home-bento-status"></div>
         </div>
 
-        <div class="arch-bento-grid" data-reveal-group>
-          <!-- Tall Visual Lead Cell (Spans 2 Rows) -->
-          <article class="bento-cell bento-lead">
-            <div class="bento-lead-stage" data-curtain>
-              <img src="/assets/stages/stage-coastal.jpg" alt="Panorama jalur pesisir Ambon" class="bento-stage-bg" width="900" height="520" loading="lazy">
-              <div class="bento-stage-scrim" aria-hidden="true"></div>
-              <img src="/assets/cars/new-terios-stage.png" alt="Daihatsu New Terios" class="bento-stage-car" width="560" height="330" loading="lazy">
-              <span class="bento-stage-badge">Passo, Baguala &middot; Kota Ambon</span>
+        <div class="studio-bento-grid" id="studio-bento-grid" data-reveal-group>
+          <!-- CELL 1 (7 Cols): Interactive Studio Segment & Model Switcher -->
+          <article class="sb-card sb-stage-card">
+            <div class="sb-stage-head">
+              <span class="sb-micro-label">PANGGUNG SEGMEN INTERAKTIF</span>
+              <div class="sb-seg-tabs" id="sb-seg-tabs" role="tablist" aria-label="Pilih segmen kendaraan">
+                <button type="button" class="sb-seg-btn is-active" data-seg="0" role="tab" aria-selected="true">01 &middot; SUV</button>
+                <button type="button" class="sb-seg-btn" data-seg="1" role="tab" aria-selected="false">02 &middot; MPV</button>
+                <button type="button" class="sb-seg-btn" data-seg="2" role="tab" aria-selected="false">03 &middot; City</button>
+                <button type="button" class="sb-seg-btn" data-seg="3" role="tab" aria-selected="false">04 &middot; Niaga</button>
+              </div>
             </div>
-            <div class="bento-lead-body">
-              <h3>Lini Kendaraan Sesuai Kontur Kota &amp; Pesisir</h3>
-              <p>Mulai dari hatchback hemat dalam kota, MPV 7 penumpang, SUV ground clearance tinggi, hingga pikap Gran Max untuk distribusi usaha lokal.</p>
 
-              <div class="bento-counter-row" aria-label="Cakupan lini kendaraan dan operasional">
-                <div class="bento-counter-item">
-                  <strong><span data-counter="10">10</span> Unit</strong>
-                  <span>Lineup Resmi</span>
-                </div>
-                <div class="bento-counter-item">
-                  <strong><span data-counter="4">4</span> Segmen</strong>
-                  <span>SUV, MPV, City &amp; Niaga</span>
-                </div>
-                <div class="bento-counter-item">
-                  <strong><span data-counter="6">6</span> Hari</strong>
-                  <span>Layanan WIT</span>
-                </div>
+            <div class="sb-podium" id="sb-podium">
+              <div class="sb-podium-grid" aria-hidden="true"></div>
+              <div class="sb-watermark" id="sb-watermark" aria-hidden="true">ROCKY HYBRID</div>
+              <img
+                src="/assets/cars/rocky-hybrid-cut.png"
+                alt="Daihatsu Rocky e-Smart Hybrid"
+                class="sb-podium-car"
+                id="sb-car-img"
+                width="620"
+                height="360"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="sb-stage-dock">
+              <div class="sb-dock-copy">
+                <h3 id="sb-model-title">Rocky e-Smart Hybrid</h3>
+                <p id="sb-model-desc">SUV hybrid kompak dengan efisiensi tinggi untuk mobilitas modern di Kota Ambon.</p>
               </div>
 
-              <div class="bento-lead-actions">
-                <a href="/katalog.html" class="btn btn-primary btn-sm">Buka Katalog Lengkap</a>
-                <a href="/katalog.html#bandingkan" class="btn btn-outline btn-sm">Bandingkan 2 Model</a>
+              <div class="sb-dock-bar">
+                <div class="sb-telemetry-chips">
+                  <div class="sb-t-chip">
+                    <span>Kapasitas</span>
+                    <strong id="sb-spec-seats">5 Penumpang</strong>
+                  </div>
+                  <div class="sb-t-chip">
+                    <span>Mesin &amp; Transmisi</span>
+                    <strong id="sb-spec-engine">1.2L Hybrid &middot; e-Smart</strong>
+                  </div>
+                  <div class="sb-t-chip">
+                    <span>Referensi Awal</span>
+                    <strong id="sb-spec-price">Rp 299.850.000*</strong>
+                  </div>
+                </div>
+
+                <div class="sb-dock-ctas">
+                  <a href="/detail-mobil.html?id=rocky-hybrid" class="btn btn-primary btn-sm" id="sb-cta-detail">Detail Unit</a>
+                  <a href="/katalog.html?compare=rocky-hybrid#bandingkan" class="btn btn-outline btn-sm" id="sb-cta-compare">Bandingkan</a>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Top-Right Wide Cell (Spans 2 Columns) -->
-          <article class="bento-cell bento-wide">
-            <div class="bento-wide-copy">
-              <span class="bento-kicker">01 &middot; Struktur Pembiayaan</span>
-              <h3>Simulasi DP, Tenor &amp; Tukar Tambah dalam Satu Layar</h3>
-              <p>Atur besaran uang muka mulai 20% dan tenor 12 hingga 60 bulan untuk melihat proyeksi angsuran sebelum berkonsultasi dengan tim sales.</p>
-              <div class="bento-pill-list">
-                <a href="/simulasi.html?model=new-sigra" class="bento-jump-pill">New Sigra</a>
-                <a href="/simulasi.html?model=all-new-xenia" class="bento-jump-pill">All New Xenia</a>
-                <a href="/simulasi.html?model=new-terios" class="bento-jump-pill">New Terios</a>
-                <a href="/simulasi.html?model=rocky-hybrid" class="bento-jump-pill">Rocky Hybrid</a>
+          <!-- CELL 2 (5 Cols): Brushed-Carbon Live Mini Credit Estimator -->
+          <article class="sb-card sb-calc-card">
+            <div class="sb-calc-top">
+              <div class="sb-calc-head-row">
+                <span class="sb-kicker-light">INSTRUMEN KREDIT CEPAT</span>
+                <span class="sb-tenor-tag">Tenor 60 Bln</span>
+              </div>
+
+              <div class="sb-calc-models" id="sb-calc-models" role="radiogroup" aria-label="Pilih model untuk estimasi cepat">
+                <button type="button" class="sb-m-pill" data-cid="new-sigra" role="radio" aria-checked="false">Sigra</button>
+                <button type="button" class="sb-m-pill is-active" data-cid="all-new-xenia" role="radio" aria-checked="true">Xenia</button>
+                <button type="button" class="sb-m-pill" data-cid="new-rocky" role="radio" aria-checked="false">Rocky</button>
+                <button type="button" class="sb-m-pill" data-cid="new-terios" role="radio" aria-checked="false">Terios</button>
+              </div>
+
+              <div class="sb-dp-switch" id="sb-calc-dps" role="radiogroup" aria-label="Pilih uang muka DP">
+                <button type="button" class="sb-dp-btn" data-dp="20" role="radio" aria-checked="false">DP 20%</button>
+                <button type="button" class="sb-dp-btn is-active" data-dp="25" role="radio" aria-checked="true">DP 25%</button>
+                <button type="button" class="sb-dp-btn" data-dp="30" role="radio" aria-checked="false">DP 30%</button>
               </div>
             </div>
-            <div class="bento-wide-cta">
-              <a href="/simulasi.html" class="bento-circle-link" aria-label="Buka halaman Simulasi Kredit">
-                <span>Hitung Kredit</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+
+            <div class="sb-calc-readout">
+              <span class="sb-readout-cap">Estimasi Angsuran Bulanan</span>
+              <div class="sb-readout-figure">
+                <strong id="sb-calc-monthly">Rp 3.800.000</strong>
+                <span>/ bln*</span>
+              </div>
+
+              <div class="sb-gauge-track" aria-hidden="true">
+                <span class="sb-gauge-dp" id="sb-gauge-dp" style="width:25%"></span>
+                <span class="sb-gauge-loan" id="sb-gauge-loan" style="width:75%"></span>
+              </div>
+
+              <div class="sb-gauge-meta">
+                <div>
+                  <span>Uang Muka (<em id="sb-dp-pct-lbl">25%</em>)</span>
+                  <strong id="sb-calc-dp-rp">Rp 57.412.500</strong>
+                </div>
+                <div>
+                  <span>Harga Referensi</span>
+                  <strong id="sb-calc-otr-rp">Rp 229.650.000*</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="sb-calc-foot">
+              <a href="/simulasi.html?model=all-new-xenia" class="sb-calc-cta" id="sb-calc-link">
+                <span>Simulasi Lengkap &amp; Trade-In</span>
+                <span class="sb-round-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
               </a>
             </div>
           </article>
 
-          <!-- Bottom-Right Cell 1 -->
-          <article class="bento-cell bento-sub">
-            <span class="bento-kicker">02 &middot; Bengkel Resmi Passo</span>
-            <h3>Servis Berkala &amp; Suku Cadang Asli</h3>
-            <p>Pendaftaran jadwal bengkel Senin sampai Sabtu WIT untuk menjaga performa mesin dan riwayat perawatan resmi.</p>
-            <a href="/servis.html" class="text-arrow-link">
-              <span>Booking Jadwal Servis</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </a>
-          </article>
+          <!-- CELL 3 (4 Cols): Full-Bleed Atmospheric 3S Workshop Card -->
+          <a href="/servis.html" class="sb-card sb-workshop-card">
+            <img src="/assets/hero/hero-3-service.jpg" alt="Bengkel resmi 3S Daihatsu Passo Ambon" class="sb-workshop-bg" width="720" height="480" loading="lazy">
+            <div class="sb-workshop-scrim" aria-hidden="true"></div>
 
-          <!-- Bottom-Right Cell 2 (Architectural Charcoal Accent) -->
-          <article class="bento-cell bento-sub is-dark-cell">
-            <span class="bento-kicker">03 &middot; Ritel &amp; Armada Usaha</span>
-            <h3>Konsultan Sales &amp; Fleet Ambon</h3>
-            <p>Pendampingan pembelian keluarga, pengajuan leasing, hingga pengadaan armada Gran Max untuk usaha di Maluku.</p>
-            <a href="/tim-sales.html" class="text-arrow-link is-on-dark">
+            <div class="sb-workshop-top">
+              <span class="sb-glass-tag" id="sb-workshop-wit">Bengkel Resmi 3S</span>
+            </div>
+
+            <div class="sb-workshop-bottom">
+              <div class="sb-mini-tags">
+                <span>Servis Berkala</span>
+                <span>Genuine Parts</span>
+              </div>
+              <h3>Bengkel Resmi &amp; Suku Cadang Passo</h3>
+              <div class="sb-card-action-bar is-light">
+                <span>Booking Jadwal Bengkel</span>
+                <span class="sb-round-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- CELL 4 (4 Cols): Editorial Sales & Fleet Concierge Card with Fanning Portrait Stack -->
+          <a href="/tim-sales.html" class="sb-card sb-concierge-card">
+            <div class="sb-concierge-top">
+              <div class="sb-avatar-stack" aria-hidden="true">
+                <img src="/assets/sales/sales-01.jpg" alt="" width="48" height="48" loading="lazy">
+                <img src="/assets/sales/sales-02.jpg" alt="" width="48" height="48" loading="lazy">
+                <img src="/assets/sales/sales-03.jpg" alt="" width="48" height="48" loading="lazy">
+                <img src="/assets/sales/sales-06.jpg" alt="" width="48" height="48" loading="lazy">
+              </div>
+              <span class="sb-slot-badge">4 Slot &middot; Contoh</span>
+            </div>
+
+            <div class="sb-concierge-mid">
+              <span class="sb-micro-label">RITEL KELUARGA &amp; FLEET USAHA</span>
+              <h3>Tim Konsultan Sales Maluku</h3>
+              <div class="sb-capability-pills">
+                <span>Kredit &amp; OTR</span>
+                <span>Tukar Tambah</span>
+                <span>Armada Gran Max</span>
+              </div>
+            </div>
+
+            <div class="sb-card-action-bar">
               <span>Pilih Konsultan Resmi</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </a>
-          </article>
+              <span class="sb-round-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- CELL 5 (4 Cols): Passo Hub Telemetry & Animated SVG Route Card -->
+          <a href="/lokasi.html" class="sb-card sb-telemetry-card">
+            <div class="sb-route-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 116" fill="none" xmlns="http://www.w3.org/2000/svg" class="sb-route-svg">
+                <line x1="0" y1="28" x2="360" y2="28" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="0" y1="62" x2="360" y2="62" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="0" y1="96" x2="360" y2="96" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="84" y1="0" x2="84" y2="116" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="188" y1="0" x2="188" y2="116" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="286" y1="0" x2="286" y2="116" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <path d="M18 94 C78 88, 114 42, 178 48 C226 52, 248 28, 286 34" stroke="rgba(255,255,255,0.18)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
+                <path id="sb-route-path" d="M18 94 C78 88, 114 42, 178 48 C226 52, 248 28, 286 34" stroke="#D4002A" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="18" cy="94" r="4" fill="#9ba3b0"/>
+                <circle cx="286" cy="34" r="11" fill="rgba(212,0,42,0.24)"/>
+                <circle cx="286" cy="34" r="5" fill="#D4002A" stroke="#fff" stroke-width="1.8"/>
+                <text x="274" y="60" text-anchor="end" fill="#e5e8ef" font-size="10.5" font-weight="700" font-family="Manrope, sans-serif">PASSO, BAGUALA</text>
+              </svg>
+            </div>
+
+            <div class="sb-telemetry-counts">
+              <div class="sb-count-box">
+                <strong class="sb-num"><span data-counter="10">10</span></strong>
+                <span class="sb-num-lbl">Model Resmi</span>
+              </div>
+              <div class="sb-count-box">
+                <strong class="sb-num"><span data-counter="4">4</span></strong>
+                <span class="sb-num-lbl">Segmen Unit</span>
+              </div>
+              <div class="sb-count-box">
+                <strong class="sb-num"><span data-counter="6">6</span></strong>
+                <span class="sb-num-lbl">Hari WIT</span>
+              </div>
+            </div>
+
+            <div class="sb-telemetry-addr">
+              <span>Jl. Laksdya Leo Wattimena, Kota Ambon 97232</span>
+            </div>
+
+            <div class="sb-card-action-bar is-light">
+              <span>Peta &amp; Petunjuk Arah</span>
+              <span class="sb-round-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
