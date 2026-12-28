@@ -100,6 +100,11 @@ if (heroViewport) {
   heroEmbla.on('select', onHeroSelect);
   onHeroSelect();
 
+  window.addEventListener('ks:page-revealed', () => {
+    runHeroProgress(heroEmbla.selectedScrollSnap());
+    resetHeroAutoplay();
+  }, { once: true });
+
   heroPrev?.addEventListener('click', () => { heroEmbla.scrollPrev(); resetHeroAutoplay(); });
   heroNext?.addEventListener('click', () => { heroEmbla.scrollNext(); resetHeroAutoplay(); });
   heroSegBtns.forEach((btn) => {

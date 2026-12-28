@@ -1,5 +1,6 @@
 import { DEALER, FAQS, VEHICLES } from '../data/dealer-data.js';
 import { initMotion } from './motion.js';
+import { initPageTransition } from './page-transition.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
 
 function renderMegaCars(filterCat = 'all') {
@@ -347,11 +348,10 @@ export function initLayout(activeKey = 'beranda') {
   });
 
   megaBackdrop?.addEventListener('click', closeAllMegas);
-  megaPanels.forEach((panel) => {
-    panel.addEventListener('click', (e) => e.stopPropagation());
-  });
-  document.addEventListener('click', () => {
-    if (activeMegaId) closeAllMegas();
+  document.addEventListener('click', (e) => {
+    if (activeMegaId && !e.target.closest('.mega-panel, .mega-trigger')) {
+      closeAllMegas();
+    }
   });
 
   // Live filter inside Model Mobil mega-menu
@@ -561,5 +561,6 @@ export function initLayout(activeKey = 'beranda') {
     }
   });
 
-  requestAnimationFrame(() => initMotion());
+  initMotion();
+  initPageTransition();
 }

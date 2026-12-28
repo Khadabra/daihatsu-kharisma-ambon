@@ -9143,3 +9143,337 @@ strong > [data-counter],
     transition: none !important;
   }
 }
+
+/* =====================================================================
+   CINEMATIC DAIHATSU INTRO LOADER & INTER-PAGE TRANSITION CURTAIN
+   ===================================================================== */
+
+html.ks-intro-lock,
+html.ks-intro-lock body {
+  overflow: hidden;
+}
+
+@keyframes ksLoaderSafety {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.ks-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(ellipse at 50% 44%, #131824 0%, #0b0e15 58%, #07090d 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 2px solid var(--accent);
+  will-change: transform;
+  animation: ksLoaderSafety 0.4s ease 3.8s forwards;
+}
+
+.ks-loader.is-done,
+.ks-loader[hidden] {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Angled Architectural Speed Beams (Obsidian Slate Left + Dual Daihatsu Crimson Right) */
+.ks-diag {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  pointer-events: none;
+  transform: skewX(-22deg);
+}
+
+.ks-diag-left {
+  left: -12%;
+  width: 28%;
+  background: linear-gradient(180deg, rgba(36, 46, 68, 0.48) 0%, rgba(16, 20, 30, 0.08) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ks-diag-right-a {
+  right: 8%;
+  width: 14px;
+  background: linear-gradient(180deg, rgba(212, 0, 42, 0.72) 0%, rgba(212, 0, 42, 0.04) 88%);
+}
+
+.ks-diag-right-b {
+  right: -2%;
+  width: 78px;
+  background: linear-gradient(180deg, rgba(212, 0, 42, 0.88) 0%, rgba(212, 0, 42, 0.14) 65%, transparent 100%);
+}
+
+/* Center Stage Layout */
+.ks-intro-stage {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 90vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.ks-intro-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.ks-intro-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(216, 223, 236, 0.72);
+}
+
+.ks-intro-brand,
+.ks-transit-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ks-emblem-svg {
+  width: 66px;
+  height: 39px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 22px rgba(212, 0, 42, 0.38));
+}
+
+.ks-brand-word {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.05rem);
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+/* Rolling Alloy Wheel & 14-Dash Telemetry Runway */
+.ks-runway-wrap {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ks-slipstream {
+  position: absolute;
+  top: 47%;
+  left: 8%;
+  width: 46%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ks-slip-red {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 0, 42, 0.85) 100%);
+}
+
+.ks-slip-silver {
+  display: block;
+  height: 1px;
+  width: 78%;
+  margin-left: auto;
+  background: linear-gradient(90deg, transparent 0%, rgba(190, 202, 224, 0.35) 100%);
+}
+
+.ks-wheel-mover {
+  position: relative;
+  z-index: 3;
+  width: 132px;
+  height: 132px;
+  margin-bottom: 10px;
+  will-change: transform;
+}
+
+.ks-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ks-road-track {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.ks-road-dash {
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ks-road-dash.is-lit {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(212, 0, 42, 0.65);
+}
+
+.ks-intro-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(206, 214, 228, 0.72);
+}
+
+.ks-intro-pct {
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ks-skip-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  z-index: 4;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.ks-skip-btn:hover {
+  border-color: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.ks-laser-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ks-laser-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #9e001f 0%, #ff1e4c 100%);
+  box-shadow: 0 0 14px rgba(212, 0, 42, 0.8);
+}
+
+/* Compact Page-to-Page Transit Mode */
+.ks-transit-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.ks-transit-lockup .ks-emblem-svg {
+  width: 52px;
+  height: 31px;
+}
+
+.ks-transit-lockup .ks-brand-word {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.ks-transit-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(218, 225, 238, 0.82);
+}
+
+.ks-transit-bar {
+  width: 168px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.ks-transit-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .ks-diag-right-b {
+    width: 44px;
+  }
+
+  .ks-intro-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+  }
+
+  .ks-emblem-svg {
+    width: 52px;
+    height: 31px;
+  }
+
+  .ks-wheel-mover {
+    width: 108px;
+    height: 108px;
+  }
+
+  .ks-runway-wrap {
+    height: 134px;
+  }
+
+  .ks-road-track {
+    gap: 6px;
+  }
+
+  .ks-skip-btn {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-loader {
+    display: none !important;
+  }
+}
