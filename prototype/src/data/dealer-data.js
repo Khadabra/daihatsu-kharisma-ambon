@@ -15,31 +15,51 @@ export const formatRupiah = (n) => 'Rp ' + Math.round(n).toString().replace(/\B(
 
 export const CATEGORY_COLORS = {
   SUV: [
-    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
-    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c' },
-    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a' },
-    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22' }
+    { name: 'Dark Navy Blue', hex: '#143c70', border: '#143c70', tone: 'chromatic' },
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb', tone: 'white' },
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba', tone: 'silver' },
+    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c', tone: 'grey' },
+    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a', tone: 'chromatic' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22', tone: 'black' }
   ],
   MPV: [
-    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
-    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba' },
-    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c' },
-    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a' }
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba', tone: 'silver' },
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb', tone: 'white' },
+    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c', tone: 'grey' },
+    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a', tone: 'chromatic' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22', tone: 'black' }
   ],
   Hatchback: [
-    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
-    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a' },
-    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba' },
-    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22' }
+    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a', tone: 'chromatic' },
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb', tone: 'white' },
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba', tone: 'silver' },
+    { name: 'Dark Navy Blue', hex: '#143c70', border: '#143c70', tone: 'chromatic' },
+    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c', tone: 'grey' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22', tone: 'black' }
   ],
   Niaga: [
-    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
-    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba' },
-    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22' }
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb', tone: 'white' },
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba', tone: 'silver' },
+    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c', tone: 'grey' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22', tone: 'black' }
   ]
 };
 
 export function getColorsForVehicle(vehicle) {
+  if (vehicle?.id === 'new-rocky') {
+    return [
+      { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb', tone: 'white' },
+      { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a', tone: 'chromatic' },
+      { name: 'Dark Navy Blue', hex: '#143c70', border: '#143c70', tone: 'chromatic' },
+      { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba', tone: 'silver' },
+      { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c', tone: 'grey' },
+      { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22', tone: 'black' }
+    ];
+  }
+  if (vehicle?.id === 'new-terios' || vehicle?.id === 'all-new-xenia' || vehicle?.id === 'new-sigra') {
+    const base = CATEGORY_COLORS[vehicle.category] || CATEGORY_COLORS.MPV;
+    return base.filter((c) => c.name !== 'Dark Navy Blue');
+  }
   return CATEGORY_COLORS[vehicle?.category] || CATEGORY_COLORS.MPV;
 }
 
@@ -61,6 +81,8 @@ export const VEHICLES = [
     priceLabel: 'Rp 299.850.000',
     image: '/assets/cars/rocky-hybrid.png',
     stageImage: '/assets/cars/rocky-hybrid-stage.png',
+    paintMask: '/assets/cars/rocky-hybrid-mask.png',
+    defaultColor: 'Dark Navy Blue',
     stageBackdrop: '/assets/stages/stage-coastal.jpg',
     seats: '5 Penumpang',
     seatsShort: '5',
@@ -87,6 +109,7 @@ export const VEHICLES = [
     priceLabel: 'Rp 249.450.000',
     image: '/assets/cars/new-terios.png',
     stageImage: '/assets/cars/new-terios-stage.png',
+    defaultColor: 'Classic Silver Metallic',
     stageBackdrop: '/assets/stages/stage-coastal.jpg',
     seats: '7 Penumpang',
     seatsShort: '7',
@@ -115,6 +138,7 @@ export const VEHICLES = [
     priceLabel: 'Rp 229.650.000',
     image: '/assets/cars/all-new-xenia.png',
     stageImage: '/assets/cars/all-new-xenia-stage.png',
+    defaultColor: 'Classic Silver Metallic',
     stageBackdrop: '/assets/stages/stage-studio.jpg',
     seats: '7 Penumpang',
     seatsShort: '7',
@@ -143,6 +167,7 @@ export const VEHICLES = [
     priceLabel: 'Rp 144.200.000',
     image: '/assets/cars/new-sigra.png',
     stageImage: '/assets/cars/new-sigra-stage.png',
+    defaultColor: 'Classic Silver Metallic',
     stageBackdrop: '/assets/stages/stage-studio.jpg',
     seats: '7 Penumpang',
     seatsShort: '7',
@@ -171,6 +196,8 @@ export const VEHICLES = [
     priceLabel: 'Rp 215.800.000',
     image: '/assets/cars/new-rocky.png',
     stageImage: '/assets/cars/new-rocky-stage.png',
+    paintMask: '/assets/cars/new-rocky-mask.png',
+    defaultColor: 'Icy White',
     stageBackdrop: '/assets/stages/stage-coastal.jpg',
     seats: '5 Penumpang',
     seatsShort: '5',
@@ -199,6 +226,8 @@ export const VEHICLES = [
     priceLabel: 'Rp 236.350.000',
     image: '/assets/cars/new-sirion.png',
     stageImage: '/assets/cars/new-sirion-stage.png',
+    paintMask: '/assets/cars/new-sirion-mask.png',
+    defaultColor: 'Compagno Red',
     stageBackdrop: '/assets/stages/stage-urban.jpg',
     seats: '5 Penumpang',
     seatsShort: '5',
@@ -226,6 +255,8 @@ export const VEHICLES = [
     priceLabel: 'Rp 141.200.000',
     image: '/assets/cars/all-new-ayla.png',
     stageImage: '/assets/cars/all-new-ayla-stage.png',
+    paintMask: '/assets/cars/all-new-ayla-mask.png',
+    defaultColor: 'Compagno Red',
     stageBackdrop: '/assets/stages/stage-urban.jpg',
     seats: '5 Penumpang',
     seatsShort: '5',
@@ -253,6 +284,7 @@ export const VEHICLES = [
     priceLabel: 'Rp 245.250.000',
     image: '/assets/cars/luxio.png',
     stageImage: '/assets/cars/luxio-stage.png',
+    defaultColor: 'Rock Grey Metallic',
     stageBackdrop: '/assets/stages/stage-studio.jpg',
     seats: '8 Penumpang',
     seatsShort: '8',
@@ -280,6 +312,7 @@ export const VEHICLES = [
     priceLabel: 'Konfirmasi OTR Ambon',
     image: '/assets/cars/gran-max-minibus.png',
     stageImage: '/assets/cars/gran-max-minibus-stage.png',
+    defaultColor: 'Classic Silver Metallic',
     stageBackdrop: '/assets/stages/stage-industrial.jpg',
     seats: '9 - 11 Penumpang',
     seatsShort: '9-11',
@@ -307,6 +340,7 @@ export const VEHICLES = [
     priceLabel: 'Konfirmasi OTR Ambon',
     image: '/assets/cars/gran-max-pickup.png',
     stageImage: '/assets/cars/gran-max-pickup-stage.png',
+    defaultColor: 'Icy White',
     stageBackdrop: '/assets/stages/stage-industrial.jpg',
     seats: '3 Penumpang',
     seatsShort: '3',

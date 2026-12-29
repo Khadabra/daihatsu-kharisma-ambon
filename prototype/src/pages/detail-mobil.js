@@ -14,9 +14,10 @@ const v = VEHICLES.find((x) => x.id === id) || VEHICLES[2];
 document.title = `${v.name} | Daihatsu Kharisma Sentosa Ambon`;
 
 const colors = getColorsForVehicle(v);
+const defaultColorName = v.defaultColor || colors[0]?.name || 'Icy White';
 let pickedVariant = v.variants[0]?.name || '';
 let pickedPrice = v.variants[0]?.price || v.priceLabel;
-let pickedColor = colors[0]?.name || 'Icy White';
+let pickedColor = colors.some((c) => c.name === defaultColorName) ? defaultColorName : (colors[0]?.name || 'Icy White');
 let miniDpPct = 25;
 
 function buildUnitSummary() {
@@ -70,7 +71,14 @@ if (heroEl) {
 
         <div class="vdp-car-col">
           <span class="vdp-car-shadow" aria-hidden="true"></span>
-          <img src="${v.stageImage}" alt="Daihatsu ${v.name}" class="vdp-car-img" width="640" height="380" fetchpriority="high">
+          <div class="vdp-car-render-box">
+            <img src="${v.stageImage}" alt="Daihatsu ${v.name}" class="vdp-car-img" id="vdp-car-img" width="1280" height="800" fetchpriority="high">
+            <canvas class="vdp-car-canvas" id="vdp-car-canvas" width="1280" height="800" hidden aria-hidden="true"></canvas>
+          </div>
+          <div class="vdp-stage-color-pill" id="vdp-stage-color-pill">
+            <i class="vdp-stage-dot" style="background:${(colors.find((c) => c.name === pickedColor) || colors[0])?.hex || '#f4f4f2'}"></i>
+            <span id="vdp-stage-color-text">Warna: ${pickedColor}</span>
+          </div>
         </div>
       </div>
 
@@ -177,16 +185,208 @@ function renderVariants() {
 }
 renderVariants();
 
-// 2B. Color Swatch Preference + Inline Mini Credit Estimate
+// 2B. Live Automotive Visual Color Switcher + Inline Mini Credit Estimate
+let paintBufferReady = false;
+let paintBufferLoading = false;
+let cachedCarData = null;
+let cachedMaskAlpha = null;
+let cachedMedLum = 0.52;
+
+function loadImageEl(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+async function ensurePaintBuffers() {
+  if (paintBufferReady || paintBufferLoading || !v.paintMask) return paintBufferReady;
+  paintBufferLoading = true;
+  try {
+    const [carImg, maskImg] = await Promise.all([
+      loadImageEl(v.stageImage),
+      loadImageEl(v.paintMask)
+    ]);
+    const W = 1280;
+    const H = 800;
+    const offCar = document.createElement('canvas');
+    offCar.width = W;
+    offCar.height = H;
+    const ctxC = offCar.getContext('2d', { willReadFrequently: true });
+    ctxC.drawImage(carImg, 0, 0, W, H);
+    cachedCarData = ctxC.getImageData(0, 0, W, H).data;
+
+    const offMask = document.createElement('canvas');
+    offMask.width = W;
+    offMask.height = H;
+    const ctxM = offMask.getContext('2d', { willReadFrequently: true });
+    ctxM.drawImage(maskImg, 0, 0, W, H);
+    const mData = ctxM.getImageData(0, 0, W, H).data;
+
+    cachedMaskAlpha = new Float32Array(W * H);
+    const lums = [];
+    for (let i = 0; i < W * H; i++) {
+      const mVal = mData[i * 4] / 255.0;
+      cachedMaskAlpha[i] = mVal;
+      if (mVal > 0.65 && (i % 7 === 0)) {
+        const idx = i * 4;
+        const l = (0.299 * cachedCarData[idx] + 0.587 * cachedCarData[idx + 1] + 0.114 * cachedCarData[idx + 2]) / 255.0;
+        lums.push(l);
+      }
+    }
+    if (lums.length) {
+      lums.sort((a, b) => a - b);
+      cachedMedLum = Math.max(0.22, lums[Math.floor(lums.length * 0.5)]);
+    }
+    paintBufferReady = true;
+  } catch {
+    paintBufferReady = false;
+  } finally {
+    paintBufferLoading = false;
+  }
+  return paintBufferReady;
+}
+
+function hexToRgbNorm(hex) {
+  const clean = String(hex || '#f4f4f2').replace('#', '');
+  return [
+    parseInt(clean.slice(0, 2), 16) / 255.0,
+    parseInt(clean.slice(2, 4), 16) / 255.0,
+    parseInt(clean.slice(4, 6), 16) / 255.0
+  ];
+}
+
+async function applyVisualVehicleColor(colorObj) {
+  const carImgEl = document.getElementById('vdp-car-img');
+  const canvasEl = document.getElementById('vdp-car-canvas');
+  const pillText = document.getElementById('vdp-stage-color-text');
+  const pillDot = document.querySelector('#vdp-stage-color-pill .vdp-stage-dot');
+  const noteEl = document.getElementById('vdp-color-note');
+
+  if (pillDot && colorObj?.hex) pillDot.style.background = colorObj.hex;
+  if (!carImgEl || !colorObj) return;
+
+  const isDefault = colorObj.name === defaultColorName;
+
+  // Reset to original factory render cleanly when default swatch selected
+  if (isDefault) {
+    carImgEl.style.filter = '';
+    if (canvasEl) canvasEl.hidden = true;
+    if (pillText) pillText.textContent = `Warna Asli: ${colorObj.name}`;
+    if (noteEl) noteEl.textContent = 'Menampilkan warna standar unit. Pilih swatch lain untuk melihat pratinjau warna.';
+    return;
+  }
+
+  // Case A: Precision pixel-masked HD body recoloring on canvas
+  if (v.paintMask && canvasEl) {
+    const ok = await ensurePaintBuffers();
+    if (ok && cachedCarData && cachedMaskAlpha) {
+      const W = 1280;
+      const H = 800;
+      const ctx = canvasEl.getContext('2d');
+      const out = ctx.createImageData(W, H);
+      const dst = out.data;
+      const [tr, tg, tb] = hexToRgbNorm(colorObj.hex);
+      const tLum = 0.299 * tr + 0.587 * tg + 0.114 * tb;
+      const med = cachedMedLum;
+
+      for (let i = 0; i < W * H; i++) {
+        const idx = i * 4;
+        const r = cachedCarData[idx];
+        const g = cachedCarData[idx + 1];
+        const b = cachedCarData[idx + 2];
+        const a = cachedCarData[idx + 3];
+        const rawM = cachedMaskAlpha[i];
+
+        if (rawM <= 0.32 || a < 10) {
+          dst[idx] = r;
+          dst[idx + 1] = g;
+          dst[idx + 2] = b;
+          dst[idx + 3] = a;
+          continue;
+        }
+
+        const m = Math.min(1, Math.max(0, (rawM - 0.32) / 0.68));
+        const rn = r / 255.0;
+        const gn = g / 255.0;
+        const bn = b / 255.0;
+        const lum = 0.299 * rn + 0.587 * gn + 0.114 * bn;
+        const rel = Math.min(1.85, Math.max(0.16, lum / med));
+
+        let pr, pg, pb;
+        if (tLum > 0.78) {
+          const lift = Math.min(1.0, Math.max(0.35, 0.46 + 0.56 * rel));
+          pr = lift * tr;
+          pg = lift * tg;
+          pb = lift * tb;
+        } else if (tLum < 0.14) {
+          const dark = Math.min(0.42, Math.max(0.03, Math.pow(rel, 1.1) * 0.24));
+          const spec = Math.min(0.48, Math.max(0.0, (rel - 1.15) / 0.7));
+          pr = Math.min(1.0, dark + spec);
+          pg = pr;
+          pb = pr;
+        } else {
+          const shade = Math.pow(rel, 0.94);
+          const spec = Math.min(0.52, Math.max(0.0, (rel - 1.18) / 0.65)) * (1.0 - tLum * 0.6);
+          pr = Math.min(1.0, tr * shade * (1.0 - spec) + spec);
+          pg = Math.min(1.0, tg * shade * (1.0 - spec) + spec);
+          pb = Math.min(1.0, tb * shade * (1.0 - spec) + spec);
+        }
+
+        dst[idx] = Math.round((rn * (1.0 - m) + pr * m) * 255);
+        dst[idx + 1] = Math.round((gn * (1.0 - m) + pg * m) * 255);
+        dst[idx + 2] = Math.round((bn * (1.0 - m) + pb * m) * 255);
+        dst[idx + 3] = a;
+      }
+
+      ctx.putImageData(out, 0, 0);
+      canvasEl.hidden = false;
+      carImgEl.style.filter = '';
+      if (!reduced) {
+        gsap.fromTo(canvasEl, { opacity: 0.2 }, { opacity: 1, duration: 0.28, ease: 'power2.out', clearProps: 'opacity' });
+      }
+      if (pillText) pillText.textContent = `Simulasi Warna: ${colorObj.name}`;
+      if (noteEl) noteEl.textContent = `Pratinjau visual warna ${colorObj.name}. Ketersediaan stok warna final dikonfirmasi tim sales Passo.`;
+      return;
+    }
+  }
+
+  // Case B: Studio tonal calibration for Silver/White/Grey vehicles (zero fake tire/glass artifacts)
+  if (canvasEl) canvasEl.hidden = true;
+  if (colorObj.tone === 'white') {
+    carImgEl.style.filter = 'brightness(1.13) contrast(1.05) saturate(0.85)';
+    if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+  } else if (colorObj.tone === 'silver') {
+    carImgEl.style.filter = defaultColorName === 'Icy White' ? 'brightness(0.92) contrast(1.08)' : '';
+    if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+  } else if (colorObj.tone === 'grey') {
+    carImgEl.style.filter = 'brightness(0.76) contrast(1.15) saturate(0.9)';
+    if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+  } else if (colorObj.tone === 'black') {
+    carImgEl.style.filter = 'brightness(0.56) contrast(1.28) saturate(0.8)';
+    if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+  } else {
+    carImgEl.style.filter = '';
+    if (pillText) pillText.textContent = `Pilihan Warna: ${colorObj.name} (Foto: ${defaultColorName})`;
+    if (noteEl) noteEl.textContent = `Foto unit menampilkan ${defaultColorName}; preferensi ${colorObj.name} otomatis masuk ke pesan tim sales.`;
+  }
+}
+
 const colorBox = document.getElementById('vdp-color-box');
 function renderColorPicker() {
   if (!colorBox) return;
   colorBox.innerHTML = `
     <div class="vdp-subblock-head">
-      <span class="mini-label">Pilihan Warna Referensi</span>
+      <span class="mini-label">Pilihan Warna Unit</span>
       <strong class="vdp-color-active">${pickedColor}</strong>
     </div>
-    <div class="vdp-swatch-row" role="radiogroup" aria-label="Pilih preferensi warna unit">
+    <div class="vdp-swatch-row" role="radiogroup" aria-label="Pilih warna unit">
       ${colors.map((c) => {
         const active = c.name === pickedColor;
         return `
@@ -205,19 +405,22 @@ function renderColorPicker() {
         `;
       }).join('')}
     </div>
-    <p class="vdp-color-note">Foto unit sebagai ilustrasi. Pilihan warna diteruskan ke tim sales untuk cek ketersediaan stok di Passo.</p>
+    <p class="vdp-color-note" id="vdp-color-note">Menampilkan warna standar unit. Pilih swatch lain untuk melihat pratinjau warna.</p>
   `;
 
   colorBox.querySelectorAll('.vdp-swatch-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.dataset.cname === pickedColor) return;
       pickedColor = btn.dataset.cname;
+      const chosenObj = colors.find((c) => c.name === pickedColor);
       syncDetailLinks();
       renderColorPicker();
+      applyVisualVehicleColor(chosenObj);
     });
   });
 }
 renderColorPicker();
+if (v.paintMask) ensurePaintBuffers();
 
 const miniCalcEl = document.getElementById('vdp-mini-calc');
 function renderMiniCalc() {
