@@ -688,9 +688,10 @@
 .vdp-car-img {
   position: relative;
   z-index: 2;
+  display: block;
   width: 100%;
-  max-width: 580px;
-  height: auto;
+  height: 100%;
+  max-width: none;
   object-fit: contain;
 }
 
@@ -1467,17 +1468,12 @@
   border-color: var(--wa-hover);
 }
 
-.vdp-config-split {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  align-items: stretch;
+.vdp-mini-calc-wide {
+  margin-top: 22px;
 }
 
-.vdp-color-box,
 .vdp-mini-calc {
-  padding: 20px 22px;
+  padding: 20px 24px;
   border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: var(--surface-soft);
@@ -1498,57 +1494,78 @@
   margin: 0;
 }
 
-.vdp-color-active {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--ink);
+/* Inline Stage Color Deck directly below car visual (no scroll needed) */
+.vdp-stage-color-deck {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 14px 12px;
+  border-radius: 14px;
+  background: rgba(15, 18, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
 }
 
-.vdp-swatch-row {
+.vdp-stage-color-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f3f5f8;
+}
+
+.vdp-stage-swatch-row {
   display: flex;
+  align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.vdp-swatch-btn {
+.vdp-stage-swatch-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: #ffffff;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-body);
-  transition: border-color 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+  justify-content: center;
+  transition: transform 160ms var(--ease), border-color 160ms var(--ease);
 }
 
-.vdp-swatch-btn:hover {
-  border-color: var(--ink);
+.vdp-stage-swatch-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
-.vdp-swatch-btn.is-active {
-  border-color: var(--ink);
-  background: var(--dark);
-  color: #ffffff;
+.vdp-stage-swatch-btn.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(212, 0, 42, 0.9);
+  transform: scale(1.08);
 }
 
-.vdp-swatch-dot {
-  width: 16px;
-  height: 16px;
+.vdp-stage-swatch-dot {
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 1.5px solid #cfcfcb;
-  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: block;
 }
 
-.vdp-color-note {
-  margin: auto 0 0;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-  line-height: 1.45;
+.vdp-stage-color-note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.71rem;
+  line-height: 1.35;
+  color: rgba(226, 230, 237, 0.72);
 }
 
 .vdp-dp-pills {
@@ -1622,37 +1639,53 @@
   gap: 10px;
 }
 
-@media (max-width: 960px) {
-  .vdp-config-split {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 640px) {
   .sim-cta-row {
     grid-template-columns: 1fr;
   }
 
-  .vdp-swatch-btn {
-    min-height: 44px;
+  .vdp-stage-color-deck {
+    padding: 8px 12px 10px;
+    gap: 6px;
+  }
+
+  .vdp-stage-swatch-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bp-hd-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bp-hd-viewport.mode-full .bp-hd-car-wrap {
+    width: 80%;
+    margin-right: 18px;
+  }
+
+  .bp-hd-height-guide {
+    right: 8px;
+    padding-right: 5px;
   }
 }
 
-/* --- VDP Live Canvas Paint Overlay & Color Pill --- */
+/* --- VDP Live Canvas Paint Overlay & 3D-Feel HD Object Inspector --- */
 .vdp-car-col {
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .vdp-car-render-box {
   position: relative;
   width: 100%;
-  max-width: 620px;
+  max-width: 580px;
+  aspect-ratio: 16 / 10;
 }
 
 .vdp-car-img {
-  transition: filter 260ms var(--ease);
+  transition: filter 260ms var(--ease), opacity 140ms var(--ease);
 }
 
 .vdp-car-canvas {
@@ -1665,28 +1698,178 @@
   z-index: 3;
 }
 
-.vdp-stage-color-pill {
-  position: relative;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(17, 19, 23, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #f3f5f8;
-}
-
 .vdp-stage-dot {
   width: 11px;
   height: 11px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.55);
   flex-shrink: 0;
+}
+
+.vdp-spec-cell-wide {
+  grid-column: 1 / -1;
+}
+
+.bp-hd-card {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bp-hd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bp-hd-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+}
+
+.bp-hd-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bp-mode-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e8ee;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.bp-mode-btn:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+
+.bp-mode-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.bp-hd-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 62%, rgba(255, 255, 255, 0.09) 0%, rgba(12, 15, 20, 0.96) 76%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bp-hd-grid-floor {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -18%;
+  height: 58%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transform: perspective(480px) rotateX(62deg);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 25%, transparent 75%);
+  pointer-events: none;
+}
+
+.bp-hd-car-wrap {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  aspect-ratio: 16 / 10;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.bp-hd-viewport.mode-front .bp-hd-car-wrap {
+  transform: scale(1.68) translate(16%, -4%);
+}
+
+.bp-hd-viewport.mode-side .bp-hd-car-wrap {
+  transform: scale(1.62) translate(-12%, -5%);
+}
+
+.bp-hd-floor-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 9%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 74%);
+}
+
+.bp-hd-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+
+.bp-hd-length-guide {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1.5px solid var(--accent);
+  padding-top: 4px;
+  pointer-events: none;
+}
+
+.bp-hd-length-guide span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.bp-hd-height-guide {
+  position: absolute;
+  right: 12px;
+  top: 14%;
+  bottom: 16%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding-right: 8px;
+  pointer-events: none;
+}
+
+.bp-hd-height-guide span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #d4d8df;
+  font-variant-numeric: tabular-nums;
 }
 
 

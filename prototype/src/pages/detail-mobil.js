@@ -70,15 +70,12 @@ if (heroEl) {
         </div>
 
         <div class="vdp-car-col">
-          <span class="vdp-car-shadow" aria-hidden="true"></span>
           <div class="vdp-car-render-box">
+            <span class="vdp-car-shadow" aria-hidden="true"></span>
             <img src="${v.stageImage}" alt="Daihatsu ${v.name}" class="vdp-car-img" id="vdp-car-img" width="1280" height="800" fetchpriority="high">
             <canvas class="vdp-car-canvas" id="vdp-car-canvas" width="1280" height="800" hidden aria-hidden="true"></canvas>
           </div>
-          <div class="vdp-stage-color-pill" id="vdp-stage-color-pill">
-            <i class="vdp-stage-dot" style="background:${(colors.find((c) => c.name === pickedColor) || colors[0])?.hex || '#f4f4f2'}"></i>
-            <span id="vdp-stage-color-text">Warna: ${pickedColor}</span>
-          </div>
+          <div class="vdp-stage-color-deck" id="vdp-color-box"></div>
         </div>
       </div>
 
@@ -96,8 +93,8 @@ if (heroEl) {
           <span>Transmisi</span>
         </div>
         <div class="vdp-stat">
-          <strong>${v.lengthMm.toLocaleString('id-ID')} <small>mm</small></strong>
-          <span>Panjang</span>
+          <strong>${v.category}</strong>
+          <span>Segmen</span>
         </div>
       </div>
     </div>
@@ -180,6 +177,7 @@ function renderVariants() {
       if (labelEl) labelEl.textContent = pickedVariant;
       syncDetailLinks();
       renderVariants();
+      renderMiniCalc();
     });
   });
 }
@@ -258,11 +256,24 @@ function hexToRgbNorm(hex) {
   ];
 }
 
+function parseRupiahToInt(str) {
+  const digits = String(str || '').replace(/\D/g, '');
+  const num = Number(digits);
+  return num > 1000000 ? num : 0;
+}
+
+function syncInspectorPreview(srcOverride, filterCss) {
+  const bpImg = document.getElementById('bp-hd-img');
+  if (!bpImg) return;
+  bpImg.src = srcOverride || v.stageImage;
+  bpImg.style.filter = filterCss || '';
+}
+
 async function applyVisualVehicleColor(colorObj) {
   const carImgEl = document.getElementById('vdp-car-img');
   const canvasEl = document.getElementById('vdp-car-canvas');
   const pillText = document.getElementById('vdp-stage-color-text');
-  const pillDot = document.querySelector('#vdp-stage-color-pill .vdp-stage-dot');
+  const pillDot = document.querySelector('#vdp-stage-color-deck-dot');
   const noteEl = document.getElementById('vdp-color-note');
 
   if (pillDot && colorObj?.hex) pillDot.style.background = colorObj.hex;
@@ -273,9 +284,11 @@ async function applyVisualVehicleColor(colorObj) {
   // Reset to original factory render cleanly when default swatch selected
   if (isDefault) {
     carImgEl.style.filter = '';
+    carImgEl.style.opacity = '1';
     if (canvasEl) canvasEl.hidden = true;
+    syncInspectorPreview(v.stageImage, '');
     if (pillText) pillText.textContent = `Warna Asli: ${colorObj.name}`;
-    if (noteEl) noteEl.textContent = 'Menampilkan warna standar unit. Pilih swatch lain untuk melihat pratinjau warna.';
+    if (noteEl) noteEl.textContent = 'Menampilkan warna standar unit. Pilih warna langsung di atas untuk pratinjau.';
     return;
   }
 
@@ -344,71 +357,80 @@ async function applyVisualVehicleColor(colorObj) {
       ctx.putImageData(out, 0, 0);
       canvasEl.hidden = false;
       carImgEl.style.filter = '';
+      carImgEl.style.opacity = '0';
+      try {
+        syncInspectorPreview(canvasEl.toDataURL('image/png'), '');
+      } catch {
+        syncInspectorPreview(v.stageImage, '');
+      }
       if (!reduced) {
         gsap.fromTo(canvasEl, { opacity: 0.2 }, { opacity: 1, duration: 0.28, ease: 'power2.out', clearProps: 'opacity' });
       }
       if (pillText) pillText.textContent = `Simulasi Warna: ${colorObj.name}`;
-      if (noteEl) noteEl.textContent = `Pratinjau visual warna ${colorObj.name}. Ketersediaan stok warna final dikonfirmasi tim sales Passo.`;
+      if (noteEl) noteEl.textContent = `Pratinjau warna ${colorObj.name}. Ketersediaan unit final dikonfirmasi tim sales Passo.`;
       return;
     }
   }
 
   // Case B: Studio tonal calibration for Silver/White/Grey vehicles (zero fake tire/glass artifacts)
   if (canvasEl) canvasEl.hidden = true;
+  carImgEl.style.opacity = '1';
+  let appliedFilter = '';
   if (colorObj.tone === 'white') {
-    carImgEl.style.filter = 'brightness(1.13) contrast(1.05) saturate(0.85)';
+    appliedFilter = 'brightness(1.13) contrast(1.05) saturate(0.85)';
     if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
-    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok Passo.`;
   } else if (colorObj.tone === 'silver') {
-    carImgEl.style.filter = defaultColorName === 'Icy White' ? 'brightness(0.92) contrast(1.08)' : '';
+    appliedFilter = defaultColorName === 'Icy White' ? 'brightness(0.92) contrast(1.08)' : '';
     if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
-    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok Passo.`;
   } else if (colorObj.tone === 'grey') {
-    carImgEl.style.filter = 'brightness(0.76) contrast(1.15) saturate(0.9)';
+    appliedFilter = 'brightness(0.76) contrast(1.15) saturate(0.9)';
     if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
-    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok Passo.`;
   } else if (colorObj.tone === 'black') {
-    carImgEl.style.filter = 'brightness(0.56) contrast(1.28) saturate(0.8)';
+    appliedFilter = 'brightness(0.56) contrast(1.28) saturate(0.8)';
     if (pillText) pillText.textContent = `Simulasi Tone: ${colorObj.name}`;
-    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok unit Passo.`;
+    if (noteEl) noteEl.textContent = `Pratinjau tone ${colorObj.name}. Pilihan warna diteruskan ke tim sales untuk cek stok Passo.`;
   } else {
-    carImgEl.style.filter = '';
     if (pillText) pillText.textContent = `Pilihan Warna: ${colorObj.name} (Foto: ${defaultColorName})`;
-    if (noteEl) noteEl.textContent = `Foto unit menampilkan ${defaultColorName}; preferensi ${colorObj.name} otomatis masuk ke pesan tim sales.`;
+    if (noteEl) noteEl.textContent = `Foto unit menampilkan ${defaultColorName}; preferensi ${colorObj.name} otomatis masuk ke pesan sales.`;
   }
+  carImgEl.style.filter = appliedFilter;
+  syncInspectorPreview(v.stageImage, appliedFilter);
 }
 
 const colorBox = document.getElementById('vdp-color-box');
 function renderColorPicker() {
   if (!colorBox) return;
+  const activeObj = colors.find((c) => c.name === pickedColor) || colors[0];
   colorBox.innerHTML = `
-    <div class="vdp-subblock-head">
-      <span class="mini-label">Pilihan Warna Unit</span>
-      <strong class="vdp-color-active">${pickedColor}</strong>
+    <div class="vdp-stage-color-meta">
+      <span class="vdp-stage-dot" id="vdp-stage-color-deck-dot" style="background:${activeObj?.hex || '#f4f4f2'}"></span>
+      <span id="vdp-stage-color-text">Warna Asli: ${pickedColor}</span>
     </div>
-    <div class="vdp-swatch-row" role="radiogroup" aria-label="Pilih warna unit">
+    <div class="vdp-stage-swatch-row" role="radiogroup" aria-label="Pilih warna unit langsung">
       ${colors.map((c) => {
         const active = c.name === pickedColor;
         return `
           <button
             type="button"
-            class="vdp-swatch-btn ${active ? 'is-active' : ''}"
+            class="vdp-stage-swatch-btn ${active ? 'is-active' : ''}"
             data-cname="${c.name}"
             role="radio"
             aria-checked="${active}"
             aria-label="${c.name}"
             title="${c.name}"
           >
-            <span class="vdp-swatch-dot" style="background:${c.hex};border-color:${c.border};"></span>
-            <span class="vdp-swatch-name">${c.name}</span>
+            <span class="vdp-stage-swatch-dot" style="background:${c.hex};border-color:${c.border};"></span>
           </button>
         `;
       }).join('')}
     </div>
-    <p class="vdp-color-note" id="vdp-color-note">Menampilkan warna standar unit. Pilih swatch lain untuk melihat pratinjau warna.</p>
+    <p class="vdp-stage-color-note" id="vdp-color-note">Menampilkan warna standar unit. Pilih warna langsung di atas untuk pratinjau.</p>
   `;
 
-  colorBox.querySelectorAll('.vdp-swatch-btn').forEach((btn) => {
+  colorBox.querySelectorAll('.vdp-stage-swatch-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.dataset.cname === pickedColor) return;
       pickedColor = btn.dataset.cname;
@@ -426,14 +448,15 @@ const miniCalcEl = document.getElementById('vdp-mini-calc');
 function renderMiniCalc() {
   if (!miniCalcEl || v.priceRef <= 0) return;
   miniCalcEl.hidden = false;
-  const dp = v.priceRef * (miniDpPct / 100);
-  const principal = Math.max(0, v.priceRef - dp);
+  const activePrice = parseRupiahToInt(pickedPrice) || v.priceRef;
+  const dp = activePrice * (miniDpPct / 100);
+  const principal = Math.max(0, activePrice - dp);
   const totalInterest = principal * 0.065 * 5;
   const monthly = Math.round((principal + totalInterest) / 60);
 
   miniCalcEl.innerHTML = `
     <div class="vdp-subblock-head">
-      <span class="mini-label">Estimasi Cicilan Cepat (Tenor 60 Bln)</span>
+      <span class="mini-label">Estimasi Cicilan (${pickedVariant || v.name}, Tenor 60 Bln)</span>
       <div class="vdp-dp-pills" role="group" aria-label="Pilih persentase DP">
         ${[20, 25, 30].map((d) => `
           <button type="button" class="sim-pill-btn ${d === miniDpPct ? 'is-active' : ''}" data-dp="${d}">DP ${d}%</button>
@@ -464,50 +487,75 @@ function renderMiniCalc() {
 }
 renderMiniCalc();
 
-// 3. Dark Architectural SVG Dimension Blueprint + Spec Matrix
+// 3. Dark 3D-Feel HD Object Inspector + Non-Redundant Technical Specs
 const bpEl = document.getElementById('vdp-blueprint');
 if (bpEl) {
+  let inspectMode = 'full';
   bpEl.innerHTML = `
-    <div class="bp-diagram-card">
-      <div class="bp-svg-wrap" role="img" aria-label="Diagram dimensi panjang ${v.lengthMm} mm, lebar ${v.widthMm} mm, tinggi ${v.heightMm} mm">
-        <svg viewBox="0 0 450 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="bp-svg">
-          <!-- Side Profile Silhouette -->
-          <path d="M40 118 L50 88 Q60 62 102 56 L212 52 Q260 52 284 78 L336 86 Q358 90 360 112 L360 124 L40 124 Z" stroke="rgba(255,255,255,0.78)" stroke-width="2" fill="rgba(255,255,255,0.04)"/>
-          <path d="M110 62 L210 59 Q246 59 266 82 L104 84 Z" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
-          <circle cx="104" cy="126" r="24" fill="#111317" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
-          <circle cx="104" cy="126" r="10" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-          <circle cx="300" cy="126" r="24" fill="#111317" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
-          <circle cx="300" cy="126" r="10" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-
-          <!-- Length Dimension Line -->
-          <line x1="40" y1="168" x2="360" y2="168" stroke="#D4002A" stroke-width="1.8"/>
-          <line x1="40" y1="158" x2="40" y2="176" stroke="#D4002A" stroke-width="1.8"/>
-          <line x1="360" y1="158" x2="360" y2="176" stroke="#D4002A" stroke-width="1.8"/>
-          <text x="200" y="162" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600" font-family="Manrope, sans-serif">P ${v.lengthMm.toLocaleString('id-ID')} mm</text>
-
-          <!-- Height Dimension Line -->
-          <line x1="392" y1="52" x2="392" y2="150" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
-          <line x1="384" y1="52" x2="400" y2="52" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
-          <line x1="384" y1="150" x2="400" y2="150" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
-          <text x="392" y="38" text-anchor="middle" fill="#D4D8DF" font-size="12" font-weight="600" font-family="Manrope, sans-serif">T ${v.heightMm.toLocaleString('id-ID')} mm</text>
-        </svg>
+    <div class="bp-hd-card">
+      <div class="bp-hd-head">
+        <span class="bp-hd-badge">Inspeksi Studio HD 1280x800</span>
+        <div class="bp-hd-modes" role="group" aria-label="Mode tampilan detail mobil">
+          <button type="button" class="bp-mode-btn is-active" data-mode="full">Tampak 3D</button>
+          <button type="button" class="bp-mode-btn" data-mode="front">Detail Depan</button>
+          <button type="button" class="bp-mode-btn" data-mode="side">Samping &amp; Velg</button>
+        </div>
       </div>
-      <div class="bp-dim-pills">
-        <div><span>Panjang</span><strong>${v.lengthMm.toLocaleString('id-ID')} mm</strong></div>
-        <div><span>Lebar</span><strong>${v.widthMm.toLocaleString('id-ID')} mm</strong></div>
-        <div><span>Tinggi</span><strong>${v.heightMm.toLocaleString('id-ID')} mm</strong></div>
+
+      <div class="bp-hd-viewport mode-full" id="bp-hd-viewport">
+        <div class="bp-hd-grid-floor" aria-hidden="true"></div>
+        <div class="bp-hd-height-guide" aria-hidden="true">
+          <span>T ${v.heightMm.toLocaleString('id-ID')} mm</span>
+        </div>
+        <div class="bp-hd-car-wrap" id="bp-hd-car-wrap">
+          <span class="bp-hd-floor-shadow" aria-hidden="true"></span>
+          <img src="${v.stageImage}" alt="Inspeksi detail HD Daihatsu ${v.name}" class="bp-hd-img" id="bp-hd-img" width="1280" height="800">
+        </div>
+        <div class="bp-hd-length-guide" aria-hidden="true">
+          <span>Panjang ${v.lengthMm.toLocaleString('id-ID')} mm</span>
+        </div>
       </div>
     </div>
 
     <div class="vdp-spec-matrix">
-      <div class="vdp-spec-cell"><span>Mesin</span><strong>${v.engine}</strong></div>
+      <div class="vdp-spec-cell"><span>Panjang Keseluruhan</span><strong>${v.lengthMm.toLocaleString('id-ID')} mm</strong></div>
+      <div class="vdp-spec-cell"><span>Lebar Keseluruhan</span><strong>${v.widthMm.toLocaleString('id-ID')} mm</strong></div>
+      <div class="vdp-spec-cell"><span>Tinggi Keseluruhan</span><strong>${v.heightMm.toLocaleString('id-ID')} mm</strong></div>
       <div class="vdp-spec-cell"><span>Bahan Bakar</span><strong>${v.fuel}</strong></div>
-      <div class="vdp-spec-cell"><span>Transmisi</span><strong>${v.transmission}</strong></div>
-      <div class="vdp-spec-cell"><span>Kapasitas</span><strong>${v.seats}</strong></div>
-      <div class="vdp-spec-cell"><span>Segmen</span><strong>${v.category}</strong></div>
-      <div class="vdp-spec-cell"><span>Dimensi (P x L x T)</span><strong>${v.dimensions}</strong></div>
+      <div class="vdp-spec-cell vdp-spec-cell-wide"><span>Spesifikasi Mesin</span><strong>${v.engine}</strong></div>
+      <div class="vdp-spec-cell vdp-spec-cell-wide"><span>Ringkasan Unit</span><strong>${v.tagline || 'Spesifikasi resmi dealer Daihatsu Kharisma Sentosa Ambon.'}</strong></div>
     </div>
   `;
+
+  const vp = document.getElementById('bp-hd-viewport');
+  const wrap = document.getElementById('bp-hd-car-wrap');
+
+  bpEl.querySelectorAll('.bp-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inspectMode = btn.dataset.mode || 'full';
+      bpEl.querySelectorAll('.bp-mode-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      if (vp) {
+        vp.classList.remove('mode-full', 'mode-front', 'mode-side');
+        vp.classList.add(`mode-${inspectMode}`);
+      }
+      if (wrap) wrap.style.transform = '';
+    });
+  });
+
+  if (vp && wrap && !reduced) {
+    vp.addEventListener('pointermove', (e) => {
+      if (inspectMode !== 'full' || e.pointerType === 'touch') return;
+      const rect = vp.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      const ry = Math.max(-7, Math.min(7, nx * 6.5));
+      const rx = Math.max(-5, Math.min(5, -ny * 4.5));
+      wrap.style.transform = `perspective(1050px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.03)`;
+    });
+    vp.addEventListener('pointerleave', () => {
+      if (inspectMode === 'full') wrap.style.transform = '';
+    });
+  }
 }
 
 // 4. Related Models (VW Horizon-Break)
