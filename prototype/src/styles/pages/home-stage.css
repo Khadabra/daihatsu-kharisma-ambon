@@ -1,0 +1,953 @@
+/* =====================================================================
+   LANDING OVERHAUL: UNIFIED HERO RAIL, VW FLOATING DOCK,
+   VW HORIZON-BREAK CATALOG, EXPANDING PANORAMA 3S, EDITORIAL NEWS
+   ===================================================================== */
+
+/* Shared VW-style dual-weight editorial heading */
+.vw-heading {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.vw-heading strong {
+  font-weight: 700;
+}
+
+/* --- 1. Embla Hero + Unified Bottom Progress Rail --- */
+.hero-embla {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.embla__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.embla__container.hero-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.hero-photo-content {
+  padding-block: 64px 140px;
+}
+
+.hero-control-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  padding: 20px 0 24px;
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0) 0%, rgba(14, 17, 22, 0.78) 100%);
+}
+
+.hero-control-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.hero-segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  flex: 1 1 auto;
+  max-width: 720px;
+}
+
+.hero-seg-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: var(--font-body);
+  text-align: left;
+  transition: color 200ms var(--ease);
+}
+
+.hero-seg-btn:hover,
+.hero-seg-btn.is-active {
+  color: #fff;
+}
+
+.hero-seg-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-seg-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.58);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-seg-btn.is-active .hero-seg-num {
+  color: #ff99ad;
+}
+
+.hero-seg-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-seg-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hero-seg-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hero-ctrl-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hero-ctrl-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(17, 19, 23, 0.58);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.hero-ctrl-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* --- 2. Unified VW-Style Floating Utility Dock (Replaces Right Rail + Standalone FAQ Pill) --- */
+.vw-dock-wrap {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 165;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 280ms var(--ease), transform 320ms var(--ease);
+}
+
+.vw-dock-wrap.is-hidden-hero {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.dock-top-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.dock-top-btn:hover {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+  transform: translateY(-2px);
+}
+
+.dock-top-btn[hidden] {
+  display: none;
+}
+
+.vw-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  box-shadow: 0 12px 32px rgba(17, 19, 23, 0.14);
+}
+
+.dock-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.dock-link svg {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  transition: color 160ms var(--ease);
+}
+
+.dock-link:hover,
+.dock-link.is-current {
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.dock-link:hover svg,
+.dock-link.is-current svg {
+  color: var(--accent);
+}
+
+.dock-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--dark);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: 2px;
+  transition: background-color 180ms var(--ease);
+}
+
+.dock-cta:hover {
+  background: var(--accent);
+}
+
+/* --- 3. VW-Style Horizon-Break Horizontal Catalog Showcase --- */
+.vw-catalog-section {
+  overflow: hidden;
+  padding-bottom: 84px;
+}
+
+.vw-showcase {
+  margin-top: 8px;
+}
+
+.vw-showcase-container {
+  position: relative;
+}
+
+.vw-viewport {
+  overflow: visible;
+  cursor: grab;
+  padding-block: 6px 8px;
+}
+
+.vw-viewport:active {
+  cursor: grabbing;
+}
+
+.vw-track {
+  display: flex;
+  gap: 24px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.vw-car-card {
+  flex: 0 0 29%;
+  min-width: 260px;
+}
+
+.vw-card-link {
+  display: block;
+  color: inherit;
+}
+
+.vw-card-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 12.2;
+  margin-bottom: 14px;
+}
+
+.vw-card-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76%;
+  border-radius: 14px;
+  background-color: #e6eaee;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transition: transform 420ms var(--ease), box-shadow 420ms var(--ease);
+}
+
+.vw-bg-suv {
+  background-color: #8ab4c9;
+  background-image: linear-gradient(180deg, #98c7de 0%, #c8dfe9 58%, #5b6a65 100%);
+}
+
+.vw-bg-mpv {
+  background-color: #dcdedf;
+  background-image: linear-gradient(180deg, #eceeef 0%, #d4d7d9 100%);
+}
+
+.vw-bg-hatchback {
+  background-color: #e4ded5;
+  background-image: linear-gradient(180deg, #efeae2 0%, #d3cbbd 100%);
+}
+
+.vw-bg-niaga {
+  background-color: #d6dadf;
+  background-image: linear-gradient(180deg, #e5e8ec 0%, #bfc5cc 100%);
+}
+
+.vw-card-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 2%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17, 19, 23, 0.38) 0%, rgba(17, 19, 23, 0.14) 50%, transparent 76%);
+  pointer-events: none;
+  transition: transform 380ms var(--ease), opacity 380ms var(--ease);
+}
+
+.vw-card-car {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: 96%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 380ms var(--ease);
+}
+
+.vw-card-link:hover .vw-card-backdrop {
+  transform: scale(1.03);
+  box-shadow: 0 12px 24px rgba(17, 19, 23, 0.12);
+}
+
+.vw-card-link:hover .vw-card-car {
+  transform: translateY(-6px) scale(1.045);
+}
+
+.vw-card-link:hover .vw-card-shadow {
+  transform: scaleX(1.08);
+  opacity: 0.78;
+}
+
+.vw-card-info {
+  text-align: center;
+  padding-inline: 6px;
+}
+
+.vw-card-name {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: color 180ms var(--ease);
+}
+
+.vw-card-link:hover .vw-card-name {
+  color: var(--accent);
+}
+
+.vw-card-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vw-showcase-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.vw-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vw-nav-group.is-static {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vw-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.vw-arrow-btn:hover:not(:disabled) {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+
+.vw-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vw-drag-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+
+/* --- 4. Dark Architectural Stage + Opsi A Expanding Panorama Strips --- */
+.section-dark-stage {
+  background: var(--dark-deep);
+  color: #fff;
+  padding: 88px 0;
+}
+
+.eyebrow-on-dark {
+  color: #ff99ad;
+}
+
+.pano-section-head {
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+
+.pano-section-note {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.92rem;
+  color: var(--dark-muted);
+}
+
+.panorama-strips {
+  display: flex;
+  gap: 14px;
+  height: 500px;
+}
+
+.pano-panel {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1b1f26;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: flex-end;
+}
+
+.pano-panel.is-active {
+  flex-grow: 3.2;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.pano-panel:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pano-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  will-change: transform;
+}
+
+.pano-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0.24) 0%, rgba(14, 17, 22, 0.62) 55%, rgba(14, 17, 22, 0.92) 100%);
+  transition: background 320ms var(--ease);
+}
+
+.pano-panel:not(.is-active) .pano-scrim {
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0.64) 0%, rgba(14, 17, 22, 0.84) 58%, rgba(14, 17, 22, 0.96) 100%);
+}
+
+.pano-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pano-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.pano-num {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.pano-panel.is-active .pano-num {
+  color: #ff99ad;
+}
+
+.pano-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
+}
+
+.pano-tag::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.pano-panel.is-active .pano-tag {
+  opacity: 1;
+}
+
+.pano-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.24;
+  color: rgba(255, 255, 255, 0.88);
+  transition: font-size 300ms var(--ease), color 240ms var(--ease);
+}
+
+.pano-panel.is-active .pano-title {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  color: #fff;
+}
+
+.pano-expand {
+  display: none;
+  max-width: 46ch;
+  padding-top: 6px;
+}
+
+.pano-panel.is-active .pano-expand {
+  display: block;
+}
+
+.pano-desc {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: rgba(235, 238, 242, 0.9);
+}
+
+.pano-spec {
+  margin: 0 0 18px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* --- 5. Balanced Asymmetric Editorial News Grid (1 Lead + 3 Indexed Rows) --- */
+.editorial-news-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 44px;
+  align-items: stretch;
+}
+
+.editorial-news-grid > *,
+.ed-lead,
+.ed-list,
+.ed-row,
+.ed-row-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ed-lead {
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-lead-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-soft);
+  margin-bottom: 18px;
+}
+
+.ed-lead-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.ed-lead-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.ed-lead-title {
+  margin: 6px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.78rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.ed-lead-title a:hover {
+  color: var(--accent);
+}
+
+.ed-lead-excerpt {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+  line-height: 1.62;
+}
+
+.ed-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-strong);
+}
+
+.ed-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 136px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+  flex: 1 1 auto;
+}
+
+.ed-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease);
+}
+
+.ed-row:hover::after {
+  transform: scaleX(1);
+}
+
+.ed-row-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
+}
+
+.ed-row-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.ed-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms var(--ease);
+}
+
+.ed-row:hover .ed-row-thumb img {
+  transform: scale(1.05);
+}
+
+.ed-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ed-row-body h3 {
+  margin: 2px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.32;
+  overflow-wrap: break-word;
+}
+
+.ed-row-body h3 a:hover {
+  color: var(--accent);
+}
+
+/* --- Responsive Refinements --- */
+@media (max-width: 1120px) {
+  .vw-car-card {
+    flex: 0 0 42%;
+  }
+}
+
+@media (max-width: 960px) {
+  .section-dark-stage {
+    padding: 64px 0;
+  }
+
+  .panorama-strips {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+
+  .pano-panel {
+    flex: none;
+    min-height: 92px;
+    align-items: flex-end;
+  }
+
+  .pano-panel.is-active {
+    min-height: 360px;
+  }
+
+  .pano-content {
+    padding: 20px;
+  }
+
+  .editorial-news-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding-bottom: 104px;
+  }
+
+  .cat-tabs {
+    gap: 12px;
+    padding-inline: 2px;
+    justify-content: center;
+  }
+
+  .cat-tab {
+    font-size: 0.82rem;
+    padding: 8px 2px 10px;
+  }
+
+  .showroom-map-card {
+    min-height: 260px;
+  }
+
+  .hero-photo-content {
+    padding-block: 44px 128px;
+  }
+
+  .hero-control-bar {
+    padding: 16px 0 18px;
+  }
+
+  .hero-control-inner {
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero-segments {
+    gap: 10px;
+  }
+
+  .hero-seg-name {
+    display: none;
+  }
+
+  .hero-ctrl-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .vw-car-card {
+    flex: 0 0 82%;
+    min-width: 240px;
+  }
+
+  .vw-drag-hint {
+    display: none;
+  }
+
+  .vw-showcase-foot {
+    gap: 14px;
+  }
+
+  .vw-showcase-foot .btn {
+    flex: 1 1 auto;
+  }
+
+  .ed-row {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .ed-row-num {
+    display: none;
+  }
+
+  .vw-dock-wrap {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    justify-content: center;
+  }
+
+  .vw-dock {
+    width: 100%;
+    max-width: 420px;
+    justify-content: space-between;
+    padding: 4px;
+  }
+
+  .dock-link {
+    padding: 0 10px;
+    min-height: 44px;
+    font-size: 0.78rem;
+  }
+
+  .dock-link span {
+    display: none;
+  }
+
+  .dock-link {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .dock-cta {
+    min-height: 44px;
+    padding: 0 16px;
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.82rem;
+  }
+
+  .dock-top-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .faq-panel {
+    right: 12px;
+    bottom: 74px;
+    width: calc(100vw - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-dock-wrap,
+  .vw-card-backdrop,
+  .vw-card-car,
+  .vw-card-shadow,
+  .ed-row::after,
+  .ed-row-thumb img,
+  .pano-scrim,
+  .btn::before,
+  .btn-arrow-box svg {
+    transition: none !important;
+  }
+}
+

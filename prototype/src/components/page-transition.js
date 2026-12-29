@@ -2,137 +2,101 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { isReducedMotion } from './motion.js';
 
-const PAGE_LABELS = {
-  'index.html': 'Beranda Utama',
-  'katalog.html': 'Katalog Model Mobil',
-  'detail-mobil.html': 'Detail & Spesifikasi Unit',
-  'simulasi.html': 'Simulasi Kredit & DP',
-  'tim-sales.html': 'Tim Konsultan Sales',
-  'servis.html': 'Servis & Bengkel Resmi 3S',
-  'lokasi.html': 'Lokasi Showroom Passo',
-  'berita.html': 'Berita & Panduan Pemilik',
-  'artikel.html': 'Artikel & Informasi Dealer',
-  'tentang.html': 'Tentang Dealer Ambon',
-  'kontak.html': 'Hubungi Kami'
-};
+const RIBBON_PATH =
+  'M66 65 L88 63 L55.5 30.5 C96 30.8 170.5 41.5 170.5 48.5 C170.5 55.2 118 65.5 65.5 68.5 L23 26.5 L13.5 26.5 L57.5 70.5 L45.5 87.5 C98 80.5 175 61.5 175 48.5 C175 36.5 96 26.5 27.5 26.5 L66 65 Z';
 
-function getDestinationLabel(pathname) {
-  const clean = (pathname || '').split('/').pop() || 'index.html';
-  return PAGE_LABELS[clean] || 'Daihatsu Kharisma Sentosa';
-}
-
-function getDaihatsuEmblemSvg() {
+function getDaihatsu4kVectorSvg() {
   return `
-    <svg class="ks-emblem-svg" viewBox="0 0 110 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="2" y="4" width="106" height="56" rx="8" fill="#D4002A" class="ks-emblem-plate"/>
-      <path
-        class="ks-emblem-wing"
-        fill-rule="evenodd"
-        clip-rule="evenodd"
-        d="M12 16 L17.5 16 L36.5 44 L40.5 43.5 L22 16 C58 16 99 21.5 99 32 C99 41 64 49 25 54.5 L31.5 45.5 L12 16 Z M35.5 21.5 C63 21.5 90 26.2 90 32 C90 37.2 68.5 41.2 49.8 43 L35.5 21.5 Z"
-        fill="#FFFFFF"
-      />
-    </svg>
-  `;
-}
+    <svg
+      class="ks-daihatsu-4k-svg"
+      viewBox="0 0 614 108"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      shape-rendering="geometricPrecision"
+      aria-label="Daihatsu"
+    >
+      <defs>
+        <clipPath id="ks-badge-clip">
+          <rect x="0" y="0" width="188" height="108"/>
+        </clipPath>
+        <clipPath id="ks-word-clip">
+          <rect x="215" y="14" width="400" height="80"/>
+        </clipPath>
+        <linearGradient id="ks-sheen-grad" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+          <stop offset="50%" stop-color="rgba(255,255,255,0.42)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+        </linearGradient>
+      </defs>
 
-function getAlloyWheelSvg() {
-  const spokes = [0, 72, 144, 216, 288]
-    .map(
-      (deg) => `
-      <g transform="rotate(${deg} 80 80)">
-        <path d="M75 68 L71 36 L76 35 L79 67 Z" fill="#c7d0de"/>
-        <path d="M85 68 L89 36 L84 35 L81 67 Z" fill="#9aa5b8"/>
-      </g>`
-    )
-    .join('');
+      <!-- Official Daihatsu Red Badge + Animated Winged-D Ribbon + Specular Glass Sweep -->
+      <g class="ks-badge-group" id="ks-badge-group" clip-path="url(#ks-badge-clip)">
+        <rect x="0" y="0" width="188" height="108" fill="#E60012" id="ks-badge-plate"/>
+        <path
+          id="ks-ribbon-fill"
+          d="${RIBBON_PATH}"
+          fill="#FFFFFF"
+        />
+        <path
+          id="ks-ribbon-trace"
+          d="${RIBBON_PATH}"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        <rect
+          id="ks-badge-sheen"
+          x="-140"
+          y="-20"
+          width="96"
+          height="156"
+          transform="skewX(-22)"
+          fill="url(#ks-sheen-grad)"
+        />
+      </g>
 
-  const rotorDots = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
-    .map((deg) => `<circle cx="80" cy="52" r="1.4" fill="#0d1016" transform="rotate(${deg} 80 80)"/>`)
-    .join('');
-
-  return `
-    <svg class="ks-wheel-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Ground contact shadow (rolls horizontally, never spins) -->
-      <ellipse cx="80" cy="148" rx="50" ry="5.5" fill="rgba(0,0,0,0.72)"/>
-
-      <!-- Stationary brake disc & crimson 4-piston caliper -->
-      <circle cx="80" cy="80" r="35" fill="#1b202b" stroke="#2f3747" stroke-width="1.5"/>
-      <path d="M44 65 C40 75 41 88 46 97 L56 92 C52 85 52 76 55 69 Z" fill="#D4002A" stroke="#ff5c7c" stroke-width="0.9"/>
-      <circle cx="48" cy="76" r="1.4" fill="#e4e8f0"/>
-      <circle cx="48.5" cy="86" r="1.4" fill="#e4e8f0"/>
-
-      <!-- Rotating tire, crimson performance ring, rotor & 10-spoke alloy rim -->
-      <g class="ks-wheel-spin" id="ks-wheel-spin">
-        ${rotorDots}
-        <circle cx="80" cy="80" r="63" fill="none" stroke="#141821" stroke-width="16"/>
-        <circle cx="80" cy="80" r="70" fill="none" stroke="#252c3a" stroke-width="1.4"/>
-        <circle cx="80" cy="80" r="56.5" fill="none" stroke="#D4002A" stroke-width="2" stroke-dasharray="92 86" stroke-linecap="round"/>
-        <circle cx="80" cy="80" r="47.5" fill="none" stroke="#98a3b5" stroke-width="2.4"/>
-        <circle cx="80" cy="80" r="45" fill="none" stroke="#1f2532" stroke-width="2.2"/>
-        ${spokes}
-        <circle cx="80" cy="80" r="13.5" fill="#12161f" stroke="#6c778b" stroke-width="1.6"/>
-        <circle cx="80" cy="80" r="7.5" fill="none" stroke="#D4002A" stroke-width="2.2"/>
-        <circle cx="80" cy="80" r="3" fill="#dce2ec"/>
+      <!-- Official 8-Letter Vector DAIHATSU Wordmark (Individually Animatable Letters) -->
+      <g fill="#E60012" clip-path="url(#ks-word-clip)">
+        <path class="ks-d-letter" fill-rule="evenodd" clip-rule="evenodd" d="M227 25 H248.5 C265.5 25 274.5 35.5 274.5 53.5 C274.5 71.5 265 82 248 82 H227 V25 Z M238.5 32.5 V74.5 H247 C257.5 74.5 262.2 66.5 262.2 53.5 C262.2 40.5 257.5 32.5 247 32.5 H238.5 Z"/>
+        <path class="ks-d-letter" fill-rule="evenodd" clip-rule="evenodd" d="M301.5 25 H312.5 L331.5 82 H319.5 L315 67.5 H294.2 L289.2 82 H282 L301.5 25 Z M304.2 35.5 L296.5 60 H312.6 L304.2 35.5 Z"/>
+        <path class="ks-d-letter" d="M342 25 H354 V82 H342 V25 Z"/>
+        <path class="ks-d-letter" d="M372 25 H383.8 V49.2 H404.7 V25 H416.5 V82 H404.7 V56.8 H383.8 V82 H372 V25 Z"/>
+        <path class="ks-d-letter" fill-rule="evenodd" clip-rule="evenodd" d="M445.5 25 H456.5 L475.5 82 H463.5 L459 67.5 H438.2 L433.2 82 H426 L445.5 25 Z M448.2 35.5 L440.5 60 H456.6 L448.2 35.5 Z"/>
+        <path class="ks-d-letter" d="M473 25 H517 V32.6 H500.8 V82 H489 V32.6 H473 V25 Z"/>
+        <path class="ks-d-letter" d="M551 34.5 C546.5 32 542 31.2 537.5 31.2 C533 31.2 531.2 33.4 531.2 37.2 C531.2 41.2 534.5 43.4 541.5 46.8 C550.5 51.2 554.5 56.2 554.5 65.5 C554.5 76.5 547.2 83 535.2 83 C529.2 83 524.2 81.6 521 79.6 L522.6 71.8 C526.6 74.4 531 75.6 535.5 75.6 C540.5 75.6 543.2 72.8 543.2 67.4 C543.2 62.5 540.4 60 533.2 56.4 C524.5 52 521 47 521 38.4 C521 29.4 527.8 24 538.4 24 C543.6 24 548 25.2 551.8 27 L551 34.5 Z"/>
+        <path class="ks-d-letter" d="M566 25 H577.8 V61.5 C577.8 71.2 581.8 75.5 588.5 75.5 C595.2 75.5 599 71.2 599 61.5 V25 H609.5 V62 C609.5 76.2 601.5 83 588.2 83 C574.5 83 566 76 566 61.8 V25 Z"/>
       </g>
     </svg>
   `;
 }
 
-function buildIntroMarkup(destLabel, isFullIntro) {
-  const dashes = Array.from({ length: 14 }, (_, i) => `<span class="ks-road-dash" data-dash="${i}"></span>`).join('');
-
-  if (!isFullIntro) {
-    return `
-      <div class="ks-diag ks-diag-left" aria-hidden="true"></div>
-      <div class="ks-diag ks-diag-right-a" aria-hidden="true"></div>
-      <div class="ks-diag ks-diag-right-b" aria-hidden="true"></div>
-      <div class="ks-transit-center">
-        <div class="ks-transit-lockup">
-          ${getDaihatsuEmblemSvg()}
-          <span class="ks-brand-word">DAIHATSU</span>
-        </div>
-        <span class="ks-transit-sub" id="ks-transit-label">${destLabel}</span>
-        <div class="ks-transit-bar"><span class="ks-transit-bar-fill" id="ks-transit-fill"></span></div>
-      </div>
-    `;
-  }
-
+function buildShowroomStageMarkup(isFullIntro) {
   return `
-    <div class="ks-diag ks-diag-left" aria-hidden="true"></div>
-    <div class="ks-diag ks-diag-right-a" aria-hidden="true"></div>
-    <div class="ks-diag ks-diag-right-b" aria-hidden="true"></div>
+    <div class="ks-shutter ks-shutter-top" id="ks-shutter-top" aria-hidden="true">
+      <span class="ks-arch-line ks-arch-h-top"></span>
+      <span class="ks-arch-line ks-arch-v-left"></span>
+      <span class="ks-arch-line ks-arch-v-right"></span>
+    </div>
 
-    <div class="ks-intro-stage">
-      <div class="ks-intro-head" id="ks-intro-head">
-        <p class="ks-intro-eyebrow">PT KHARISMA SENTOSA &middot; PASSO AMBON</p>
-        <div class="ks-intro-brand">
-          ${getDaihatsuEmblemSvg()}
-          <span class="ks-brand-word">DAIHATSU</span>
-        </div>
+    <div class="ks-shutter ks-shutter-bot" id="ks-shutter-bot" aria-hidden="true">
+      <span class="ks-arch-line ks-arch-h-bot"></span>
+      <span class="ks-arch-line ks-arch-v-left"></span>
+      <span class="ks-arch-line ks-arch-v-right"></span>
+    </div>
+
+    <div class="ks-center-seam" id="ks-center-seam" aria-hidden="true"></div>
+
+    <div class="ks-showroom-center" id="ks-showroom-center">
+      <div class="ks-logo-frame" id="ks-logo-frame">
+        ${getDaihatsu4kVectorSvg()}
       </div>
-
-      <div class="ks-runway-wrap" id="ks-runway-wrap">
-        <div class="ks-slipstream" id="ks-slipstream" aria-hidden="true">
-          <span class="ks-slip-red"></span>
-          <span class="ks-slip-silver"></span>
-        </div>
-        <div class="ks-wheel-mover" id="ks-wheel-mover">
-          ${getAlloyWheelSvg()}
-        </div>
-        <div class="ks-road-track" id="ks-road-track" aria-hidden="true">
-          ${dashes}
-        </div>
-      </div>
-
-      <div class="ks-intro-meta">
-        <span class="ks-intro-dest">${destLabel}</span>
-        <span class="ks-intro-pct" id="ks-intro-pct">0%</span>
+      <div class="ks-horizon-track" id="ks-horizon-track" aria-hidden="true">
+        <span class="ks-horizon-fill" id="ks-horizon-fill"></span>
       </div>
     </div>
 
-    <button type="button" class="ks-skip-btn" id="ks-skip-btn" aria-label="Lewati animasi pembuka">Lewati</button>
-    <div class="ks-laser-rail" aria-hidden="true"><span class="ks-laser-fill" id="ks-laser-fill"></span></div>
+    ${isFullIntro ? '<button type="button" class="ks-skip-btn" id="ks-skip-btn" aria-label="Lewati animasi pembuka">Lewati</button>' : ''}
   `;
 }
 
@@ -161,7 +125,7 @@ function playPageEntrance() {
       opacity: 1,
       y: 0,
       duration: 0.66,
-      stagger: 0.06,
+      stagger: 0.055,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
       overwrite: 'auto'
@@ -190,19 +154,16 @@ export function initPageTransition() {
   const navType = navEntries[0]?.type || 'navigate';
 
   const hasSeenIntro = sessionStorage.getItem('ks_intro_done') === '1';
-  const transitDest = sessionStorage.getItem('ks_nav_dest');
-  sessionStorage.removeItem('ks_nav_dest');
+  sessionStorage.removeItem('ks_nav_active');
 
-  const currentLabel = getDestinationLabel(window.location.pathname);
-
-  // Full cinematic intro runs on very first visit OR explicit page reload/refresh
+  // Full architectural Daihatsu opening runs on first site entry OR page reload/refresh
   const shouldPlayFullIntro = !hasSeenIntro || navType === 'reload';
 
   function unlockAndHideLoader() {
     introFinished = true;
     loader.classList.add('is-done');
     loader.hidden = true;
-    gsap.set(loader, { clearProps: 'transform' });
+    loader.style.background = '';
     document.documentElement.classList.remove('ks-intro-lock');
     document.body.style.overflow = '';
     if (window.__ksLenis) window.__ksLenis.start();
@@ -210,7 +171,7 @@ export function initPageTransition() {
     window.dispatchEvent(new CustomEvent('ks:page-revealed'));
   }
 
-  function liftCurtain(delaySec = 0, durationSec = 0.68) {
+  function partShutters(delaySec = 0, durationSec = 0.72) {
     if (introFinished) return;
     introFinished = true;
     sessionStorage.setItem('ks_intro_done', '1');
@@ -218,22 +179,69 @@ export function initPageTransition() {
     document.body.style.overflow = '';
     if (window.__ksLenis) window.__ksLenis.start();
 
-    gsap.to(loader, {
-      yPercent: -102,
-      duration: durationSec,
+    const shutterTop = document.getElementById('ks-shutter-top');
+    const shutterBot = document.getElementById('ks-shutter-bot');
+    const logoFrame = document.getElementById('ks-logo-frame');
+    const horizonTrack = document.getElementById('ks-horizon-track');
+    const centerSeam = document.getElementById('ks-center-seam');
+    const skipBtn = document.getElementById('ks-skip-btn');
+
+    // Make outer container transparent so parting top/bottom shutters reveal the live page underneath
+    loader.style.background = 'transparent';
+    loader.style.pointerEvents = 'none';
+
+    const revealTl = gsap.timeline({
       delay: delaySec,
-      ease: 'expo.inOut',
-      onStart: () => {
-        playPageEntrance();
-      },
       onComplete: () => {
         loader.classList.add('is-done');
         loader.hidden = true;
-        gsap.set(loader, { clearProps: 'transform' });
+        loader.style.background = '';
+        loader.style.pointerEvents = '';
         ScrollTrigger.refresh();
         window.dispatchEvent(new CustomEvent('ks:page-revealed'));
       }
     });
+
+    if (skipBtn) {
+      revealTl.to(skipBtn, { opacity: 0, duration: 0.14, ease: 'power2.out' }, 0);
+    }
+
+    if (horizonTrack) {
+      revealTl.to(
+        horizonTrack,
+        { opacity: 0, scaleX: 0.4, duration: 0.16, ease: 'power2.in' },
+        0
+      );
+    }
+
+    if (logoFrame) {
+      revealTl.to(
+        logoFrame,
+        { opacity: 0, y: -8, scale: 1.02, duration: 0.22, ease: 'power2.inOut' },
+        0.02
+      );
+    }
+
+    if (centerSeam) {
+      revealTl
+        .fromTo(
+          centerSeam,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 0.9, duration: 0.26, ease: 'power3.out' },
+          0.2
+        )
+        .to(centerSeam, { opacity: 0, duration: 0.18, ease: 'power2.out' }, 0.36);
+    }
+
+    revealTl.call(() => playPageEntrance(), null, 0.38);
+
+    if (shutterTop && shutterBot) {
+      revealTl
+        .to(shutterTop, { yPercent: -102, duration: durationSec, ease: 'expo.inOut' }, 0.36)
+        .to(shutterBot, { yPercent: 102, duration: durationSec, ease: 'expo.inOut' }, 0.36);
+    } else {
+      revealTl.to(loader, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.36);
+    }
   }
 
   if (shouldPlayFullIntro) {
@@ -241,100 +249,74 @@ export function initPageTransition() {
     if (window.__ksLenis) window.__ksLenis.stop();
     loader.classList.remove('is-done', 'is-transit');
     loader.hidden = false;
-    loader.innerHTML = buildIntroMarkup(currentLabel, true);
+    loader.innerHTML = buildShowroomStageMarkup(true);
 
-    const headEl = document.getElementById('ks-intro-head');
-    const wheelMover = document.getElementById('ks-wheel-mover');
-    const wheelSpin = document.getElementById('ks-wheel-spin');
-    const slipstream = document.getElementById('ks-slipstream');
-    const pctEl = document.getElementById('ks-intro-pct');
-    const laserFill = document.getElementById('ks-laser-fill');
+    const hLines = Array.from(loader.querySelectorAll('.ks-arch-h-top, .ks-arch-h-bot'));
+    const vLines = Array.from(loader.querySelectorAll('.ks-arch-v-left, .ks-arch-v-right'));
+    const badgeGroup = document.getElementById('ks-badge-group');
+    const ribbonFill = document.getElementById('ks-ribbon-fill');
+    const ribbonTrace = document.getElementById('ks-ribbon-trace');
+    const badgeSheen = document.getElementById('ks-badge-sheen');
+    const letters = Array.from(loader.querySelectorAll('.ks-d-letter'));
+    const horizonFill = document.getElementById('ks-horizon-fill');
     const skipBtn = document.getElementById('ks-skip-btn');
-    const dashes = Array.from(loader.querySelectorAll('.ks-road-dash'));
-    const diags = Array.from(loader.querySelectorAll('.ks-diag'));
 
-    // Measure responsive wheel travel distance safely within track width
-    const trackEl = document.getElementById('ks-road-track');
-    const trackW = trackEl ? Math.min(trackEl.clientWidth || 460, 540) : 420;
-    const halfTravel = Math.max(95, Math.round(trackW * 0.36));
+    let traceLen = 620;
+    if (ribbonTrace && typeof ribbonTrace.getTotalLength === 'function') {
+      traceLen = Math.ceil(ribbonTrace.getTotalLength());
+    }
 
-    const progressState = { p: 0 };
+    gsap.set(hLines, { scaleX: 0, transformOrigin: 'center center' });
+    gsap.set(vLines, { scaleY: 0, transformOrigin: 'center center' });
+    if (badgeGroup) gsap.set(badgeGroup, { opacity: 0, scale: 0.94, svgOrigin: '94 54' });
+    if (ribbonFill) gsap.set(ribbonFill, { opacity: 0 });
+    if (ribbonTrace) gsap.set(ribbonTrace, { strokeDasharray: traceLen, strokeDashoffset: traceLen, opacity: 1 });
+    if (badgeSheen) gsap.set(badgeSheen, { x: 0 });
+    if (letters.length) gsap.set(letters, { y: 42, opacity: 0 });
+    if (horizonFill) gsap.set(horizonFill, { scaleX: 0, transformOrigin: 'left center' });
 
     activeTimeline = gsap.timeline({
-      onComplete: () => liftCurtain(0.06, 0.72)
+      onComplete: () => partShutters(0.05, 0.74)
     });
 
-    gsap.set(diags, { opacity: 0, y: 24 });
-    if (headEl) gsap.set(headEl, { opacity: 0, y: 18 });
-    if (wheelMover) gsap.set(wheelMover, { x: -halfTravel, opacity: 0, scale: 0.92 });
-    if (slipstream) gsap.set(slipstream, { scaleX: 0.15, opacity: 0, transformOrigin: 'right center' });
-    if (laserFill) gsap.set(laserFill, { scaleX: 0, transformOrigin: 'left center' });
-
     activeTimeline
-      .to(diags, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out' }, 0)
-      .to(headEl, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.08)
-      .to(wheelMover, { opacity: 1, scale: 1, duration: 0.32, ease: 'power2.out' }, 0.12)
+      // 1. Architectural showroom hairlines draw cleanly outward
+      .to(hLines, { scaleX: 1, duration: 0.55, ease: 'power3.out' }, 0)
+      .to(vLines, { scaleY: 1, duration: 0.55, ease: 'power3.out' }, 0.06)
+      // 2. Red badge unfolds & 4K Winged-D continuous ribbon traces and fills
+      .to(badgeGroup, { opacity: 1, scale: 1, duration: 0.36, ease: 'power3.out' }, 0.08)
+      .to(ribbonTrace, { strokeDashoffset: 0, duration: 0.62, ease: 'power2.inOut' }, 0.14)
+      .to(ribbonFill, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0.54)
+      .to(ribbonTrace, { opacity: 0, duration: 0.2 }, 0.68)
+      // 3. Diagonal glass specular shimmer glides across the Daihatsu emblem
+      .to(badgeSheen, { x: 380, duration: 0.62, ease: 'power2.inOut' }, 0.56)
+      // 4. All 8 pure-vector DAIHATSU letters rise through baseline mask
       .to(
-        wheelMover,
+        letters,
         {
-          x: halfTravel,
-          duration: 1.38,
-          ease: 'power2.inOut'
-        },
-        0.18
-      )
-      .to(
-        wheelSpin,
-        {
-          rotation: 520,
-          svgOrigin: '80 80',
-          duration: 1.38,
-          ease: 'power2.inOut'
-        },
-        0.18
-      )
-      .to(
-        slipstream,
-        {
+          y: 0,
           opacity: 1,
-          scaleX: 1,
-          x: halfTravel * 0.55,
-          duration: 1.25,
-          ease: 'power2.inOut'
+          duration: 0.48,
+          stagger: 0.036,
+          ease: 'power4.out'
         },
-        0.24
+        0.34
       )
+      // 5. Crimson horizon track completes beneath the 4K lockup
       .to(
-        laserFill,
+        horizonFill,
         {
           scaleX: 1,
-          duration: 1.42,
+          duration: 1.12,
           ease: 'power2.inOut'
         },
-        0.14
-      )
-      .to(
-        progressState,
-        {
-          p: 100,
-          duration: 1.42,
-          ease: 'power2.inOut',
-          onUpdate: () => {
-            const val = Math.round(progressState.p);
-            if (pctEl) pctEl.textContent = `${val}%`;
-            const litCount = Math.round((val / 100) * dashes.length);
-            for (let i = 0; i < dashes.length; i += 1) {
-              dashes[i].classList.toggle('is-lit', i < litCount);
-            }
-          }
-        },
-        0.14
+        0.16
       );
 
     const skipNow = () => {
       if (introFinished) return;
       if (activeTimeline) activeTimeline.kill();
-      liftCurtain(0, 0.52);
+      partShutters(0, 0.54);
     };
 
     skipBtn?.addEventListener('click', skipNow);
@@ -346,25 +328,28 @@ export function initPageTransition() {
       { once: true }
     );
   } else {
-    // Fast incoming page-to-page curtain lift (seamless continuation from outgoing link click)
+    // Smooth incoming page-to-page split-shutter reveal
     loader.classList.remove('is-done');
     loader.classList.add('is-transit');
     loader.hidden = false;
-    loader.innerHTML = buildIntroMarkup(transitDest || currentLabel, false);
+    loader.innerHTML = buildShowroomStageMarkup(false);
 
-    const fillEl = document.getElementById('ks-transit-fill');
-    if (fillEl) {
+    const ribbonTrace = document.getElementById('ks-ribbon-trace');
+    if (ribbonTrace) ribbonTrace.style.display = 'none';
+
+    const horizonFill = document.getElementById('ks-horizon-fill');
+    if (horizonFill) {
       gsap.fromTo(
-        fillEl,
-        { scaleX: 0.35, transformOrigin: 'left center' },
-        { scaleX: 1, duration: 0.28, ease: 'power2.out' }
+        horizonFill,
+        { scaleX: 0.4, transformOrigin: 'left center' },
+        { scaleX: 1, duration: 0.24, ease: 'power2.out' }
       );
     }
 
-    liftCurtain(0.1, 0.56);
+    partShutters(0.06, 0.58);
   }
 
-  // Intercept internal page navigation links for silky outgoing curtain sweep
+  // Smooth outgoing dual-shutter close when clicking any internal page link
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || isNavigating) return;
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -394,33 +379,37 @@ export function initPageTransition() {
 
     if (url.origin !== window.location.origin) return;
 
-    // Same page hash jump -> let native/Lenis smooth scroll handle it without reloading
     const normCurrent = window.location.pathname.replace(/\/$/, '/index.html');
     const normTarget = url.pathname.replace(/\/$/, '/index.html');
-    if (normCurrent === normTarget && url.search === window.location.search && url.hash) {
-      return;
-    }
-    if (normCurrent === normTarget && url.search === window.location.search && !url.hash) {
+    if (normCurrent === normTarget && url.search === window.location.search) {
       return;
     }
 
     e.preventDefault();
     isNavigating = true;
+    sessionStorage.setItem('ks_nav_active', '1');
 
-    const destLabel = getDestinationLabel(url.pathname);
-    sessionStorage.setItem('ks_nav_dest', destLabel);
+    loader.innerHTML = buildShowroomStageMarkup(false);
+    const ribbonTrace = document.getElementById('ks-ribbon-trace');
+    if (ribbonTrace) ribbonTrace.style.display = 'none';
 
-    loader.innerHTML = buildIntroMarkup(destLabel, false);
+    loader.style.background = 'transparent';
+    loader.style.pointerEvents = 'all';
     loader.classList.remove('is-done');
     loader.classList.add('is-transit');
     loader.hidden = false;
 
-    const fillEl = document.getElementById('ks-transit-fill');
-    if (fillEl) gsap.set(fillEl, { scaleX: 0, transformOrigin: 'left center' });
-
+    const shutterTop = document.getElementById('ks-shutter-top');
+    const shutterBot = document.getElementById('ks-shutter-bot');
+    const centerBox = document.getElementById('ks-showroom-center');
+    const horizonFill = document.getElementById('ks-horizon-fill');
     const mainEl = document.getElementById('main');
 
-    gsap.set(loader, { yPercent: 102 });
+    if (shutterTop) gsap.set(shutterTop, { yPercent: -102 });
+    if (shutterBot) gsap.set(shutterBot, { yPercent: 102 });
+    if (centerBox) gsap.set(centerBox, { opacity: 0, scale: 0.96 });
+    if (horizonFill) gsap.set(horizonFill, { scaleX: 0, transformOrigin: 'left center' });
+
     const outTl = gsap.timeline({
       onComplete: () => {
         window.location.href = url.href;
@@ -428,15 +417,22 @@ export function initPageTransition() {
     });
 
     if (mainEl) {
-      outTl.to(mainEl, { y: -12, opacity: 0.48, duration: 0.32, ease: 'power2.in' }, 0);
+      outTl.to(mainEl, { y: -10, opacity: 0.55, duration: 0.3, ease: 'power2.in' }, 0);
     }
-    outTl.to(loader, { yPercent: 0, duration: 0.36, ease: 'power3.inOut' }, 0);
-    if (fillEl) {
-      outTl.to(fillEl, { scaleX: 0.45, duration: 0.3, ease: 'power2.out' }, 0.08);
+    if (shutterTop && shutterBot) {
+      outTl
+        .to(shutterTop, { yPercent: 0, duration: 0.36, ease: 'expo.inOut' }, 0)
+        .to(shutterBot, { yPercent: 0, duration: 0.36, ease: 'expo.inOut' }, 0);
+    }
+    if (centerBox) {
+      outTl.to(centerBox, { opacity: 1, scale: 1, duration: 0.22, ease: 'power2.out' }, 0.16);
+    }
+    if (horizonFill) {
+      outTl.to(horizonFill, { scaleX: 0.45, duration: 0.22, ease: 'power2.out' }, 0.18);
     }
   });
 
-  // Back-Forward Cache (bfcache) safety: never leave screen covered when user clicks Browser Back
+  // Back-Forward Cache (bfcache) safety
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
       isNavigating = false;

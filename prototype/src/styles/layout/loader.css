@@ -1,0 +1,206 @@
+/* =====================================================================
+   ARCHITECTURAL SHOWROOM 4K DAIHATSU OPENING & DUAL-SHUTTER TRANSITIONS
+   ===================================================================== */
+
+html.ks-intro-lock,
+html.ks-intro-lock body {
+  overflow: hidden;
+}
+
+@keyframes ksLoaderSafety {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.ks-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #faf9f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: ksLoaderSafety 0.4s ease 3.8s forwards;
+}
+
+.ks-loader.is-done,
+.ks-loader[hidden] {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Upper & Lower Porcelain Architectural Shutters */
+.ks-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.2%;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f6f5f2 100%);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.ks-shutter-top {
+  top: 0;
+  border-bottom: 1px solid rgba(230, 0, 18, 0.14);
+}
+
+.ks-shutter-bot {
+  bottom: 0;
+  border-top: 1px solid rgba(230, 0, 18, 0.14);
+}
+
+/* Subtle Architectural Showroom Grid Hairlines */
+.ks-arch-line {
+  position: absolute;
+  background: rgba(24, 28, 34, 0.065);
+  pointer-events: none;
+}
+
+.ks-arch-h-top {
+  left: 6%;
+  right: 6%;
+  top: 18%;
+  height: 1px;
+}
+
+.ks-arch-h-bot {
+  left: 6%;
+  right: 6%;
+  bottom: 18%;
+  height: 1px;
+}
+
+.ks-arch-v-left {
+  top: 0;
+  bottom: 0;
+  left: 11%;
+  width: 1px;
+}
+
+.ks-arch-v-right {
+  top: 0;
+  bottom: 0;
+  right: 11%;
+  width: 1px;
+}
+
+/* Crimson Horizon Parting Seam */
+.ks-center-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: linear-gradient(90deg, transparent 0%, #e60012 18%, #e60012 82%, transparent 100%);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Center 4K Vector Daihatsu Lockup */
+.ks-showroom-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px;
+  will-change: transform, opacity;
+}
+
+.ks-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ks-daihatsu-4k-svg {
+  width: clamp(232px, 31vw, 396px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 28px rgba(24, 28, 34, 0.06));
+}
+
+.ks-loader.is-transit .ks-daihatsu-4k-svg {
+  width: clamp(190px, 23vw, 286px);
+}
+
+/* Precision Horizon Progress Line Below 4K Logo */
+.ks-horizon-track {
+  width: clamp(160px, 20vw, 248px);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(24, 28, 34, 0.09);
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+.ks-loader.is-transit .ks-horizon-track {
+  width: 148px;
+}
+
+.ks-horizon-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #e60012;
+}
+
+.ks-skip-btn {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 5;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.ks-skip-btn:hover {
+  border-color: var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .ks-arch-v-left {
+    left: 6%;
+  }
+
+  .ks-arch-v-right {
+    right: 6%;
+  }
+
+  .ks-showroom-center {
+    gap: 22px;
+  }
+
+  .ks-skip-btn {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-loader {
+    display: none !important;
+  }
+}

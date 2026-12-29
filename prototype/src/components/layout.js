@@ -30,7 +30,7 @@ export function initLayout(activeKey = 'beranda') {
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a class="brand-lockup" href="/index.html" aria-label="Beranda Daihatsu Kharisma Sentosa Ambon">
-          <img src="/assets/logo-daihatsu.png" alt="Logo Daihatsu" class="logo-daihatsu" width="142" height="31">
+          <img src="/assets/logo-daihatsu-4k.svg" alt="Logo Daihatsu" class="logo-daihatsu" width="142" height="25">
           <span class="brand-sep" aria-hidden="true"></span>
           <img src="/assets/logo-kharisma-ambon-cut.png" alt="Logo Kharisma Sentosa Ambon" class="logo-dealer" width="70" height="45">
         </a>
@@ -200,7 +200,7 @@ export function initLayout(activeKey = 'beranda') {
       <div class="container footer-inner">
         <div class="footer-brand">
           <div class="footer-logos">
-            <img src="/assets/logo-daihatsu.png" alt="Logo Daihatsu" class="footer-logo-d" width="128" height="28">
+            <img src="/assets/logo-daihatsu-4k.svg" alt="Logo Daihatsu" class="footer-logo-d" width="128" height="23">
             <img src="/assets/logo-kharisma-ambon-cut.png" alt="Logo Kharisma Sentosa Ambon" class="footer-logo-k" width="64" height="41">
           </div>
           <p>${DEALER.name}. ${DEALER.address}.</p>

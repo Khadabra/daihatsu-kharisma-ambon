@@ -1,0 +1,169 @@
+/* --- 3-State Responsive Reflow (Tablet 1120px / 880px & Mobile 640px) --- */
+@media (max-width: 1120px) {
+  .studio-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sb-stage-card,
+  .sb-calc-card {
+    grid-column: 1 / -1;
+  }
+
+  .sb-workshop-card,
+  .sb-concierge-card {
+    grid-column: span 1;
+  }
+
+  .sb-telemetry-card {
+    grid-column: 1 / -1;
+  }
+
+  .sales-team-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coverage-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coverage-arch-cell:nth-child(2) {
+    border-right: 0;
+  }
+
+  .coverage-arch-cell:nth-child(1),
+  .coverage-arch-cell:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 880px) {
+  .sales-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-spotlight-media {
+    aspect-ratio: 4 / 3.4;
+    min-height: 0;
+  }
+
+  .sales-spotlight-body {
+    padding: 22px 20px 24px;
+  }
+
+  .sales-spotlight-matrix {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sales-matrix-cell {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .arch-metric-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arch-metric-cell:nth-child(2) {
+    border-right: 0;
+  }
+
+  .arch-metric-cell:nth-child(1),
+  .arch-metric-cell:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 760px) {
+  .sticky-subbar {
+    position: static;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .studio-bento-grid,
+  .sales-team-grid-3,
+  .coverage-arch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-stage-card,
+  .sb-calc-card,
+  .sb-workshop-card,
+  .sb-concierge-card,
+  .sb-telemetry-card {
+    grid-column: 1 / -1;
+  }
+
+  .sb-stage-head {
+    padding: 16px 16px 10px;
+  }
+
+  .sb-seg-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sb-seg-btn {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 4px 6px;
+    font-size: 0.74rem;
+  }
+
+  .sb-podium {
+    height: 210px;
+    padding: 10px 14px;
+  }
+
+  .sb-stage-dock {
+    padding: 16px;
+  }
+
+  .sb-dock-ctas {
+    width: 100%;
+  }
+
+  .sb-dock-ctas .btn {
+    flex: 1 1 0;
+  }
+
+  .sb-m-pill,
+  .sb-dp-btn {
+    min-height: 42px;
+  }
+
+  .coverage-arch-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .coverage-arch-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .sales-toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sales-spotlight-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-car-card .vw-card-backdrop,
+  .katalog-card .vw-card-backdrop,
+  .vw-car-card .vw-card-car,
+  .katalog-card .vw-card-car,
+  .sales-spotlight-media img,
+  .sales-member-media img,
+  .sb-workshop-bg,
+  .sb-avatar-stack img,
+  .sb-card::before {
+    transition: none !important;
+  }
+}
+
