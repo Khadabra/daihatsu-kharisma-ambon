@@ -451,6 +451,14 @@
   font-weight: 700;
 }
 
+.faq-link-pill.is-primary {
+  background: var(--accent);
+}
+
+.faq-link-pill.is-primary:hover {
+  background: var(--accent-hover);
+}
+
 .faq-link-pill:hover {
   background: var(--accent);
 }

@@ -1,4 +1,4 @@
-import { DEALER, FAQS, VEHICLES } from '../data/dealer-data.js';
+import { DEALER, FAQS, VEHICLES, buildWhatsAppUrl } from '../data/dealer-data.js';
 import { initMotion } from './motion.js';
 import { initPageTransition } from './page-transition.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
@@ -433,7 +433,11 @@ export function initLayout(activeKey = 'beranda') {
       opts.links.forEach((lnk) => {
         const a = document.createElement('a');
         a.href = lnk.href;
-        a.className = 'faq-link-pill';
+        a.className = lnk.primary ? 'faq-link-pill is-primary' : 'faq-link-pill';
+        if (lnk.external) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
         a.textContent = lnk.label;
         lwrap.appendChild(a);
       });
@@ -456,21 +460,57 @@ export function initLayout(activeKey = 'beranda') {
     faqMessages.scrollTop = faqMessages.scrollHeight;
   }
 
-  function findVehicleFromQuery(lower) {
-    if (lower.includes('rocky hybrid') || lower.includes('e-smart')) {
-      return VEHICLES.find((v) => v.id === 'rocky-hybrid');
+  function findVehiclesFromQuery(lower) {
+    const hits = [];
+    const seen = new Set();
+    const pushIf = (v) => {
+      if (v && !seen.has(v.id)) {
+        seen.add(v.id);
+        hits.push(v);
+      }
+    };
+
+    if (lower.includes('rocky hybrid') || lower.includes('e-smart') || lower.includes('hybrid')) {
+      pushIf(VEHICLES.find((v) => v.id === 'rocky-hybrid'));
     }
     if (lower.includes('pick up') || lower.includes('pickup') || lower.includes('bak')) {
-      return VEHICLES.find((v) => v.id === 'gran-max-pickup');
+      pushIf(VEHICLES.find((v) => v.id === 'gran-max-pickup'));
     }
     if (lower.includes('minibus') || lower.includes('blind van')) {
-      return VEHICLES.find((v) => v.id === 'gran-max-minibus');
+      pushIf(VEHICLES.find((v) => v.id === 'gran-max-minibus'));
     }
-    return VEHICLES.find((v) => {
-      const short = v.name.toLowerCase().replace('all new ', '').replace('new ', '').trim();
-      return lower.includes(short);
-    }) || null;
+
+    for (const v of VEHICLES) {
+      if (seen.has(v.id)) continue;
+      if (v.id === 'rocky-hybrid' && lower.includes('rocky') && lower.includes('hybrid')) continue;
+      const short = v.name.toLowerCase().replace('all new ', '').replace('new ', '').replace(' e-smart hybrid', '').trim();
+      if (short && lower.includes(short)) pushIf(v);
+    }
+    return hits;
   }
+
+  function buildFallbackLinks(userQuestion) {
+    const links = [
+      {
+        label: 'Tanyakan via Form (Terisi Otomatis)',
+        href: `/kontak.html?topik=Pertanyaan+Umum&pesan=${encodeURIComponent(userQuestion)}`,
+        primary: true
+      }
+    ];
+    const dealerWaUrl = buildWhatsAppUrl(
+      DEALER.whatsapp,
+      `Halo admin PT Kharisma Sentosa Daihatsu Ambon, saya ingin bertanya: ${userQuestion}`
+    );
+    if (dealerWaUrl) {
+      links.push({ label: 'WhatsApp Dealer', href: dealerWaUrl, external: true });
+    } else {
+      links.push({ label: 'Pilih Tim Sales', href: '/tim-sales.html' });
+    }
+    links.push({ label: `Telepon ${DEALER.phone}`, href: DEALER.phoneHref });
+    return links;
+  }
+
+  const suggestedFaqs = FAQS.filter((f) => f.suggested !== false);
 
   function handleFaq(raw, direct) {
     faqHint.hidden = true;
@@ -489,14 +529,28 @@ export function initLayout(activeKey = 'beranda') {
 
     const lower = q.toLowerCase();
 
+    // Very short or noisy unclear input -> honest clarifying prompt
+    if (lower.length < 3 || /^[^a-z0-9]+$/i.test(lower)) {
+      appendMsg(
+        'Ketik minimal satu kata kunci atau topik, misalnya nama mobil (Xenia, Terios, Rocky), kredit, servis, atau jam buka showroom.',
+        'bot',
+        { chips: suggestedFaqs.slice(0, 3) }
+      );
+      return;
+    }
+
     // Polite greetings
     if (/^(halo|hai|hello|permisi|selamat (pagi|siang|sore|malam))\b/.test(lower) && lower.length < 30) {
       const st = getAmbonShowroomStatus();
-      appendMsg(`Halo! Saat ini ${st.badge.toLowerCase()} (${st.detail}). Ada info unit, simulasi kredit, atau jadwal servis yang ingin Anda cari?`, 'bot', { chips: FAQS.slice(0, 3) });
+      appendMsg(
+        `Halo! Saat ini ${st.badge.toLowerCase()} (${st.detail}). Ada info unit Daihatsu, simulasi kredit, atau jadwal servis yang ingin Anda tanyakan?`,
+        'bot',
+        { chips: suggestedFaqs.slice(0, 3) }
+      );
       return;
     }
     if (/terima ?kasih|makasih|thanks/.test(lower)) {
-      appendMsg('Sama-sama. Silakan hubungi kantor kami di (0911) 3682299 bila butuh bantuan lanjutan.', 'bot');
+      appendMsg(`Sama-sama. Silakan hubungi kantor kami di ${DEALER.phone} bila butuh bantuan lanjutan.`, 'bot');
       return;
     }
 
@@ -504,20 +558,60 @@ export function initLayout(activeKey = 'beranda') {
     if (/buka sekarang|sedang buka|masih buka|jam buka|operasional|tutup|hari minggu/.test(lower)) {
       const st = getAmbonShowroomStatus();
       appendMsg(
-        `Status saat ini (WIT): ${st.badge}, ${st.detail}. Jadwal rutin: Senin - Jumat 08.00 - 16.30 WIT, Sabtu 08.00 - 12.00 WIT. Minggu & libur nasional tutup.`,
+        `Status saat ini (WIT): ${st.badge}, ${st.detail}. Jadwal rutin: Senin - Jumat ${DEALER.hoursWeekday}, Sabtu ${DEALER.hoursSaturday}. Minggu & libur nasional tutup.`,
         'bot',
         { links: [{ label: 'Lokasi Showroom', href: '/lokasi.html' }] }
       );
       return;
     }
 
-    // Smart vehicle lookup
-    const matchedCar = findVehicleFromQuery(lower);
-    if (matchedCar) {
+    // Test Drive & Trade-In intents
+    if (/test ?drive|uji coba|coba nyetir|coba mobil/.test(lower)) {
+      const cars = findVehiclesFromQuery(lower);
+      const unitParam = cars[0] ? `&unit=${encodeURIComponent(cars[0].name)}` : '';
+      appendMsg(
+        'Jadwal test drive di showroom Passo dibuka Senin sampai Sabtu (waktu WIT). Anda bisa memilih unit dan rencana tanggal kunjungan secara online.',
+        'bot',
+        { links: [{ label: 'Jadwalkan Test Drive', href: `/kontak.html?topik=Jadwal+Test+Drive${unitParam}`, primary: true }] }
+      );
+      return;
+    }
+
+    if (/tukar tambah|trade ?in|mobil lama|tukar unit/.test(lower)) {
+      appendMsg(
+        'PT Kharisma Sentosa melayani tukar tambah unit lama Anda dengan mobil baru Daihatsu. Isi merek, tipe, dan tahun kendaraan lama Anda untuk taksasi awal tim sales.',
+        'bot',
+        { links: [{ label: 'Form Tukar Tambah', href: `/kontak.html?topik=Tukar+Tambah&pesan=${encodeURIComponent(q)}`, primary: true }] }
+      );
+      return;
+    }
+
+    // Compare or multi-model / ambiguous vehicle questions
+    const matchedCars = findVehiclesFromQuery(lower);
+    if (matchedCars.length >= 2) {
+      const summary = matchedCars
+        .slice(0, 2)
+        .map((c) => `${c.name} (${c.seatsShort} kursi, ${c.priceRef > 0 ? `mulai ${c.priceLabel}*` : c.priceLabel})`)
+        .join(' vs ');
+      appendMsg(
+        `Anda menyebut lebih dari satu model: ${summary}. Gunakan fitur Bandingkan 2 Unit untuk melihat selisih dimensi, mesin, dan harganya berdampingan.`,
+        'bot',
+        {
+          links: [
+            { label: 'Bandingkan 2 Unit', href: `/katalog.html?compare=${matchedCars[0].id}#bandingkan`, primary: true },
+            { label: `Detail ${matchedCars[0].name}`, href: `/detail-mobil.html?id=${matchedCars[0].id}` }
+          ]
+        }
+      );
+      return;
+    }
+
+    if (matchedCars.length === 1 && !/kredit|dp|cicil|angsuran|seram|masohi|karoseri|indent|stok/.test(lower)) {
+      const matchedCar = matchedCars[0];
       const priceText = matchedCar.priceRef > 0
         ? `harga referensi mulai ${matchedCar.priceLabel}* (konfirmasi OTR Ambon final ke tim sales)`
         : 'harga mengikuti konfirmasi OTR Ambon ke tim sales';
-      const links = [{ label: `Detail ${matchedCar.name}`, href: `/detail-mobil.html?id=${matchedCar.id}` }];
+      const links = [{ label: `Detail ${matchedCar.name}`, href: `/detail-mobil.html?id=${matchedCar.id}`, primary: true }];
       if (matchedCar.priceRef > 0) {
         links.push({ label: 'Simulasi Kredit', href: `/simulasi.html?model=${matchedCar.id}` });
       } else {
@@ -531,26 +625,61 @@ export function initLayout(activeKey = 'beranda') {
       return;
     }
 
-    // Keyword FAQ match
+    if (/bandingkan|perbandingan|rekomendasi|pilih mobil|mending mana/.test(lower)) {
+      appendMsg(
+        'Untuk membandingkan dua model Daihatsu secara berdampingan atau melihat panduan memilih mobil sesuai rute Ambon, silakan cek halaman berikut:',
+        'bot',
+        {
+          links: [
+            { label: 'Bandingkan 2 Unit', href: '/katalog.html#bandingkan', primary: true },
+            { label: 'Panduan Mobil Keluarga', href: '/artikel.html?slug=pertimbangan-memilih-mobil-keluarga-ambon' }
+          ]
+        }
+      );
+      return;
+    }
+
+    // Scored Keyword FAQ Match across expanded FAQS
     let best = null;
     let bestScore = 0;
+    let secondScore = 0;
     for (const f of FAQS) {
       let score = 0;
       for (const kw of f.keywords) {
         if (lower.includes(kw)) score += kw.includes(' ') ? 4 : 2;
       }
       if (score > bestScore) {
+        secondScore = bestScore;
         bestScore = score;
         best = f;
+      } else if (score > secondScore) {
+        secondScore = score;
       }
     }
+
+    // Handle ambiguous tie across different FAQ categories
+    if (best && bestScore >= 2 && bestScore === secondScore) {
+      appendMsg(
+        `Pertanyaan Anda mencakup beberapa topik sekaligus. Pilih informasi paling dekat di bawah atau lanjutkan ke tim kami:`,
+        'bot',
+        {
+          links: buildFallbackLinks(q),
+          chips: suggestedFaqs.slice(0, 3)
+        }
+      );
+      return;
+    }
+
     if (best && bestScore >= 2) {
       appendMsg(best.answer, 'bot');
     } else {
       appendMsg(
-        'Maaf, saya belum menemukan jawaban yang cocok di daftar FAQ. Silakan hubungi kantor dealer di (0911) 3682299 atau kirim pertanyaan lewat halaman Hubungi Kami.',
+        'Maaf, pertanyaan ini membutuhkan konfirmasi langsung tim dealer kami karena di luar daftar FAQ otomatis. Silakan kirim langsung pertanyaan Anda (teks sudah terisi otomatis):',
         'bot',
-        { links: [{ label: 'Hubungi Kami', href: '/kontak.html' }] }
+        {
+          links: buildFallbackLinks(q),
+          chips: suggestedFaqs.slice(0, 3)
+        }
       );
     }
   }
@@ -561,12 +690,21 @@ export function initLayout(activeKey = 'beranda') {
     updateScrollChrome();
     if (open && !faqInit) {
       faqInit = true;
-      appendMsg('Halo, ada info unit Daihatsu, kredit, servis, atau jam buka Passo Ambon yang ingin Anda cari?', 'bot', { chips: FAQS });
+      appendMsg('Halo! Saya asisten FAQ otomatis dealer (bukan AI generatif). Pilih topik cepat atau ketik pertanyaan Anda:', 'bot', { chips: suggestedFaqs });
     }
     if (open) faqInput.focus();
   }
   faqToggle?.addEventListener('click', () => setFaq(faqPanel.hidden));
-  faqClose?.addEventListener('click', () => setFaq(false));
+  faqClose?.addEventListener('click', () => {
+    setFaq(false);
+    faqToggle?.focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && faqPanel && !faqPanel.hidden) {
+      setFaq(false);
+      faqToggle?.focus();
+    }
+  });
   faqForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     handleFaq(faqInput.value, null);

@@ -79,6 +79,8 @@ if (urlTopic && topicPills.some((p) => p.dataset.topic === urlTopic)) {
 }
 
 const urlUnit = params.get('unit');
+const urlMsg = params.get('pesan');
+const msgInput = document.getElementById('cnt-msg');
 const last = getLastInterest();
 if (urlUnit && unitInput) {
   unitInput.value = urlUnit;
@@ -86,6 +88,9 @@ if (urlUnit && unitInput) {
   unitInput.value = last.summary;
   interestText.textContent = last.summary;
   interestChip.hidden = false;
+}
+if (urlMsg && msgInput) {
+  msgInput.value = urlMsg.slice(0, 500);
 }
 
 interestClear?.addEventListener('click', () => {

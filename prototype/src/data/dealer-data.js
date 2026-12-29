@@ -4,6 +4,7 @@ export const DEALER = {
   address: 'Jl. Laksdya Leo Wattimena, Kelurahan Passo, Kecamatan Baguala, Kota Ambon, Maluku 97232',
   phone: '(0911) 3682299',
   phoneHref: 'tel:09113682299',
+  whatsapp: '',
   hoursWeekday: '08.00 - 16.30 WIT',
   hoursSaturday: '08.00 - 12.00 WIT',
   hoursSunday: 'Tutup (Minggu & Libur Nasional)',
@@ -547,5 +548,26 @@ export const FAQS = [
     answer: 'Gunakan formulir online di halaman Servis & Bengkel pada menu Layanan untuk memilih tanggal dan jam kedatangan (WIT), atau telepon langsung ke (0911) 3682299.',
     keywords: ['servis', 'service', 'bengkel', 'booking', 'oli', 'perawatan', 'sparepart', 'suku cadang'],
     suggested: true
+  },
+  {
+    id: 6,
+    question: 'Apakah melayani test drive dan tukar tambah mobil lama?',
+    answer: 'Ya. Anda dapat menjadwalkan test drive di showroom Passo (Senin - Sabtu WIT) serta menaksir tukar tambah mobil lama Anda melalui formulir Hubungi Kami atau Tim Sales.',
+    keywords: ['test drive', 'uji coba', 'tukar tambah', 'trade in', 'trade-in', 'mobil lama'],
+    suggested: false
+  },
+  {
+    id: 7,
+    question: 'Apakah melayani pembelian untuk wilayah Seram & luar Pulau Ambon?',
+    answer: 'Tim kami melayani koordinasi pembelian, dokumen STNK/BPKB, dan pengiriman untuk wilayah Kota Ambon, Pulau Seram, serta area Maluku. Hubungi tim sales untuk cek alur wilayah Anda.',
+    keywords: ['seram', 'masohi', 'luar pulau', 'luar kota', 'maluku', 'pengiriman', 'kirim', 'stnk', 'bpkb', 'cabang'],
+    suggested: false
+  },
+  {
+    id: 8,
+    question: 'Apakah tersedia pengadaan armada usaha Gran Max & Luxio?',
+    answer: 'Ya, PT Kharisma Sentosa melayani pengadaan armada niaga Gran Max Pick Up, Minibus, dan Luxio untuk usaha maupun instansi. Konsultasi unit usaha dapat dipilih melalui menu Tim Sales.',
+    keywords: ['armada', 'fleet', 'niaga', 'perusahaan', 'instansi', 'koperasi', 'usaha', 'karoseri', 'box'],
+    suggested: false
   }
 ];
