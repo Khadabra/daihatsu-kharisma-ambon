@@ -297,7 +297,7 @@ const STUDIO_SEGMENTS = [
     watermark: 'ROCKY HYBRID',
     cutImg: '/assets/cars/rocky-hybrid-cut.png',
     title: 'Rocky e-Smart Hybrid',
-    desc: 'SUV hybrid kompak dengan efisiensi bahan bakar tinggi untuk mobilitas modern Kota Ambon.',
+    desc: 'SUV kompak bertenaga motor listrik e-Smart dengan akselerasi responsif dan konsumsi BBM efisien di jalur kota maupun tanjakan Ambon.',
     seats: '5 Penumpang',
     engine: '1.2L Hybrid · e-Smart',
     price: 'Rp 299.850.000*'
@@ -307,7 +307,7 @@ const STUDIO_SEGMENTS = [
     watermark: 'ALL NEW XENIA',
     cutImg: '/assets/cars/all-new-xenia-cut.png',
     title: 'All New Xenia',
-    desc: 'MPV keluarga 7 penumpang dengan kabin fleksibel dan pilihan transmisi Manual atau CVT.',
+    desc: 'MPV 7 penumpang dengan kabin lega dan fleksibel untuk keluarga Maluku, tersedia dalam pilihan mesin 1.3L dan 1.5L serta transmisi Manual atau CVT.',
     seats: '7 Penumpang',
     engine: '1.3L / 1.5L · MT / CVT',
     price: 'Rp 229.650.000*'
@@ -317,7 +317,7 @@ const STUDIO_SEGMENTS = [
     watermark: 'NEW SIRION',
     cutImg: '/assets/cars/new-sirion-cut.png',
     title: 'New Sirion',
-    desc: 'City hatchback lincah dan mudah diparkir untuk rute padat harian dalam Kota Ambon.',
+    desc: 'Hatchback lincah dengan radius putar ringkas dan transmisi CVT halus untuk mobilitas harian di jalanan padat pusat Kota Ambon.',
     seats: '5 Penumpang',
     engine: '1.3L Dual VVT-i · CVT',
     price: 'Rp 236.350.000*'
@@ -327,7 +327,7 @@ const STUDIO_SEGMENTS = [
     watermark: 'GRAN MAX PU',
     cutImg: '/assets/cars/gran-max-pickup-cut.png',
     title: 'Gran Max Pick Up',
-    desc: 'Kendaraan niaga bak terbuka tangguh untuk logistik toko, proyek, dan usaha di Maluku.',
+    desc: 'Armada niaga bak terbuka yang lapang dan tangguh untuk distribusi toko, hasil bumi, dan pengiriman proyek di Ambon serta Maluku.',
     seats: '3 Penumpang',
     engine: '1.3L / 1.5L · Manual',
     price: 'Konfirmasi OTR Ambon'

@@ -11,7 +11,11 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get('id') || 'all-new-xenia';
 const v = VEHICLES.find((x) => x.id === id) || VEHICLES[2];
 
-document.title = `${v.name} | Daihatsu Kharisma Sentosa Ambon`;
+document.title = `Daihatsu ${v.name} Ambon | Harga, Warna & Spesifikasi`;
+const metaDesc = document.querySelector('meta[name="description"]');
+if (metaDesc) {
+  metaDesc.setAttribute('content', `${v.name} (${v.category}, ${v.seats}, ${v.engine}): ${v.tagline} Mulai ${v.priceLabel} di PT Kharisma Sentosa Daihatsu Ambon.`);
+}
 
 const colors = getColorsForVehicle(v);
 const defaultColorName = v.defaultColor || colors[0]?.name || 'Icy White';

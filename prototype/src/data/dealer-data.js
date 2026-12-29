@@ -96,7 +96,7 @@ export const VEHICLES = [
     lengthMm: 4030,
     widthMm: 1710,
     heightMm: 1635,
-    tagline: 'SUV hybrid kompak dengan efisiensi tinggi untuk mobilitas modern di Kota Ambon.',
+    tagline: 'SUV hybrid kompak dengan tarikan motor listrik responsif dan konsumsi BBM hemat untuk aktivitas harian serta tanjakan Ambon.',
     variants: [
       { name: '1.2 e-Smart Hybrid', trans: 'Otomatis', price: 'Rp 299.850.000*' }
     ]
@@ -123,7 +123,7 @@ export const VEHICLES = [
     lengthMm: 4455,
     widthMm: 1695,
     heightMm: 1705,
-    tagline: 'SUV 7 penumpang dengan ground clearance tinggi untuk jalur kota dan luar kota di Maluku.',
+    tagline: 'SUV 7 penumpang berpostur tinggi dan tangguh untuk perjalanan keluarga di jalanan kota maupun jalur pesisir Maluku.',
     variants: [
       { name: 'X MT', trans: 'Manual', price: 'Rp 249.450.000*' },
       { name: 'R MT', trans: 'Manual', price: 'Konfirmasi OTR Ambon' },
@@ -152,7 +152,7 @@ export const VEHICLES = [
     lengthMm: 4395,
     widthMm: 1730,
     heightMm: 1700,
-    tagline: 'MPV keluarga serbaguna dengan kabin lapang dan pilihan mesin 1.3L atau 1.5L.',
+    tagline: 'MPV keluarga 7 penumpang dengan kabin lega, suspensi nyaman, serta pilihan mesin 1.3L atau 1.5L (Manual / CVT).',
     variants: [
       { name: '1.3 M MT', trans: 'Manual', price: 'Rp 229.650.000*' },
       { name: '1.3 X CVT', trans: 'CVT', price: 'Konfirmasi OTR Ambon' },
@@ -181,7 +181,7 @@ export const VEHICLES = [
     lengthMm: 4110,
     widthMm: 1655,
     heightMm: 1600,
-    tagline: 'Mobil keluarga kompak 7 penumpang yang hemat untuk aktivitas harian.',
+    tagline: 'MPV kompak 7 penumpang yang hemat bahan bakar dan ramah biaya perawatan untuk mobilitas keluarga sehari-hari.',
     variants: [
       { name: '1.0 D MT', trans: 'Manual', price: 'Rp 144.200.000*' },
       { name: '1.2 X AT', trans: 'Otomatis', price: 'Konfirmasi OTR Ambon' },
@@ -211,7 +211,7 @@ export const VEHICLES = [
     lengthMm: 4030,
     widthMm: 1710,
     heightMm: 1635,
-    tagline: 'SUV kompak lincah dengan pilihan mesin 1.2L irit atau 1.0L turbo responsif.',
+    tagline: 'SUV 5 penumpang bergaya modern dengan opsi mesin 1.2L hemat BBM atau 1.0L Turbo CVT untuk tanjakan bertenaga.',
     variants: [
       { name: '1.2 M MT', trans: 'Manual', price: 'Rp 215.800.000*' },
       { name: '1.2 X CVT', trans: 'CVT', price: 'Konfirmasi OTR Ambon' },
@@ -241,7 +241,7 @@ export const VEHICLES = [
     lengthMm: 3895,
     widthMm: 1735,
     heightMm: 1525,
-    tagline: 'City hatchback bergaya sporty dengan fitur keselamatan harian yang lengkap.',
+    tagline: 'Hatchback 5 penumpang bertransmisi CVT halus dengan desain sporty dan kelengkapan keselamatan berkendara harian.',
     variants: [
       { name: '1.3 X CVT', trans: 'CVT', price: 'Rp 236.350.000*' },
       { name: '1.3 R CVT', trans: 'CVT', price: 'Konfirmasi OTR Ambon' }
@@ -270,7 +270,7 @@ export const VEHICLES = [
     lengthMm: 3760,
     widthMm: 1665,
     heightMm: 1515,
-    tagline: 'Hatchback ringkas, mudah diparkir, dan ekonomis untuk penggunaan dalam kota.',
+    tagline: 'City car kompak yang lincah, mudah bermanuver di jalan padat maupun area parkir sempit, dan irit biaya operasional.',
     variants: [
       { name: '1.0 M MT', trans: 'Manual', price: 'Rp 141.200.000*' },
       { name: '1.2 R CVT', trans: 'CVT', price: 'Konfirmasi OTR Ambon' }
@@ -298,7 +298,7 @@ export const VEHICLES = [
     lengthMm: 4215,
     widthMm: 1665,
     heightMm: 1915,
-    tagline: 'Kabin pintu geser ekstra lega untuk keluarga besar maupun operasional usaha.',
+    tagline: 'MPV berpintu geser dengan atap tinggi dan kabin ekstra lapang untuk kenyamanan perjalanan keluarga maupun armada eksekutif.',
     variants: [
       { name: '1.5 D MT', trans: 'Manual', price: 'Rp 245.250.000*' },
       { name: '1.5 X AT', trans: 'Otomatis', price: 'Konfirmasi OTR Ambon' }
@@ -326,7 +326,7 @@ export const VEHICLES = [
     lengthMm: 4045,
     widthMm: 1665,
     heightMm: 1900,
-    tagline: 'Kendaraan penumpang niaga dengan daya tampung luas dan perawatan praktis.',
+    tagline: 'Kendaraan angkut penumpang 9 hingga 11 kursi yang tangguh, irit perawatan, dan siap diandalkan untuk usaha antar-jemput maupun instansi.',
     variants: [
       { name: '1.3 D FF', trans: 'Manual', price: 'Konfirmasi OTR Ambon' },
       { name: '1.5 D PS', trans: 'Manual', price: 'Konfirmasi OTR Ambon' }
@@ -354,7 +354,7 @@ export const VEHICLES = [
     lengthMm: 4195,
     widthMm: 1665,
     heightMm: 1850,
-    tagline: 'Bak terbuka tangguh untuk distribusi barang, proyek, dan usaha lokal.',
+    tagline: 'Pikap bak terbuka berkapasitas besar dan rangka kuat untuk menunjang angkutan toko, proyek, hingga distribusi hasil bumi Maluku.',
     variants: [
       { name: '1.3 STD GL', trans: 'Manual', price: 'Konfirmasi OTR Ambon' },
       { name: '1.5 STD AC PS', trans: 'Manual', price: 'Konfirmasi OTR Ambon' }
@@ -447,16 +447,16 @@ export const ARTICLES = [
     date: '27 Desember 2026',
     category: 'Panduan Servis',
     image: '/assets/sections/parts-workshop-macro.jpg',
-    title: 'Persiapan Sebelum Melakukan Servis Berkala di Bengkel Resmi',
-    excerpt: 'Beberapa hal sederhana yang perlu disiapkan agar perawatan rutin kendaraan Daihatsu Anda berjalan lebih cepat dan teratur.',
+    title: 'Tips Agar Servis Berkala Daihatsu di Passo Berjalan Lebih Cepat dan Tepat',
+    excerpt: 'Checklist sederhana sebelum membawa kendaraan Anda ke bengkel resmi Daihatsu Ambon supaya teknisi langsung menangani titik yang dibutuhkan.',
     body: `
-      <p>Sebelum membawa kendaraan Daihatsu Anda ke bengkel resmi di kawasan Passo, Ambon, beberapa langkah praktis berikut dapat membantu tim teknisi menangani kendaraan dengan lebih tepat:</p>
+      <p>Merawat mobil sesuai interval kilometer membantu menjaga performa mesin, efisiensi bahan bakar, dan nilai jual kembali kendaraan Anda. Sebelum berkunjung ke bengkel resmi PT Kharisma Sentosa Daihatsu di kawasan Passo, Ambon, siapkan tiga hal berikut:</p>
       <ol>
-        <li><strong>Catat keluhan ringan saat berkendara.</strong> Misalnya bunyi di bagian kaki-kaki, AC terasa kurang dingin, atau getaran saat pengereman.</li>
-        <li><strong>Bawa buku servis kendaraan.</strong> Riwayat perawatan berkala memudahkan teknisi mengecek komponen yang sudah atau perlu diganti sesuai interval kilometer.</li>
-        <li><strong>Ajukan jadwal kunjungan lebih awal.</strong> Gunakan formulir pada halaman <a href="/servis.html" style="color:var(--accent); font-weight:700;">Servis &amp; Bengkel</a> atau hubungi telepon kantor (0911) 3682299 untuk memastikan ketersediaan slot.</li>
+        <li><strong>Catat gejala berkendara sejak awal.</strong> Perhatikan jika ada bunyi di bagian kaki-kaki saat melewati jalan berlubang, hembusan AC yang mulai berkurang, atau getaran halus ketika mengerem. Catatan singkat ini memudahkan kepala mekanik melakukan diagnosa tanpa menebak-nebak.</li>
+        <li><strong>Sertakan buku servis dan riwayat penggantian komponen.</strong> Dengan riwayat yang jelas, tim servis bisa segera memetakan komponen fast-moving seperti oli mesin, filter oli, filter udara, dan kampas rem mana yang memang perlu diganti.</li>
+        <li><strong>Ambil jadwal kedatangan lebih dulu.</strong> Anda dapat memesan slot kedatangan Senin sampai Sabtu (waktu WIT) melalui halaman <a href="/servis.html" style="color:var(--accent); font-weight:700;">Booking Servis Bengkel</a> atau menghubungi kantor kami di (0911) 3682299 untuk menghindari antrean panjang.</li>
       </ol>
-      <p><em>Catatan: Artikel ini adalah konten awal prototype. Seluruh artikel resmi dealer dapat diperbarui langsung melalui Dashboard WordPress.</em></p>
+      <p><em>Catatan: Seluruh artikel panduan dapat disesuaikan dan ditambah secara berkala melalui Dashboard WordPress dealer.</em></p>
     `
   },
   {
@@ -464,16 +464,16 @@ export const ARTICLES = [
     date: '20 Desember 2026',
     category: 'Tips Pembelian',
     image: '/assets/sections/promo-finance-brochure.jpg',
-    title: 'Pertimbangan Memilih Mobil Keluarga untuk Jalanan Ambon',
-    excerpt: 'Membandingkan kapasitas penumpang, efisiensi bahan bakar, dan dimensi saat memilih antara Sigra, Xenia, dan Terios.',
+    title: 'Memilih Sigra, All New Xenia, atau Terios untuk Jalanan Ambon & Maluku',
+    excerpt: 'Membandingkan kapasitas kabin, ground clearance, dan karakter mesin tiga mobil keluarga favorit Daihatsu agar sesuai rute harian Anda.',
     body: `
-      <p>Memilih mobil keluarga sebaiknya disesuaikan dengan rute harian dan jumlah penumpang di rumah:</p>
+      <p>Setiap keluarga di Ambon memiliki kebutuhan rute dan kapasitas yang berbeda. Agar tidak salah pilih sebelum menentukan uang muka atau memesan test drive, bandingkan karakter ketiganya:</p>
       <ul>
-        <li><strong>New Sigra:</strong> Pilihan kompak 7 penumpang dengan mesin 1.0L dan 1.2L yang ekonomis untuk perjalanan harian dalam kota.</li>
-        <li><strong>All New Xenia:</strong> Kabin lebih lapang dengan pilihan mesin 1.3L dan 1.5L serta transmisi manual atau CVT.</li>
-        <li><strong>New Terios:</strong> Karakter SUV 7 penumpang dengan posisi berkendara tinggi untuk jalur yang bervariasi di sekitar Ambon dan Maluku.</li>
+        <li><strong>New Sigra (7 Penumpang):</strong> Cocok untuk keluarga muda dan penggunaan dalam kota. Dimensinya ringkas dengan pilihan mesin 1.0L maupun 1.2L yang ekonomis untuk antar-jemput sekolah dan kantor.</li>
+        <li><strong>All New Xenia (7 Penumpang):</strong> Menawarkan ruang kaki dan bagasi yang lebih luas untuk perjalanan akhir pekan sekeluarga, lengkap dengan opsi mesin 1.3L dan 1.5L serta transmisi CVT yang halus.</li>
+        <li><strong>New Terios (7 Penumpang):</strong> Memadukan daya angkut 7 penumpang dengan postur SUV tinggi, ideal bagi Anda yang sering melewati jalanan pesisir, genangan hujan, atau kontur menanjak di luar pusat kota.</li>
       </ul>
-      <p>Gunakan fitur <strong>Bandingkan 2 Unit</strong> di halaman <a href="/katalog.html" style="color:var(--accent); font-weight:700;">Katalog Mobil</a> untuk melihat perbedaan spesifikasi secara berdampingan.</p>
+      <p>Masih ragu di antara dua model? Coba fitur <a href="/katalog.html#bandingkan" style="color:var(--accent); font-weight:700;">Bandingkan 2 Unit</a> di Katalog Mobil atau jadwalkan konsultasi langsung di halaman <a href="/tim-sales.html" style="color:var(--accent); font-weight:700;">Tim Sales Ambon</a>.</p>
     `
   },
   {
@@ -481,16 +481,16 @@ export const ARTICLES = [
     date: '14 Desember 2026',
     category: 'Info Dealer',
     image: '/assets/sections/fleet-niaga-logistics.jpg',
-    title: 'Mengenal Layanan 3S di PT Kharisma Sentosa Daihatsu Ambon',
-    excerpt: 'Sales, Service, dan Spare Parts dalam satu lokasi di kawasan Passo untuk kemudahan pembelian dan perawatan jangka panjang.',
+    title: 'Layanan 3S & Armada Niaga Gran Max di PT Kharisma Sentosa Ambon',
+    excerpt: 'Mengurus pembelian unit pribadi maupun armada usaha, perawatan berkala, hingga suku cadang asli Daihatsu dalam satu lokasi di Passo.',
     body: `
-      <p>Konsep layanan <strong>3S (Sales, Service, Spare Parts)</strong> memudahkan pemilik kendaraan Daihatsu mengurus seluruh kebutuhan mobil dalam satu tempat di kawasan Passo, Kecamatan Baguala, Kota Ambon:</p>
+      <p>Kehadiran fasilitas terpadu <strong>3S (Sales, Service, Spare Parts)</strong> di Jl. Laksdya Leo Wattimena, Passo, Kecamatan Baguala memudahkan pemilik mobil pribadi maupun pelaku usaha di Ambon untuk mengurus seluruh kebutuhan kendaraan dalam satu alamat:</p>
       <ul>
-        <li><strong>Sales:</strong> Informasi lineup lengkap 10 model Daihatsu, simulasi kredit, tukar tambah, dan jadwal test drive.</li>
-        <li><strong>Service:</strong> Bengkel resmi untuk servis berkala dan perbaikan umum sesuai standar pabrikan.</li>
-        <li><strong>Spare Parts:</strong> Permintaan suku cadang asli sesuai tipe dan tahun produksi kendaraan.</li>
+        <li><strong>Sales (Penjualan Ritel &amp; Niaga):</strong> Melayani konsultasi pembelian tunai, pembiayaan kredit, tukar tambah unit lama, hingga pengadaan armada niaga seperti Gran Max Pick Up, Minibus, dan Luxio bagi bisnis distribusi maupun instansi.</li>
+        <li><strong>Service (Bengkel Resmi):</strong> Penanganan servis berkala, perawatan AC, sistem rem, hingga diagnosa kelistrikan dan mesin oleh teknisi terlatih sesuai standar Daihatsu.</li>
+        <li><strong>Spare Parts (Suku Cadang Asli):</strong> Pemesanan komponen asli yang presisi sesuai model dan tahun produksi kendaraan Anda.</li>
       </ul>
-      <p>Silakan lihat detail alamat dan jam operasional WIT di halaman <a href="/lokasi.html" style="color:var(--accent); font-weight:700;">Lokasi Showroom</a>.</p>
+      <p>Cek jam operasional WIT dan peta rute menuju showroom kami di halaman <a href="/lokasi.html" style="color:var(--accent); font-weight:700;">Lokasi Showroom Passo</a>.</p>
     `
   },
   {
@@ -498,16 +498,16 @@ export const ARTICLES = [
     date: '08 Desember 2026',
     category: 'Panduan Kredit',
     image: '/assets/sections/leasing-desk-brochure.jpg',
-    title: 'Checklist Dokumen Pengajuan Kredit Mobil Baru di Ambon',
-    excerpt: 'Rincian dokumen perorangan dan usaha yang umum diminta lembaga pembiayaan agar proses survei kredit berjalan lancar.',
+    title: 'Syarat Dokumen Pengajuan Kredit Mobil Daihatsu di Ambon agar Cepat Disetujui',
+    excerpt: 'Daftar kelengkapan berkas untuk pemohon perorangan maupun pelaku usaha sebelum mengajukan simulasi DP dan cicilan melalui leasing.',
     body: `
-      <p>Sebelum mengajukan pembiayaan kredit kendaraan Daihatsu baru melalui mitra leasing di Ambon, siapkan dokumen dasar berikut agar proses verifikasi berjalan lebih cepat:</p>
+      <p>Proses pengajuan kredit mobil baru umumnya berlangsung jauh lebih cepat apabila berkas dasar sudah lengkap sebelum tim survei leasing melakukan verifikasi. Berikut daftar dokumen yang perlu disiapkan:</p>
       <ul>
-        <li><strong>Pemohon perorangan:</strong> KTP pemohon (dan pasangan jika menikah), Kartu Keluarga, NPWP, bukti tempat tinggal, serta slip gaji atau bukti penghasilan.</li>
-        <li><strong>Pemohon wirausaha atau badan usaha:</strong> KTP pengurus, Kartu Keluarga, NPWP, rekening koran 3 bulan terakhir, serta dokumen legalitas usaha sesuai ketentuan leasing.</li>
-        <li><strong>Estimasi awal angsuran:</strong> Gunakan halaman <a href="/simulasi.html" style="color:var(--accent); font-weight:700;">Simulasi Kredit</a> untuk menyiapkan kisaran DP dan tenor sebelum berdiskusi dengan tim sales.</li>
+        <li><strong>Pemohon Perorangan / Karyawan:</strong> KTP pemohon (serta KTP pasangan bila sudah menikah), Kartu Keluarga, NPWP, bukti domisili atau rekening listrik/PBB, serta slip gaji 3 bulan terakhir atau surat keterangan penghasilan.</li>
+        <li><strong>Pemohon Wiraswasta / Pemilik Usaha:</strong> KTP pemohon &amp; pasangan, Kartu Keluarga, NPWP, mutasi rekening koran 3 bulan terakhir, serta dokumen legalitas usaha (NIB / SKU / SIUP) sesuai ketentuan lembaga pembiayaan.</li>
+        <li><strong>Menentukan Gambaran DP &amp; Tenor:</strong> Anda bisa menghitung estimasi awal angsuran bulanan memakai halaman <a href="/simulasi.html" style="color:var(--accent); font-weight:700;">Simulasi Kredit</a>, lalu mengonfirmasi harga OTR Ambon final bersama konsultan sales kami.</li>
       </ul>
-      <p><em>Catatan: Ketentuan dokumen, uang muka, dan suku bunga mengikuti hasil verifikasi resmi lembaga pembiayaan rekanan dealer.</em></p>
+      <p><em>Catatan: Ketentuan uang muka minimum, besaran suku bunga, dan persyaratan khusus mengikuti verifikasi resmi lembaga pembiayaan rekanan dealer.</em></p>
     `
   }
 ];
@@ -515,37 +515,37 @@ export const ARTICLES = [
 export const FAQS = [
   {
     id: 1,
-    question: 'Di mana alamat showroom Daihatsu Kharisma Sentosa Ambon?',
-    answer: 'Showroom berada di kawasan Jl. Laksdya Leo Wattimena, Kelurahan Passo, Kecamatan Baguala, Kota Ambon, Maluku 97232.',
+    question: 'Di mana alamat showroom & bengkel Daihatsu Kharisma Sentosa Ambon?',
+    answer: 'Berlokasi di Jl. Laksdya Leo Wattimena, Kelurahan Passo, Kecamatan Baguala, Kota Ambon, Maluku 97232 (satu lokasi terpadu untuk penjualan, bengkel, dan suku cadang).',
     keywords: ['alamat', 'lokasi', 'showroom', 'passo', 'baguala', 'maps', 'dimana'],
     suggested: true
   },
   {
     id: 2,
-    question: 'Kapan jam buka showroom dan bengkel?',
-    answer: 'Senin sampai Jumat pukul 08.00 - 16.30 WIT, Sabtu pukul 08.00 - 12.00 WIT. Minggu dan hari libur nasional tutup.',
+    question: 'Kapan jam buka showroom dan bengkel resmi Ambon?',
+    answer: 'Buka Senin sampai Jumat pukul 08.00 - 16.30 WIT, dan Sabtu pukul 08.00 - 12.00 WIT. Tutup pada hari Minggu dan libur nasional.',
     keywords: ['jam buka', 'operasional', 'tutup', 'sabtu', 'minggu', 'wit', 'jadwal'],
     suggested: true
   },
   {
     id: 3,
-    question: 'Bagaimana cara cek harga OTR Ambon terbaru?',
-    answer: 'Harga yang tampil di katalog merupakan estimasi referensi. Pilih unit di halaman Katalog Mobil lalu hubungi tim sales kami untuk daftar harga OTR Ambon dan promo terbaru.',
+    question: 'Bagaimana cara cek harga OTR Ambon dan promo terbaru?',
+    answer: 'Harga di katalog merupakan estimasi awal. Pilih model yang Anda minati di Katalog Mobil, lalu hubungi tim sales kami atau kantor (0911) 3682299 untuk rincian OTR Ambon, diskon, dan ketersediaan warna.',
     keywords: ['harga', 'otr', 'pricelist', 'biaya', 'promo', 'diskon'],
     suggested: true
   },
   {
     id: 4,
-    question: 'Apa saja syarat pengajuan kredit mobil baru?',
-    answer: 'Dokumen umum meliputi KTP pemohon (dan pasangan jika menikah), Kartu Keluarga, NPWP, bukti tempat tinggal, serta bukti penghasilan. Buka menu Simulasi Kredit untuk gambaran awal angsuran.',
+    question: 'Apa syarat dokumen kredit mobil baru dan bisa DP berapa?',
+    answer: 'Syarat umum meliputi KTP pemohon/pasangan, KK, NPWP, bukti tempat tinggal, serta bukti penghasilan atau rekening koran usaha. Anda bisa mengatur simulasi DP mulai 20% dan tenor 12-60 bulan di menu Simulasi Kredit.',
     keywords: ['kredit', 'cicilan', 'dp', 'uang muka', 'tenor', 'syarat kredit', 'simulasi'],
     suggested: true
   },
   {
     id: 5,
-    question: 'Bagaimana cara booking servis bengkel resmi?',
-    answer: 'Buka halaman Servis & Bengkel pada menu Layanan untuk mengisi formulir booking, atau hubungi telepon kantor (0911) 3682299.',
-    keywords: ['servis', 'service', 'bengkel', 'booking', 'oli', 'perawatan'],
+    question: 'Bagaimana cara booking jadwal servis atau cek suku cadang?',
+    answer: 'Gunakan formulir online di halaman Servis & Bengkel pada menu Layanan untuk memilih tanggal dan jam kedatangan (WIT), atau telepon langsung ke (0911) 3682299.',
+    keywords: ['servis', 'service', 'bengkel', 'booking', 'oli', 'perawatan', 'sparepart', 'suku cadang'],
     suggested: true
   }
 ];

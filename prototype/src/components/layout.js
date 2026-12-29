@@ -92,22 +92,22 @@ export function initLayout(activeKey = 'beranda') {
               <div class="mega-svc-thumb">
                 <img src="/assets/sections/leasing-desk-brochure.jpg" alt="Simulasi Kredit dan Trade-In" width="420" height="240" loading="lazy">
               </div>
-              <strong>Simulasi Kredit &amp; Trade-In</strong>
-              <span>Hitung DP, tenor &amp; tukar tambah</span>
+              <strong>Simulasi Kredit &amp; Tukar Tambah</strong>
+              <span>Atur DP mulai 20% &amp; estimasi cicilan</span>
             </a>
             <a href="/servis.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
                 <img src="/assets/sections/parts-workshop-macro.jpg" alt="Servis dan Bengkel Resmi 3S" width="420" height="240" loading="lazy">
               </div>
-              <strong>Servis &amp; Bengkel Resmi</strong>
-              <span>Booking jadwal &amp; suku cadang asli</span>
+              <strong>Servis &amp; Suku Cadang Asli</strong>
+              <span>Booking jadwal bengkel Passo (WIT)</span>
             </a>
             <a href="/kontak.html?topik=Jadwal+Test+Drive" class="mega-svc-card">
               <div class="mega-svc-thumb">
                 <img src="/assets/sections/test-drive-coastal.jpg" alt="Jadwal Test Drive" width="420" height="240" loading="lazy">
               </div>
               <strong>Jadwal Test Drive</strong>
-              <span>Coba langsung unit pilihan di Ambon</span>
+              <span>Uji coba unit langsung di Ambon</span>
             </a>
           </div>
           <aside class="mega-info-col">
@@ -223,7 +223,7 @@ export function initLayout(activeKey = 'beranda') {
           <p style="margin:0 0 6px;">Senin - Jumat: ${DEALER.hoursWeekday}</p>
           <p style="margin:0 0 6px;">Sabtu: ${DEALER.hoursSaturday}</p>
           <p style="margin:0 0 14px;">Minggu &amp; Libur: Tutup</p>
-          <p style="font-size:0.8rem;">Prototype desain multi-halaman (siap port 1:1 ke WordPress). Harga OTR Ambon dan profil sales menunggu konfirmasi resmi dealer.</p>
+          <p style="font-size:0.8rem;">Seluruh informasi harga OTR Ambon, promo berlaku, dan ketersediaan unit mengikuti konfirmasi resmi PT Kharisma Sentosa Daihatsu Ambon.</p>
         </div>
       </div>
       <div class="container footer-bottom">

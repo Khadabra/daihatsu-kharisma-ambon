@@ -14,6 +14,10 @@ const wordCount = plainText ? plainText.split(' ').length : 0;
 const readMins = Math.max(1, Math.round(wordCount / 180));
 
 document.title = `${art.title} | Daihatsu Kharisma Sentosa Ambon`;
+const metaDesc = document.querySelector('meta[name="description"]');
+if (metaDesc && art.excerpt) {
+  metaDesc.setAttribute('content', art.excerpt);
+}
 document.getElementById('art-crumb').textContent = art.title;
 document.getElementById('art-meta').innerHTML = `<span class="news-cat">${art.category}</span> &middot; ${art.date} &middot; ${readMins} menit baca`;
 document.getElementById('art-title').textContent = art.title;
