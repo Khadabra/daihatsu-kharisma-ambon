@@ -42,8 +42,45 @@ if (heroViewport) {
     ? []
     : [Autoplay({ delay: AUTO_DELAY, stopOnInteraction: false, stopOnMouseEnter: true })];
 
-  const heroEmbla = EmblaCarousel(heroViewport, { loop: true, duration: 28 }, plugins);
+  const heroEmbla = EmblaCarousel(heroViewport, { loop: true, duration: 30, watchDrag: true }, plugins);
+  const heroVideo = document.getElementById('hero-rocky-video');
+  const heroVidToggle = document.getElementById('hero-vid-toggle');
+  let heroDragged = false;
   let fillTween = null;
+
+  if (heroVideo && reduced) {
+    heroVideo.pause();
+  }
+
+  heroVidToggle?.addEventListener('click', () => {
+    if (!heroVideo) return;
+    if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+      heroVidToggle.setAttribute('aria-label', 'Jeda video latar');
+      heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    } else {
+      heroVideo.pause();
+      heroVidToggle.setAttribute('aria-label', 'Putar video latar');
+      heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>';
+    }
+  });
+
+  heroEmbla.on('pointerDown', () => {
+    heroDragged = false;
+    heroViewport.classList.add('is-dragging');
+  });
+  heroEmbla.on('scroll', () => {
+    heroDragged = true;
+  });
+  heroEmbla.on('pointerUp', () => {
+    heroViewport.classList.remove('is-dragging');
+  });
+  heroViewport.addEventListener('click', (e) => {
+    if (heroDragged && e.target.closest('a')) {
+      e.preventDefault();
+      heroDragged = false;
+    }
+  }, true);
 
   function runHeroProgress(activeIdx) {
     if (fillTween) {
@@ -73,16 +110,24 @@ if (heroViewport) {
 
   function animateActiveHeroSlide(idx) {
     slides.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== idx)));
+    if (heroVidToggle) heroVidToggle.hidden = idx !== 0;
+    if (heroVideo && !reduced) {
+      if (idx === 0 && heroVidToggle?.getAttribute('aria-label') !== 'Putar video latar') {
+        heroVideo.play().catch(() => {});
+      } else if (idx !== 0) {
+        heroVideo.pause();
+      }
+    }
     if (reduced) return;
     const slide = slides[idx];
     if (!slide) return;
-    const img = slide.querySelector('.hero-bg-photo');
+    const img = slide.querySelector('img.hero-bg-photo');
     const copy = slide.querySelector('.hero-photo-copy');
     if (img) {
-      gsap.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.15, ease: 'power3.out', overwrite: 'auto' });
+      gsap.fromTo(img, { scale: 1.05 }, { scale: 1, duration: 1.15, ease: 'power3.out', overwrite: 'auto' });
     }
     if (copy) {
-      gsap.fromTo(copy, { opacity: 0.25, y: 14 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', overwrite: 'auto' });
+      gsap.fromTo(copy, { opacity: 0.2, y: 14 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', overwrite: 'auto' });
     }
   }
 
@@ -134,7 +179,7 @@ function renderCatalogCards(filterCat) {
   const list = filterCat === 'all' ? VEHICLES : VEHICLES.filter((v) => v.category === filterCat);
   catalogTrack.innerHTML = list.map((v) => `
     <article class="vw-car-card" data-category="${v.category}">
-      <a href="/detail-mobil.html?id=${v.id}" class="vw-card-link">
+      <a href="/detail-mobil.html?id=${v.id}" class="vw-card-link" draggable="false">
         <div class="vw-card-stage">
           <div class="vw-card-backdrop vw-bg-${v.category.toLowerCase()}" style="background-image:url('${v.stageBackdrop}')" aria-hidden="true"></div>
           <span class="vw-card-shadow" aria-hidden="true"></span>
@@ -142,6 +187,7 @@ function renderCatalogCards(filterCat) {
             src="${v.stageImage}"
             alt="Daihatsu ${v.name}"
             class="vw-card-car"
+            draggable="false"
             width="640"
             height="380"
             loading="lazy"
@@ -182,15 +228,33 @@ function updateCatalogArrows() {
 }
 
 if (catalogViewport && catalogTrack) {
+  let catDragged = false;
   renderCatalogCards('all');
   catalogEmbla = EmblaCarousel(catalogViewport, {
     align: 'start',
     containScroll: 'trimSnaps',
     loop: false,
-    dragFree: false
+    dragFree: true,
+    watchDrag: true
   });
   catalogEmbla.on('select', updateCatalogArrows);
   catalogEmbla.on('reInit', updateCatalogArrows);
+  catalogEmbla.on('pointerDown', () => {
+    catDragged = false;
+    catalogViewport.classList.add('is-dragging');
+  });
+  catalogEmbla.on('scroll', () => {
+    catDragged = true;
+  });
+  catalogEmbla.on('pointerUp', () => {
+    catalogViewport.classList.remove('is-dragging');
+  });
+  catalogViewport.addEventListener('click', (e) => {
+    if (catDragged && e.target.closest('a')) {
+      e.preventDefault();
+      catDragged = false;
+    }
+  }, true);
   updateCatalogArrows();
 
   vwPrev?.addEventListener('click', () => catalogEmbla.scrollPrev());

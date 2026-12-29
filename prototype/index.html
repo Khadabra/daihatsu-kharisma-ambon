@@ -17,58 +17,67 @@
   <div id="site-header-mount"></div>
 
   <main id="main">
-    <!-- 1. Hero Full-Bleed Photographic Carousel (Embla + Bottom Progress Rail) -->
+    <!-- 1. Hero Full-Bleed Porsche-Style Carousel (3 Slides, Slide 1 Rocky Hybrid Video) -->
     <section class="hero-carousel" id="beranda" aria-roledescription="carousel" aria-label="Sorotan Daihatsu Kharisma Sentosa Ambon">
-      <div class="embla hero-embla">
+      <div class="embla hero-embla" id="hero-embla-drag">
         <div class="embla__viewport" id="hero-viewport">
           <div class="embla__container hero-track" id="hero-track">
-            <!-- Slide 1: Architectural Showroom -->
-            <article class="embla__slide hero-photo-slide" aria-hidden="false">
-              <img src="/assets/hero/hero-1-lineup.jpg" alt="Showroom modern Daihatsu Kharisma Sentosa Ambon" class="hero-bg-photo" fetchpriority="high" width="1600" height="900">
-              <div class="hero-scrim" aria-hidden="true"></div>
-              <div class="container hero-photo-content">
-                <div class="hero-photo-copy">
-                  <p class="hero-eyebrow hero-eyebrow-crisp">Dealer Resmi Daihatsu, Passo Ambon</p>
-                  <h1 class="hero-photo-title">Mulai Perjalanan Baru<br>Bersama Daihatsu Ambon</h1>
-                  <p class="hero-photo-sub">Pilihan SUV, MPV keluarga, hatchback, hingga kendaraan niaga dengan layanan bengkel resmi di satu lokasi.</p>
-                  <div class="hero-cta-row hero-cta-left">
-                    <a href="/katalog.html" class="btn btn-primary btn-lg">Lihat Katalog 10 Unit</a>
-                    <a href="/simulasi.html" class="btn btn-glass btn-lg">Simulasi Kredit</a>
-                  </div>
+            <!-- Slide 1: Signature Daihatsu Rocky e-Smart Hybrid Video -->
+            <article class="embla__slide hero-photo-slide is-porsche-slide" aria-hidden="false">
+              <video
+                id="hero-rocky-video"
+                class="hero-bg-photo hero-bg-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="/assets/hero/hero-rocky-poster.jpg"
+                aria-label="Video showcase Daihatsu Rocky e-Smart Hybrid"
+              >
+                <source src="/assets/hero/hero-rocky-hybrid.mp4" type="video/mp4">
+              </video>
+              <div class="hero-scrim hero-scrim-porsche" aria-hidden="true"></div>
+              <div class="container hero-photo-content hero-porsche-content">
+                <div class="hero-photo-copy hero-porsche-copy">
+                  <span class="porsche-hero-tag">Daihatsu Signature &middot; Passo Ambon</span>
+                  <h1 class="porsche-hero-title">Rocky <strong>e-Smart Hybrid.</strong></h1>
+                  <a href="/detail-mobil.html?id=rocky-hybrid" class="btn-porsche-hero" draggable="false">
+                    <span>Jelajahi Unit</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
                 </div>
               </div>
             </article>
 
-            <!-- Slide 2: Coastal SUV Adventure -->
-            <article class="embla__slide hero-photo-slide" aria-hidden="true">
-              <img src="/assets/hero/hero-2-rocky.jpg" alt="SUV kompak modern di tepi pantai tropis" class="hero-bg-photo" loading="lazy" width="1600" height="900">
-              <div class="hero-scrim" aria-hidden="true"></div>
-              <div class="container hero-photo-content">
-                <div class="hero-photo-copy">
-                  <p class="hero-eyebrow hero-eyebrow-crisp">Sorotan Lini SUV</p>
-                  <h2 class="hero-photo-title">Rocky &amp; Terios<br>Siap Jelajah Maluku</h2>
-                  <p class="hero-photo-sub">Kabin nyaman, efisiensi bahan bakar optimal, dan posisi berkendara tinggi untuk rute kota maupun jalur pesisir.</p>
-                  <div class="hero-cta-row hero-cta-left">
-                    <a href="/detail-mobil.html?id=rocky-hybrid" class="btn btn-primary btn-lg">Lihat Detail Unit</a>
-                    <a href="/katalog.html?cat=SUV" class="btn btn-glass btn-lg">Semua Model SUV</a>
-                  </div>
+            <!-- Slide 2: Showroom Architectural Lineup -->
+            <article class="embla__slide hero-photo-slide is-porsche-slide" aria-hidden="true">
+              <img src="/assets/hero/hero-1-lineup.jpg" alt="Showroom modern Daihatsu Kharisma Sentosa Ambon" class="hero-bg-photo" draggable="false" loading="lazy" width="1344" height="756">
+              <div class="hero-scrim hero-scrim-porsche" aria-hidden="true"></div>
+              <div class="container hero-photo-content hero-porsche-content">
+                <div class="hero-photo-copy hero-porsche-copy">
+                  <span class="porsche-hero-tag">Dealer Resmi Daihatsu Ambon</span>
+                  <h2 class="porsche-hero-title">10 Model <strong>Siap Jalan.</strong></h2>
+                  <a href="/katalog.html" class="btn-porsche-hero" draggable="false">
+                    <span>Lihat Semua Katalog</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
                 </div>
               </div>
             </article>
 
             <!-- Slide 3: Official 3S Service Workshop -->
-            <article class="embla__slide hero-photo-slide" aria-hidden="true">
-              <img src="/assets/hero/hero-3-service.jpg" alt="Bengkel resmi modern dan kendaraan niaga" class="hero-bg-photo" loading="lazy" width="1600" height="900">
-              <div class="hero-scrim" aria-hidden="true"></div>
-              <div class="container hero-photo-content">
-                <div class="hero-photo-copy">
-                  <p class="hero-eyebrow hero-eyebrow-crisp">Layanan Purna Jual 3S</p>
-                  <h2 class="hero-photo-title">Bengkel Resmi &amp;<br>Suku Cadang Asli</h2>
-                  <p class="hero-photo-sub">Perawatan berkala kendaraan pribadi hingga armada usaha Gran Max di kawasan Passo, Kecamatan Baguala.</p>
-                  <div class="hero-cta-row hero-cta-left">
-                    <a href="/servis.html" class="btn btn-primary btn-lg">Booking Servis</a>
-                    <a href="/katalog.html?cat=Niaga" class="btn btn-glass btn-lg">Lihat Unit Niaga</a>
-                  </div>
+            <article class="embla__slide hero-photo-slide is-porsche-slide" aria-hidden="true">
+              <img src="/assets/hero/hero-3-service.jpg" alt="Bengkel resmi 3S Daihatsu Kharisma Sentosa Passo Ambon" class="hero-bg-photo" draggable="false" loading="lazy" width="1344" height="756">
+              <div class="hero-scrim hero-scrim-porsche" aria-hidden="true"></div>
+              <div class="container hero-photo-content hero-porsche-content">
+                <div class="hero-photo-copy hero-porsche-copy">
+                  <span class="porsche-hero-tag">Layanan Purna Jual Terpadu</span>
+                  <h2 class="porsche-hero-title">Bengkel Resmi <strong>3S Passo.</strong></h2>
+                  <a href="/servis.html" class="btn-porsche-hero" draggable="false">
+                    <span>Booking Jadwal Servis</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
                 </div>
               </div>
             </article>
@@ -76,34 +85,37 @@
         </div>
       </div>
 
-      <!-- Unified Bottom Progress Rail (Zero Floating Box Overlap) -->
+      <!-- Unified Bottom Progress Rail -->
       <div class="hero-control-bar">
         <div class="container hero-control-inner">
           <div class="hero-segments" role="tablist" aria-label="Pilih slide banner">
             <button type="button" class="hero-seg-btn is-active" data-slide="0" role="tab" aria-selected="true">
               <span class="hero-seg-meta">
                 <span class="hero-seg-num">01</span>
-                <span class="hero-seg-name">Showroom Passo</span>
+                <span class="hero-seg-name">Rocky e-Smart Hybrid</span>
               </span>
               <span class="hero-seg-track" aria-hidden="true"><span class="hero-seg-fill"></span></span>
             </button>
             <button type="button" class="hero-seg-btn" data-slide="1" role="tab" aria-selected="false">
               <span class="hero-seg-meta">
                 <span class="hero-seg-num">02</span>
-                <span class="hero-seg-name">Rocky &amp; Terios</span>
+                <span class="hero-seg-name">Lineup Showroom Ambon</span>
               </span>
               <span class="hero-seg-track" aria-hidden="true"><span class="hero-seg-fill"></span></span>
             </button>
             <button type="button" class="hero-seg-btn" data-slide="2" role="tab" aria-selected="false">
               <span class="hero-seg-meta">
                 <span class="hero-seg-num">03</span>
-                <span class="hero-seg-name">Bengkel &amp; Niaga</span>
+                <span class="hero-seg-name">Bengkel Resmi 3S</span>
               </span>
               <span class="hero-seg-track" aria-hidden="true"><span class="hero-seg-fill"></span></span>
             </button>
           </div>
 
           <div class="hero-ctrl-arrows">
+            <button type="button" class="hero-ctrl-btn" id="hero-vid-toggle" aria-label="Jeda video latar" title="Jeda / Putar Video">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
             <button type="button" class="hero-ctrl-btn" id="hero-prev" aria-label="Slide sebelumnya">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             </button>

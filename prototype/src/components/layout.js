@@ -61,7 +61,7 @@ export function initLayout(activeKey = 'beranda') {
       </div>
 
       <!-- Full-Width Visual Mega-Menu: Model Mobil -->
-      <div class="mega-panel" id="mega-models" hidden>
+      <div class="mega-panel" id="mega-models" aria-hidden="true">
         <div class="container mega-models-layout">
           <aside class="mega-side">
             <span class="mega-eyebrow">Segmen Unit</span>
@@ -85,7 +85,7 @@ export function initLayout(activeKey = 'beranda') {
       </div>
 
       <!-- Full-Width Visual Mega-Menu: Layanan -->
-      <div class="mega-panel" id="mega-services" hidden>
+      <div class="mega-panel" id="mega-services" aria-hidden="true">
         <div class="container mega-split-layout">
           <div class="mega-svc-grid">
             <a href="/simulasi.html" class="mega-svc-card">
@@ -126,7 +126,7 @@ export function initLayout(activeKey = 'beranda') {
       </div>
 
       <!-- Full-Width Visual Mega-Menu: Dealer -->
-      <div class="mega-panel" id="mega-dealer" hidden>
+      <div class="mega-panel" id="mega-dealer" aria-hidden="true">
         <div class="container mega-split-layout">
           <div class="mega-dealer-grid">
             <a href="/lokasi.html" class="mega-svc-card">
@@ -157,7 +157,7 @@ export function initLayout(activeKey = 'beranda') {
       </div>
     </header>
 
-    <div class="mega-backdrop" id="mega-backdrop" hidden></div>
+    <div class="mega-backdrop" id="mega-backdrop" aria-hidden="true"></div>
 
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu seluler" aria-hidden="true">
@@ -308,7 +308,7 @@ export function initLayout(activeKey = 'beranda') {
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Full-Width Visual Mega-Menu Controller
+  // Full-Width Visual Mega-Menu Controller (smooth open/close CSS transitions)
   const megaTriggers = Array.from(document.querySelectorAll('.mega-trigger'));
   const megaPanels = Array.from(document.querySelectorAll('.mega-panel'));
   const megaBackdrop = document.getElementById('mega-backdrop');
@@ -316,12 +316,18 @@ export function initLayout(activeKey = 'beranda') {
 
   function closeAllMegas() {
     activeMegaId = null;
-    megaPanels.forEach((p) => { p.hidden = true; });
+    megaPanels.forEach((p) => {
+      p.classList.remove('is-open');
+      p.setAttribute('aria-hidden', 'true');
+    });
     megaTriggers.forEach((b) => {
       b.setAttribute('aria-expanded', 'false');
       b.classList.remove('is-open');
     });
-    if (megaBackdrop) megaBackdrop.hidden = true;
+    if (megaBackdrop) {
+      megaBackdrop.classList.remove('is-open');
+      megaBackdrop.setAttribute('aria-hidden', 'true');
+    }
   }
 
   function openMega(id) {
@@ -329,15 +335,25 @@ export function initLayout(activeKey = 'beranda') {
       closeAllMegas();
       return;
     }
-    closeAllMegas();
     const panel = document.getElementById(id);
     const trigger = megaTriggers.find((b) => b.dataset.mega === id);
     if (!panel || !trigger) return;
+
+    megaPanels.forEach((p) => {
+      const match = p.id === id;
+      p.classList.toggle('is-open', match);
+      p.setAttribute('aria-hidden', String(!match));
+    });
+    megaTriggers.forEach((b) => {
+      const match = b.dataset.mega === id;
+      b.setAttribute('aria-expanded', String(match));
+      b.classList.toggle('is-open', match);
+    });
     activeMegaId = id;
-    panel.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
-    trigger.classList.add('is-open');
-    if (megaBackdrop) megaBackdrop.hidden = false;
+    if (megaBackdrop) {
+      megaBackdrop.classList.add('is-open');
+      megaBackdrop.setAttribute('aria-hidden', 'false');
+    }
   }
 
   megaTriggers.forEach((btn) => {
@@ -352,6 +368,9 @@ export function initLayout(activeKey = 'beranda') {
     if (activeMegaId && !e.target.closest('.mega-panel, .mega-trigger')) {
       closeAllMegas();
     }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeMegaId) closeAllMegas();
   });
 
   // Live filter inside Model Mobil mega-menu

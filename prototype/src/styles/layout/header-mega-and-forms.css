@@ -85,13 +85,20 @@
 .mega-backdrop {
   position: fixed;
   inset: var(--header-h) 0 0 0;
-  background: rgba(14, 17, 22, 0.42);
-  backdrop-filter: blur(2px);
+  background: rgba(14, 17, 22, 0.44);
+  backdrop-filter: blur(4px);
   z-index: 115;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 240ms;
 }
 
-.mega-backdrop[hidden] {
-  display: none;
+.mega-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
 }
 
 .mega-panel {
@@ -105,23 +112,56 @@
   border-bottom: 1px solid var(--border-strong);
   box-shadow: 0 24px 48px rgba(14, 17, 22, 0.14);
   padding: 28px 0 32px;
-  animation: megaDrop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition:
+    opacity 200ms cubic-bezier(0.4, 0, 1, 1),
+    transform 210ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 210ms;
 }
 
-.mega-panel[hidden] {
-  display: none;
+.mega-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
-@keyframes megaDrop {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.mega-panel .mega-car-item,
+.mega-panel .mega-svc-card,
+.mega-panel .mega-info-col,
+.mega-panel .mega-side {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms var(--ease),
+    background-color 220ms var(--ease);
 }
+
+.mega-panel.is-open .mega-car-item,
+.mega-panel.is-open .mega-svc-card,
+.mega-panel.is-open .mega-info-col,
+.mega-panel.is-open .mega-side {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mega-panel.is-open .mega-car-item:nth-child(n+1) { transition-delay: 30ms; }
+.mega-panel.is-open .mega-car-item:nth-child(n+3) { transition-delay: 55ms; }
+.mega-panel.is-open .mega-car-item:nth-child(n+6) { transition-delay: 80ms; }
+.mega-panel.is-open .mega-car-item:nth-child(n+9) { transition-delay: 105ms; }
+.mega-panel.is-open .mega-svc-card:nth-child(1) { transition-delay: 35ms; }
+.mega-panel.is-open .mega-svc-card:nth-child(2) { transition-delay: 65ms; }
+.mega-panel.is-open .mega-svc-card:nth-child(3) { transition-delay: 95ms; }
+.mega-panel.is-open .mega-info-col { transition-delay: 90ms; }
 
 .mega-models-layout {
   display: grid;
