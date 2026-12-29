@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
-import { SALES_TEAM, VEHICLES, DEALER } from '../data/dealer-data.js';
+import { SALES_TEAM, VEHICLES, DEALER, buildWhatsAppUrl } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus, getLastInterest, copyTextToClipboard, escapeHtml } from '../utils/human-logic.js';
 
 initLayout('tim-sales');
@@ -243,6 +243,11 @@ function openSheet(salesObj, triggerEl) {
     return `Halo tim sales Daihatsu Kharisma Sentosa Ambon (${salesObj.name}), mohon informasi harga OTR Ambon dan stok untuk unit ${chosenUnit}.`;
   }
 
+  const waUrl = buildWhatsAppUrl(salesObj.phone, buildMessage());
+  const waBtnHtml = waUrl
+    ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full" id="sheet-wa-btn">Kirim via WhatsApp</a>`
+    : `<button type="button" class="btn btn-primary btn-full" id="sheet-copy-btn">Salin Pesan Konsultasi</button>`;
+
   sheetBody.innerHTML = `
     <div class="sheet-portrait-wrap">
       <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="600" height="420">
@@ -282,7 +287,7 @@ function openSheet(salesObj, triggerEl) {
     </div>
 
     <div class="sales-sheet-actions sheet-sticky-foot">
-      <button type="button" class="btn btn-primary btn-full" id="sheet-copy-btn">Salin Pesan Konsultasi</button>
+      ${waBtnHtml}
       <div class="sheet-foot-row">
         <a href="/kontak.html" class="btn btn-outline btn-sm" id="sheet-to-form">Lanjut ke Form Kontak</a>
         <a href="${DEALER.phoneHref}" class="btn btn-outline btn-sm">${DEALER.phone}</a>
@@ -295,7 +300,13 @@ function openSheet(salesObj, triggerEl) {
   const copyBtn = document.getElementById('sheet-copy-btn');
 
   function syncComposer() {
-    if (previewEl) previewEl.textContent = buildMessage();
+    const text = buildMessage();
+    if (previewEl) previewEl.textContent = text;
+    const waBtn = document.getElementById('sheet-wa-btn');
+    if (waBtn) {
+      const nextWa = buildWhatsAppUrl(salesObj.phone, text);
+      if (nextWa) waBtn.href = nextWa;
+    }
     if (formLink) {
       formLink.href = `/kontak.html?topik=${encodeURIComponent(chosenIntent)}&unit=${encodeURIComponent(chosenUnit)}`;
     }

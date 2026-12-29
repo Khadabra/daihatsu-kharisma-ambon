@@ -13,6 +13,45 @@ export const DEALER = {
 
 export const formatRupiah = (n) => 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
+export const CATEGORY_COLORS = {
+  SUV: [
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
+    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c' },
+    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22' }
+  ],
+  MPV: [
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba' },
+    { name: 'Rock Grey Metallic', hex: '#5f646c', border: '#5f646c' },
+    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a' }
+  ],
+  Hatchback: [
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
+    { name: 'Compagno Red', hex: '#b8142a', border: '#b8142a' },
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22' }
+  ],
+  Niaga: [
+    { name: 'Icy White', hex: '#f4f4f2', border: '#cfcfcb' },
+    { name: 'Classic Silver Metallic', hex: '#c2c6cc', border: '#aeb3ba' },
+    { name: 'Ultra Black Solid', hex: '#1a1d22', border: '#1a1d22' }
+  ]
+};
+
+export function getColorsForVehicle(vehicle) {
+  return CATEGORY_COLORS[vehicle?.category] || CATEGORY_COLORS.MPV;
+}
+
+export function buildWhatsAppUrl(rawPhone, text) {
+  const digits = String(rawPhone || '').replace(/\D/g, '');
+  if (!digits || digits.length < 9) return null;
+  let normalized = digits;
+  if (normalized.startsWith('0')) normalized = '62' + normalized.slice(1);
+  if (!normalized.startsWith('62')) return null;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(text || '')}`;
+}
+
 export const VEHICLES = [
   {
     id: 'rocky-hybrid',

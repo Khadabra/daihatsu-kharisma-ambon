@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES, formatRupiah } from '../data/dealer-data.js';
-import { saveLastInterest } from '../utils/human-logic.js';
+import { saveLastInterest, copyTextToClipboard } from '../utils/human-logic.js';
 
 initLayout('simulasi');
 
@@ -40,12 +40,15 @@ const pctDpEl = document.getElementById('sim-pct-dp');
 const pctPrincipalEl = document.getElementById('sim-pct-principal');
 const pctInterestEl = document.getElementById('sim-pct-interest');
 const cta = document.getElementById('calc-to-contact');
+const copySummaryBtn = document.getElementById('calc-copy-summary');
 
 let selectedId = params.get('model') && priced.some((v) => v.id === params.get('model'))
   ? params.get('model')
   : 'all-new-xenia';
-let dpPct = 25;
+const paramDp = Number(params.get('dp'));
+let dpPct = [20, 25, 30, 40, 50].includes(paramDp) ? paramDp : 25;
 let tenorMonths = 60;
+if (dpSlider) dpSlider.value = String(dpPct);
 
 function renderPicker() {
   if (!pickerEl) return;
@@ -181,6 +184,27 @@ tenorPills.forEach((btn) => {
 
 tradeToggle?.addEventListener('change', updateCalc);
 tradeSlider?.addEventListener('input', updateCalc);
+
+copySummaryBtn?.addEventListener('click', async () => {
+  const v = priced.find((x) => x.id === selectedId) || priced[0];
+  const tradeOn = Boolean(tradeToggle?.checked);
+  const tradeVal = tradeOn ? Number(tradeSlider?.value || 0) : 0;
+  const dp = v.priceRef * (dpPct / 100);
+  const principal = Math.max(0, v.priceRef - dp - tradeVal);
+  const totalInterest = principal * 0.065 * (tenorMonths / 12);
+  const monthly = tenorMonths > 0 ? (principal + totalInterest) / tenorMonths : 0;
+  const summary = [
+    'Simulasi Kredit Daihatsu Ambon',
+    `Model: ${v.name} (${v.priceLabel}*)`,
+    `Uang Muka (DP ${dpPct}%): ${formatRupiah(dp)}`,
+    tradeOn ? `Potongan Trade-In: ${formatRupiah(tradeVal)}` : '',
+    `Tenor: ${tenorMonths} Bulan`,
+    `Estimasi Angsuran: ${formatRupiah(monthly)} / bln*`
+  ].filter(Boolean).join('\n');
+  const ok = await copyTextToClipboard(summary);
+  copySummaryBtn.textContent = ok ? 'Hitungan Tersalin' : 'Gagal Menyalin';
+  setTimeout(() => { copySummaryBtn.textContent = 'Salin Hitungan'; }, 2200);
+});
 
 renderPicker();
 updateStage(false);

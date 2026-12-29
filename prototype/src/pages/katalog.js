@@ -8,12 +8,16 @@ initLayout('katalog');
 const reduced = isReducedMotion();
 const params = new URLSearchParams(window.location.search);
 let activeCat = params.get('cat') || 'all';
+let activeTrans = 'all';
+let activeSeats = 'all';
 const grid = document.getElementById('catalog-grid');
 const empty = document.getElementById('catalog-empty');
 const search = document.getElementById('catalog-search');
 const countBadge = document.getElementById('catalog-count');
 const resetBtn = document.getElementById('catalog-reset');
 const tabs = Array.from(document.querySelectorAll('.cat-tab'));
+const transPills = Array.from(document.querySelectorAll('[data-trans]'));
+const seatPills = Array.from(document.querySelectorAll('[data-seats]'));
 
 const duelEl = document.getElementById('compare-duel');
 const tbl = document.getElementById('compare-table');
@@ -36,8 +40,19 @@ if (preCompare && VEHICLES.some((v) => v.id === preCompare)) {
 
 function renderGrid() {
   if (!grid) return;
-  grid.innerHTML = VEHICLES.map((v) => `
-    <article class="katalog-card" data-category="${v.category}" data-search="${(v.name + ' ' + v.category + ' ' + v.engineShort + ' ' + v.transShort).toLowerCase()}">
+  grid.innerHTML = VEHICLES.map((v) => {
+    const transLower = v.transShort.toLowerCase();
+    const hasMt = transLower.includes('mt') || transLower.includes('manual');
+    const hasAuto = transLower.includes('at') || transLower.includes('cvt') || transLower.includes('e-smart');
+    return `
+    <article
+      class="katalog-card"
+      data-category="${v.category}"
+      data-mt="${hasMt ? '1' : '0'}"
+      data-auto="${hasAuto ? '1' : '0'}"
+      data-seats-num="${v.seatsNum}"
+      data-search="${(v.name + ' ' + v.category + ' ' + v.engineShort + ' ' + v.transShort).toLowerCase()}"
+    >
       <div class="katalog-card-top">
         <span class="katalog-cat-tag">${v.category}</span>
         <button type="button" class="katalog-pin-btn" data-pin="${v.id}" aria-pressed="false">
@@ -73,7 +88,8 @@ function renderGrid() {
         </div>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
   grid.querySelectorAll('.katalog-pin-btn').forEach((btn) => {
     btn.addEventListener('click', () => togglePin(btn.dataset.pin));
@@ -140,9 +156,17 @@ function applyFilter() {
     t.classList.toggle('is-active', active);
     t.setAttribute('aria-selected', String(active));
   });
+  transPills.forEach((p) => p.classList.toggle('is-active', p.dataset.trans === activeTrans));
+  seatPills.forEach((p) => p.classList.toggle('is-active', p.dataset.seats === activeSeats));
+
   const visibleCards = [];
   document.querySelectorAll('.katalog-card').forEach((c) => {
-    const show = (activeCat === 'all' || c.dataset.category === activeCat) && (!q || c.dataset.search.includes(q));
+    const matchCat = activeCat === 'all' || c.dataset.category === activeCat;
+    const matchTrans = activeTrans === 'all' || (activeTrans === 'mt' ? c.dataset.mt === '1' : c.dataset.auto === '1');
+    const seatsNum = Number(c.dataset.seatsNum || 0);
+    const matchSeats = activeSeats === 'all' || (activeSeats === '5' ? seatsNum === 5 : seatsNum >= 7);
+    const matchSearch = !q || c.dataset.search.includes(q);
+    const show = matchCat && matchTrans && matchSeats && matchSearch;
     c.hidden = !show;
     if (show) {
       visible += 1;
@@ -286,12 +310,22 @@ clearBtn?.addEventListener('click', () => {
 
 resetBtn?.addEventListener('click', () => {
   activeCat = 'all';
+  activeTrans = 'all';
+  activeSeats = 'all';
   if (search) search.value = '';
   applyFilter();
 });
 
 tabs.forEach((t) => t.addEventListener('click', () => {
   activeCat = t.dataset.filter;
+  applyFilter();
+}));
+transPills.forEach((p) => p.addEventListener('click', () => {
+  activeTrans = p.dataset.trans;
+  applyFilter();
+}));
+seatPills.forEach((p) => p.addEventListener('click', () => {
+  activeSeats = p.dataset.seats;
   applyFilter();
 }));
 search?.addEventListener('input', applyFilter);

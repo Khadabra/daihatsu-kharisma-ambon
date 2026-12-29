@@ -121,8 +121,9 @@ form?.addEventListener('submit', (e) => {
   }
   if (!validateTdDate()) return;
 
+  const refCode = 'KS-REQ-' + String(Date.now()).slice(-4);
   const summaryText = [
-    'Permintaan Daihatsu Ambon',
+    `Permintaan Daihatsu Ambon (${refCode})`,
     `Keperluan: ${activeTopic}`,
     `Nama: ${name}`,
     `Telepon: ${phone}`,
@@ -135,7 +136,7 @@ form?.addEventListener('submit', (e) => {
   receipt.innerHTML = `
     <div class="receipt-top">
       <strong>Permintaan Siap Diteruskan</strong>
-      <span>Simulasi Lokal</span>
+      <span>Ref: ${refCode}</span>
     </div>
     <pre class="receipt-pre">${escapeHtml(summaryText)}</pre>
     <div class="receipt-actions">

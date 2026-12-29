@@ -129,8 +129,9 @@ form?.addEventListener('submit', (e) => {
   }
   if (!validateDate()) return;
 
+  const refCode = 'KS-SRV-' + String(Date.now()).slice(-4);
   const summaryText = [
-    'Booking Servis Daihatsu Ambon',
+    `Booking Servis Daihatsu Ambon (${refCode})`,
     `Nama: ${name}`,
     `Telepon: ${phone}`,
     `Unit: ${car}`,
@@ -142,7 +143,7 @@ form?.addEventListener('submit', (e) => {
   receipt.innerHTML = `
     <div class="receipt-top">
       <strong>Ringkasan Booking Siap Dikirim</strong>
-      <span>Simulasi Lokal</span>
+      <span>Ref: ${refCode}</span>
     </div>
     <pre class="receipt-pre">${escapeHtml(summaryText)}</pre>
     <div class="receipt-actions">
