@@ -487,33 +487,92 @@ function renderMiniCalc() {
 }
 renderMiniCalc();
 
-// 3. Dark 3D-Feel HD Object Inspector + Non-Redundant Technical Specs
+// 3. Interactive 3D Showroom Inspector (GLB auto-hook + Drag-to-Tilt, Hotspots, Day/Night Beam) + Non-Redundant Specs
 const bpEl = document.getElementById('vdp-blueprint');
 if (bpEl) {
   let inspectMode = 'full';
+  let nightMode = false;
+  let activePinId = '';
+
+  const hotspots = [
+    {
+      id: 'front',
+      num: '01',
+      label: 'Fascia & LED',
+      title: `Desain Depan ${v.name}`,
+      desc: `Grill khas Daihatsu dan pencahayaan depan modern (${v.category}).`,
+      x: '24%',
+      y: '54%',
+      mode: 'front'
+    },
+    {
+      id: 'wheel',
+      num: '02',
+      label: 'Roda & Dimensi',
+      title: `Proporsi ${v.lengthMm.toLocaleString('id-ID')} x ${v.widthMm.toLocaleString('id-ID')} mm`,
+      desc: `Kestabilan bodi untuk jalanan Ambon dengan tinggi ${v.heightMm.toLocaleString('id-ID')} mm.`,
+      x: '49%',
+      y: '68%',
+      mode: 'side'
+    },
+    {
+      id: 'cabin',
+      num: '03',
+      label: 'Kabin & Mesin',
+      title: `${v.seats} | ${v.engineShort}`,
+      desc: `${v.engine} dipadukan transmisi ${v.transmission}.`,
+      x: '61%',
+      y: '34%',
+      mode: 'full'
+    }
+  ];
+
   bpEl.innerHTML = `
-    <div class="bp-hd-card">
+    <div class="bp-hd-card" id="bp-hd-card">
       <div class="bp-hd-head">
-        <span class="bp-hd-badge">Inspeksi Studio HD 1280x800</span>
+        <span class="bp-hd-badge" id="bp-hd-badge">${v.model3dUrl ? 'Model 3D Interaktif' : 'Showroom 3D Studio HD'}</span>
         <div class="bp-hd-modes" role="group" aria-label="Mode tampilan detail mobil">
           <button type="button" class="bp-mode-btn is-active" data-mode="full">Tampak 3D</button>
           <button type="button" class="bp-mode-btn" data-mode="front">Detail Depan</button>
           <button type="button" class="bp-mode-btn" data-mode="side">Samping &amp; Velg</button>
+          <button type="button" class="bp-mode-btn bp-mode-night" id="bp-night-btn" aria-pressed="false">Malam (Lampu)</button>
         </div>
       </div>
 
-      <div class="bp-hd-viewport mode-full" id="bp-hd-viewport">
+      <div class="bp-hd-viewport mode-full" id="bp-hd-viewport" title="Geser kursor atau drag untuk memiringkan sudut 3D">
         <div class="bp-hd-grid-floor" aria-hidden="true"></div>
+        <div class="bp-hd-headlight-beam" aria-hidden="true"></div>
         <div class="bp-hd-height-guide" aria-hidden="true">
           <span>T ${v.heightMm.toLocaleString('id-ID')} mm</span>
         </div>
         <div class="bp-hd-car-wrap" id="bp-hd-car-wrap">
           <span class="bp-hd-floor-shadow" aria-hidden="true"></span>
           <img src="${v.stageImage}" alt="Inspeksi detail HD Daihatsu ${v.name}" class="bp-hd-img" id="bp-hd-img" width="1280" height="800">
+          ${hotspots.map((h) => `
+            <button
+              type="button"
+              class="bp-hotspot"
+              data-hsid="${h.id}"
+              data-mode="${h.mode}"
+              style="left:${h.x};top:${h.y};"
+              aria-label="${h.label}"
+            >
+              <span>${h.num}</span>
+            </button>
+          `).join('')}
         </div>
         <div class="bp-hd-length-guide" aria-hidden="true">
           <span>Panjang ${v.lengthMm.toLocaleString('id-ID')} mm</span>
         </div>
+        <div class="bp-hd-hint" id="bp-hd-hint">Geser/drag gambar untuk efek 3D atau klik titik 01-03</div>
+      </div>
+
+      <div class="bp-hs-readout" id="bp-hs-readout" hidden>
+        <div>
+          <strong id="bp-hs-title"></strong>
+          <p id="bp-hs-desc"></p>
+        </div>
+        <button type="button" class="bp-hs-reset" id="bp-hs-reset">Reset 3D</button>
       </div>
     </div>
 
@@ -527,34 +586,127 @@ if (bpEl) {
     </div>
   `;
 
-  const vp = document.getElementById('bp-hd-viewport');
-  const wrap = document.getElementById('bp-hd-car-wrap');
+  // Optional real .glb 3D WebGL viewer auto-upgrade when asset URL exists (WordPress-ready hook)
+  if (v.model3dUrl) {
+    const vpEl = document.getElementById('bp-hd-viewport');
+    const scriptId = 'daihatsu-model-viewer-cdn';
+    if (!document.getElementById(scriptId)) {
+      const s = document.createElement('script');
+      s.id = scriptId;
+      s.type = 'module';
+      s.src = 'https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';
+      document.head.appendChild(s);
+    }
+    if (vpEl) {
+      vpEl.innerHTML = `<model-viewer src="${v.model3dUrl}" alt="Model 3D Daihatsu ${v.name}" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" style="width:100%;height:100%;min-height:280px;"></model-viewer>`;
+    }
+  } else {
+    const card = document.getElementById('bp-hd-card');
+    const vp = document.getElementById('bp-hd-viewport');
+    const wrap = document.getElementById('bp-hd-car-wrap');
+    const nightBtn = document.getElementById('bp-night-btn');
+    const readout = document.getElementById('bp-hs-readout');
+    const rTitle = document.getElementById('bp-hs-title');
+    const rDesc = document.getElementById('bp-hs-desc');
+    const resetBtn = document.getElementById('bp-hs-reset');
 
-  bpEl.querySelectorAll('.bp-mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      inspectMode = btn.dataset.mode || 'full';
-      bpEl.querySelectorAll('.bp-mode-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+    const applyMode = (mode) => {
+      inspectMode = mode || 'full';
+      bpEl.querySelectorAll('.bp-mode-btn[data-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.mode === inspectMode));
       if (vp) {
         vp.classList.remove('mode-full', 'mode-front', 'mode-side');
         vp.classList.add(`mode-${inspectMode}`);
       }
       if (wrap) wrap.style.transform = '';
-    });
-  });
+    };
 
-  if (vp && wrap && !reduced) {
-    vp.addEventListener('pointermove', (e) => {
-      if (inspectMode !== 'full' || e.pointerType === 'touch') return;
-      const rect = vp.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      const ry = Math.max(-7, Math.min(7, nx * 6.5));
-      const rx = Math.max(-5, Math.min(5, -ny * 4.5));
-      wrap.style.transform = `perspective(1050px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.03)`;
+    bpEl.querySelectorAll('.bp-mode-btn[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePinId = '';
+        bpEl.querySelectorAll('.bp-hotspot').forEach((p) => p.classList.remove('is-active'));
+        if (readout) readout.hidden = true;
+        applyMode(btn.dataset.mode);
+      });
     });
-    vp.addEventListener('pointerleave', () => {
-      if (inspectMode === 'full') wrap.style.transform = '';
+
+    nightBtn?.addEventListener('click', () => {
+      nightMode = !nightMode;
+      nightBtn.classList.toggle('is-active', nightMode);
+      nightBtn.setAttribute('aria-pressed', String(nightMode));
+      if (card) card.classList.toggle('is-night', nightMode);
     });
+
+    bpEl.querySelectorAll('.bp-hotspot').forEach((pin) => {
+      pin.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const item = hotspots.find((h) => h.id === pin.dataset.hsid);
+        if (!item) return;
+        activePinId = item.id;
+        bpEl.querySelectorAll('.bp-hotspot').forEach((p) => p.classList.toggle('is-active', p === pin));
+        applyMode(item.mode);
+        if (rTitle) rTitle.textContent = item.title;
+        if (rDesc) rDesc.textContent = item.desc;
+        if (readout) readout.hidden = false;
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activePinId = '';
+      bpEl.querySelectorAll('.bp-hotspot').forEach((p) => p.classList.remove('is-active'));
+      if (readout) readout.hidden = true;
+      applyMode('full');
+    });
+
+    if (vp && wrap && !reduced) {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let rotY = 0;
+      let rotX = 0;
+
+      vp.addEventListener('pointerdown', (e) => {
+        if (inspectMode !== 'full' || e.target.closest('.bp-hotspot')) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        vp.classList.add('is-dragging');
+        vp.setPointerCapture?.(e.pointerId);
+      });
+
+      vp.addEventListener('pointermove', (e) => {
+        if (inspectMode !== 'full') return;
+        if (dragging) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          rotY = Math.max(-16, Math.min(16, dx * 0.14));
+          rotX = Math.max(-9, Math.min(9, -dy * 0.09));
+          wrap.style.transform = `perspective(920px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.06)`;
+          return;
+        }
+        if (e.pointerType === 'touch') return;
+        const rect = vp.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        const ry = Math.max(-7, Math.min(7, nx * 6.5));
+        const rx = Math.max(-5, Math.min(5, -ny * 4.5));
+        wrap.style.transform = `perspective(1050px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.03)`;
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        vp.classList.remove('is-dragging');
+        wrap.style.transform = '';
+      };
+
+      vp.addEventListener('pointerup', endDrag);
+      vp.addEventListener('pointercancel', endDrag);
+      vp.addEventListener('pointerleave', () => {
+        dragging = false;
+        vp.classList.remove('is-dragging');
+        if (inspectMode === 'full' && !activePinId) wrap.style.transform = '';
+      });
+    }
   }
 }
 
