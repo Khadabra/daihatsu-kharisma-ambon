@@ -21,19 +21,6 @@
   .sales-team-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .coverage-arch-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .coverage-arch-cell:nth-child(2) {
-    border-right: 0;
-  }
-
-  .coverage-arch-cell:nth-child(1),
-  .coverage-arch-cell:nth-child(2) {
-    border-bottom: 1px solid var(--border);
-  }
 }
 
 @media (max-width: 880px) {
@@ -60,17 +47,17 @@
     padding-right: 0;
   }
 
-  .arch-metric-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .regional-split {
+    grid-template-columns: 1fr;
   }
 
-  .arch-metric-cell:nth-child(2) {
+  .regional-nav {
     border-right: 0;
+    border-bottom: 1px solid var(--border);
   }
 
-  .arch-metric-cell:nth-child(1),
-  .arch-metric-cell:nth-child(2) {
-    border-bottom: 1px solid var(--border);
+  .regional-panel {
+    padding: 24px 20px;
   }
 }
 
@@ -83,8 +70,7 @@
 
 @media (max-width: 640px) {
   .studio-bento-grid,
-  .sales-team-grid-3,
-  .coverage-arch-grid {
+  .sales-team-grid-3 {
     grid-template-columns: 1fr;
   }
 
@@ -134,13 +120,16 @@
     min-height: 42px;
   }
 
-  .coverage-arch-cell {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+  .regional-tab {
+    padding: 16px;
   }
 
-  .coverage-arch-cell:last-child {
-    border-bottom: 0;
+  .regional-actions {
+    width: 100%;
+  }
+
+  .regional-actions .btn {
+    flex: 1 1 0;
   }
 
   .sales-toolbar-actions {

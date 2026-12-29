@@ -351,4 +351,132 @@ document.addEventListener('keydown', (e) => {
 });
 
 renderRoster();
+
+// 5. Interactive 2-Column Regional Selector
+const REGIONS = [
+  {
+    code: 'AREA 01 · PUSAT 3S PASSO',
+    badge: 'Showroom & Test Drive',
+    title: 'Showroom Resmi Passo, Kecamatan Baguala',
+    desc: 'Lihat langsung unit display SUV, MPV, Hatchback, dan Gran Max di Jl. Laksdya Leo Wattimena, lengkap dengan jalur uji kendara dan ruang konsultasi kredit.',
+    points: [
+      'Unit display dan jadwal test drive terjadwal di Passo',
+      'Konsultasi tunai, kredit keluarga, dan tukar tambah',
+      'Terintegrasi dengan bengkel resmi dan suku cadang 3S'
+    ],
+    metaLabel: 'Jam Operasional WIT',
+    metaValue: 'Sen - Jum 08.00 - 16.30 · Sab 08.00 - 12.00',
+    ctaLabel: 'Lihat Peta Showroom Passo',
+    ctaHref: '/lokasi.html',
+    secondaryLabel: 'Jadwalkan Kunjungan',
+    secondaryHref: '/kontak.html?topik=Jadwal+Test+Drive'
+  },
+  {
+    code: 'AREA 02 · KOTA AMBON',
+    badge: 'Konsultasi & Dokumen',
+    title: 'Sirimau, Nusaniwe, Poka & Teluk Ambon',
+    desc: 'Pendampingan hitung simulasi DP dan cicilan, pengecekan kelengkapan berkas leasing, serta janji temu presentasi unit di wilayah Kota Ambon.',
+    points: [
+      'Simulasi angsuran transparan sesuai tenor 12 hingga 60 bulan',
+      'Koordinasi survei dan jemput dokumen persyaratan kredit',
+      'Taksiran awal tukar tambah kendaraan lama ke unit baru'
+    ],
+    metaLabel: 'Layanan Area Kota',
+    metaValue: 'Senin - Sabtu (Jam Operasional WIT)',
+    ctaLabel: 'Buka Simulasi Kredit',
+    ctaHref: '/simulasi.html',
+    secondaryLabel: 'Tanya OTR Kota Ambon',
+    secondaryHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo'
+  },
+  {
+    code: 'AREA 03 · NIAGA & INSTANSI',
+    badge: 'Lini Usaha Lokal',
+    title: 'Pengadaan Armada Gran Max & Operasional',
+    desc: 'Pendampingan pengadaan Gran Max Pick Up, Minibus, Blind Van, dan Luxio untuk logistik toko, distribusi barang, koperasi, maupun perusahaan.',
+    points: [
+      'Konsultasi pilihan varian 1.3L dan 1.5L sesuai muatan',
+      'Informasi kebutuhan karoseri boks atau bak standar niaga',
+      'Koordinasi dokumen faktur dan STNK untuk badan usaha'
+    ],
+    metaLabel: 'Lini Niaga',
+    metaValue: 'Gran Max Pick Up, Minibus & Luxio',
+    ctaLabel: 'Lihat Lini Niaga',
+    ctaHref: '/katalog.html?cat=Niaga',
+    secondaryLabel: 'Minta Penawaran Armada',
+    secondaryHref: '/kontak.html?topik=Armada+Niaga&unit=Gran+Max+Pick+Up'
+  },
+  {
+    code: 'AREA 04 · LINTAS PULAU',
+    badge: 'Maluku & Sekitarnya',
+    title: 'Koordinasi Wilayah Seram & Kepulauan Lease',
+    desc: 'Informasi alur administrasi faktur, estimasi waktu pengurusan STNK/BPKB, serta koordinasi jadwal serah terima unit bagi pembeli dari luar Pulau Ambon.',
+    points: [
+      'Konfirmasi kesiapan unit dan jadwal serah terima di Passo',
+      'Penjelasan persyaratan dokumen domisili luar Kota Ambon',
+      'Koordinasi penyeberangan dan pengiriman unit terencana'
+    ],
+    metaLabel: 'Titik Serah Terima',
+    metaValue: 'Showroom Passo · Koordinasi Terjadwal',
+    ctaLabel: 'Tanya Prosedur Luar Pulau',
+    ctaHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo',
+    secondaryLabel: 'Hubungi Kantor (0911) 3682299',
+    secondaryHref: DEALER.phoneHref
+  }
+];
+
+const regionalTabs = Array.from(document.querySelectorAll('#regional-nav .regional-tab'));
+const regionalPanel = document.getElementById('regional-panel');
+let activeRegionIdx = 0;
+
+function renderRegionalPanel(idx, animate = true) {
+  if (!regionalPanel || !REGIONS[idx]) return;
+  const r = REGIONS[idx];
+  regionalPanel.innerHTML = `
+    <div class="regional-panel-top">
+      <span class="regional-code">${escapeHtml(r.code)}</span>
+      <span class="regional-badge">${escapeHtml(r.badge)}</span>
+    </div>
+    <h3>${escapeHtml(r.title)}</h3>
+    <p class="regional-desc">${escapeHtml(r.desc)}</p>
+    <ul class="regional-points">
+      ${r.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+    </ul>
+    <div class="regional-panel-foot">
+      <div class="regional-meta">
+        <span>${escapeHtml(r.metaLabel)}</span>
+        <strong>${escapeHtml(r.metaValue)}</strong>
+      </div>
+      <div class="regional-actions">
+        <a href="${r.ctaHref}" class="btn btn-primary btn-sm">${escapeHtml(r.ctaLabel)}</a>
+        <a href="${r.secondaryHref}" class="btn btn-outline-light btn-sm">${escapeHtml(r.secondaryLabel)}</a>
+      </div>
+    </div>
+  `;
+
+  if (animate && !reduced) {
+    gsap.fromTo(
+      regionalPanel.children,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.36, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+    );
+  }
+}
+
+if (regionalTabs.length && regionalPanel) {
+  renderRegionalPanel(0, false);
+  regionalTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const next = Number(tab.dataset.region);
+      if (next === activeRegionIdx) return;
+      activeRegionIdx = next;
+      regionalTabs.forEach((t, i) => {
+        const active = i === next;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderRegionalPanel(next, true);
+    });
+  });
+}
+
 requestAnimationFrame(() => initScrollChoreography());
