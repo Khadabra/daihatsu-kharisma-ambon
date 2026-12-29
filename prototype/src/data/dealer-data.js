@@ -446,7 +446,7 @@ export const ARTICLES = [
     slug: 'persiapan-servis-berkala-bengkel-resmi',
     date: '27 Desember 2026',
     category: 'Panduan Servis',
-    image: '/assets/hero/hero-3-service.jpg',
+    image: '/assets/sections/parts-workshop-macro.jpg',
     title: 'Persiapan Sebelum Melakukan Servis Berkala di Bengkel Resmi',
     excerpt: 'Beberapa hal sederhana yang perlu disiapkan agar perawatan rutin kendaraan Daihatsu Anda berjalan lebih cepat dan teratur.',
     body: `
@@ -463,7 +463,7 @@ export const ARTICLES = [
     slug: 'pertimbangan-memilih-mobil-keluarga-ambon',
     date: '20 Desember 2026',
     category: 'Tips Pembelian',
-    image: '/assets/hero/hero-2-rocky.jpg',
+    image: '/assets/sections/promo-finance-brochure.jpg',
     title: 'Pertimbangan Memilih Mobil Keluarga untuk Jalanan Ambon',
     excerpt: 'Membandingkan kapasitas penumpang, efisiensi bahan bakar, dan dimensi saat memilih antara Sigra, Xenia, dan Terios.',
     body: `
@@ -480,7 +480,7 @@ export const ARTICLES = [
     slug: 'mengenal-layanan-3s-daihatsu-passo',
     date: '14 Desember 2026',
     category: 'Info Dealer',
-    image: '/assets/hero/hero-1-lineup.jpg',
+    image: '/assets/sections/fleet-niaga-logistics.jpg',
     title: 'Mengenal Layanan 3S di PT Kharisma Sentosa Daihatsu Ambon',
     excerpt: 'Sales, Service, dan Spare Parts dalam satu lokasi di kawasan Passo untuk kemudahan pembelian dan perawatan jangka panjang.',
     body: `
@@ -497,7 +497,7 @@ export const ARTICLES = [
     slug: 'checklist-dokumen-kredit-mobil-daihatsu-ambon',
     date: '08 Desember 2026',
     category: 'Panduan Kredit',
-    image: '/assets/stages/stage-urban.jpg',
+    image: '/assets/sections/leasing-desk-brochure.jpg',
     title: 'Checklist Dokumen Pengajuan Kredit Mobil Baru di Ambon',
     excerpt: 'Rincian dokumen perorangan dan usaha yang umum diminta lembaga pembiayaan agar proses survei kredit berjalan lancar.',
     body: `

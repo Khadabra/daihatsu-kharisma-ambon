@@ -90,21 +90,21 @@ export function initLayout(activeKey = 'beranda') {
           <div class="mega-svc-grid">
             <a href="/simulasi.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
-                <img src="/assets/hero/hero-1-lineup.jpg" alt="Simulasi Kredit dan Trade-In" width="420" height="240" loading="lazy">
+                <img src="/assets/sections/leasing-desk-brochure.jpg" alt="Simulasi Kredit dan Trade-In" width="420" height="240" loading="lazy">
               </div>
               <strong>Simulasi Kredit &amp; Trade-In</strong>
               <span>Hitung DP, tenor &amp; tukar tambah</span>
             </a>
             <a href="/servis.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
-                <img src="/assets/hero/hero-3-service.jpg" alt="Servis dan Bengkel Resmi 3S" width="420" height="240" loading="lazy">
+                <img src="/assets/sections/parts-workshop-macro.jpg" alt="Servis dan Bengkel Resmi 3S" width="420" height="240" loading="lazy">
               </div>
               <strong>Servis &amp; Bengkel Resmi</strong>
               <span>Booking jadwal &amp; suku cadang asli</span>
             </a>
             <a href="/kontak.html?topik=Jadwal+Test+Drive" class="mega-svc-card">
               <div class="mega-svc-thumb">
-                <img src="/assets/hero/hero-2-rocky.jpg" alt="Jadwal Test Drive" width="420" height="240" loading="lazy">
+                <img src="/assets/sections/test-drive-coastal.jpg" alt="Jadwal Test Drive" width="420" height="240" loading="lazy">
               </div>
               <strong>Jadwal Test Drive</strong>
               <span>Coba langsung unit pilihan di Ambon</span>
@@ -131,14 +131,14 @@ export function initLayout(activeKey = 'beranda') {
           <div class="mega-dealer-grid">
             <a href="/lokasi.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
-                <img src="/assets/stages/stage-coastal.jpg" alt="Lokasi Showroom Passo Ambon" width="480" height="240" loading="lazy">
+                <img src="/assets/sections/test-drive-coastal.jpg" alt="Lokasi Showroom Passo Ambon" width="480" height="240" loading="lazy">
               </div>
               <strong>Lokasi Showroom Passo</strong>
               <span>Peta interaktif, alamat &amp; jam WIT</span>
             </a>
             <a href="/tentang.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
-                <img src="/assets/stages/stage-studio.jpg" alt="Tentang PT Kharisma Sentosa Daihatsu Ambon" width="480" height="240" loading="lazy">
+                <img src="/assets/hero/hero-1-lineup.jpg" alt="Tentang PT Kharisma Sentosa Daihatsu Ambon" width="480" height="240" loading="lazy">
               </div>
               <strong>Tentang Kami</strong>
               <span>Profil dealer resmi 3S di Ambon</span>
