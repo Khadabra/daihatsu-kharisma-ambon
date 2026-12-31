@@ -303,7 +303,37 @@ strong > [data-counter],
   background: var(--border-strong);
 }
 
-/* Flush 3-Column Specialist & Executive Row */
+/* Flush 4x2 Symmetrical Opsi B Showroom Grid */
+.sales-toolbar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.sales-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  background: var(--dark);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sales-toolbar-sub {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.sales-team-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
 .sales-team-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -334,12 +364,21 @@ strong > [data-counter],
   overflow: hidden;
 }
 
+.sales-member-media.is-portrait {
+  aspect-ratio: 4 / 5;
+  background: #e4e6eb;
+}
+
 .sales-member-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 14%;
   transition: transform 520ms var(--ease);
+}
+
+.sales-member-media.is-portrait img {
+  object-position: center top;
 }
 
 .sales-member-card:hover .sales-member-media img {
@@ -361,10 +400,48 @@ strong > [data-counter],
 
 .sales-member-body {
   flex: 1;
-  padding: 20px 22px 18px;
+  padding: 18px 20px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+
+.sales-card-opsi-b .sales-member-head h3 {
+  font-size: 1.24rem;
+  margin-bottom: 2px;
+}
+
+.sales-card-opsi-b .sales-member-role {
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1040px) {
+  .sales-team-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sales-team-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sales-card-opsi-b .sales-member-body {
+    padding: 12px 12px 14px;
+    gap: 8px;
+  }
+
+  .sales-card-opsi-b .sales-member-head h3 {
+    font-size: 1.04rem;
+  }
+
+  .sales-card-opsi-b .sales-member-cov {
+    display: none;
+  }
 }
 
 .sales-member-head h3 {

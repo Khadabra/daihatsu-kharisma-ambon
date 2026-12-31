@@ -35,103 +35,31 @@ if (heroInterest && last) {
   `;
 }
 
-// 3. Render 2-Zone Editorial Team Roster (Full-Width Lead Spotlight + Flush 3-Column Row)
+// 3. Render Symmetrical 4x2 Opsi B Showroom Roster (All Sales Konsultan, Zero Unit Fokus, Clean Portrait Cards)
 const grid = document.getElementById('sales-page-grid');
-const tabs = Array.from(document.querySelectorAll('#sales-filter-pills .cat-tab'));
-let activeTag = 'all';
-
-function renderSpotlightCard(s) {
-  const modelsHtml = (s.focusModels || [])
-    .map((m) => `<span class="sales-model-chip">${escapeHtml(m)}</span>`)
-    .join('');
-  const servicesText = (s.services || []).join(' · ');
-
-  return `
-    <article class="sales-spotlight-card" data-sales-card="${s.id}">
-      <div class="sales-spotlight-media">
-        <img src="${s.image}" alt="${escapeHtml(s.name)}" width="640" height="760" fetchpriority="high">
-        <div class="sales-card-badges">
-          <span class="sales-idx-pill">${s.index}</span>
-          <span class="sales-sample-pill">${escapeHtml(s.sampleLabel || 'Slot Contoh')}</span>
-        </div>
-      </div>
-
-      <div class="sales-spotlight-body">
-        <div class="sales-spotlight-top">
-          <span class="sales-tier-eyebrow">${escapeHtml(s.tierLabel)} &middot; ${escapeHtml(s.tag)}</span>
-          <h2>${escapeHtml(s.name)}</h2>
-          <p class="sales-spotlight-role">${escapeHtml(s.role)}</p>
-          <p class="sales-spotlight-desc">${escapeHtml(s.area)}</p>
-        </div>
-
-        <div class="sales-spotlight-matrix">
-          <div class="sales-matrix-cell">
-            <span>Wilayah Layanan</span>
-            <strong>${escapeHtml(s.coverage || 'Kota Ambon & Passo')}</strong>
-          </div>
-          <div class="sales-matrix-cell">
-            <span>Fokus Pendampingan</span>
-            <strong>${escapeHtml(servicesText || s.tag)}</strong>
-          </div>
-          <div class="sales-matrix-cell">
-            <span>Bahasa &amp; Jam</span>
-            <strong>${escapeHtml(s.languages)} &middot; ${escapeHtml(s.responseNote)}</strong>
-          </div>
-        </div>
-
-        <div class="sales-spotlight-bottom">
-          <div class="sales-chip-group" aria-label="Unit fokus">
-            <span class="sales-chip-label">Unit Fokus:</span>
-            ${modelsHtml}
-          </div>
-          <div class="sales-spotlight-actions">
-            <button type="button" class="btn btn-primary" data-open-sheet="${s.id}">
-              <span>Susun Pesan Konsultasi</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <a href="/kontak.html?topik=Jadwal+Test+Drive" class="btn btn-outline">Jadwalkan Test Drive</a>
-          </div>
-        </div>
-      </div>
-    </article>
-  `;
-}
 
 function renderGridCard(s) {
-  const modelsHtml = (s.focusModels || [])
-    .map((m) => `<span class="sales-model-chip">${escapeHtml(m)}</span>`)
-    .join('');
-
   return `
-    <article class="sales-member-card" data-sales-card="${s.id}" data-open-sheet="${s.id}" tabindex="0" role="button" aria-label="Buka profil ${escapeHtml(s.name)}, ${escapeHtml(s.role)}">
-      <div class="sales-member-media">
-        <img src="${s.image}" alt="${escapeHtml(s.name)}" width="540" height="640" loading="lazy">
+    <article class="sales-member-card sales-card-opsi-b" data-sales-card="${s.id}" data-open-sheet="${s.id}" tabindex="0" role="button" aria-label="Konsultasi dengan ${escapeHtml(s.name)}, ${escapeHtml(s.role)}">
+      <div class="sales-member-media is-portrait">
+        <img src="${s.image}" alt="${escapeHtml(s.name)} - ${escapeHtml(s.role)}" width="800" height="1000" loading="lazy">
         <div class="sales-card-badges">
           <span class="sales-idx-pill">${s.index}</span>
-          <span class="sales-sample-pill">${escapeHtml(s.sampleLabel || 'Slot Contoh')}</span>
         </div>
-        <span class="sales-tag-ribbon">${escapeHtml(s.tag)}</span>
       </div>
 
       <div class="sales-member-body">
         <div class="sales-member-head">
-          <span class="sales-tier-eyebrow">${escapeHtml(s.tierLabel)}</span>
           <h3>${escapeHtml(s.name)}</h3>
           <p class="sales-member-role">${escapeHtml(s.role)}</p>
         </div>
 
-        <p class="sales-member-area">${escapeHtml(s.area)}</p>
-
-        <div class="sales-chip-group">
-          ${modelsHtml}
-        </div>
-
         <div class="sales-member-foot">
           <div class="sales-member-cov">
-            <span>Area: ${escapeHtml(s.coverage || 'Kota Ambon')}</span>
+            <span>${escapeHtml(s.showroom || 'Showroom Passo, Ambon')}</span>
           </div>
           <span class="sales-member-cta">
-            <span>Profil &amp; Pesan</span>
+            <span>Hubungi</span>
             <span class="sales-member-arrow" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
@@ -144,31 +72,12 @@ function renderGridCard(s) {
 
 function renderRoster() {
   if (!grid) return;
-  const list = activeTag === 'all' ? SALES_TEAM : SALES_TEAM.filter((s) => s.tag === activeTag);
+  grid.innerHTML = `
+    <div class="sales-team-grid-4">
+      ${SALES_TEAM.map((s) => renderGridCard(s)).join('')}
+    </div>
+  `;
 
-  if (activeTag === 'all') {
-    const lead = list.find((s) => s.tier === 1) || list[0];
-    const members = list.filter((s) => s.id !== lead.id);
-    grid.innerHTML = `
-      <div class="sales-zone-lead">
-        ${lead ? renderSpotlightCard(lead) : ''}
-      </div>
-      <div class="sales-zone-divider">
-        <span>Konsultan Spesialis &amp; Eksekutif (${members.length} Slot)</span>
-      </div>
-      <div class="sales-team-grid-3">
-        ${members.map((s) => renderGridCard(s)).join('')}
-      </div>
-    `;
-  } else {
-    grid.innerHTML = `
-      <div class="sales-zone-lead">
-        ${list.map((s) => renderSpotlightCard(s)).join('')}
-      </div>
-    `;
-  }
-
-  // Bind sheet triggers (buttons inside spotlight OR whole member cards)
   grid.querySelectorAll('[data-open-sheet]').forEach((el) => {
     const sObj = SALES_TEAM.find((x) => x.id === el.dataset.openSheet);
     if (!sObj) return;
@@ -190,23 +99,11 @@ function renderRoster() {
   if (!reduced && animatedItems.length) {
     gsap.fromTo(
       animatedItems,
-      { opacity: 0.01, y: 22 },
-      { opacity: 1, y: 0, duration: 0.55, stagger: 0.075, ease: 'power3.out', clearProps: 'transform,opacity' }
+      { opacity: 0.01, y: 18 },
+      { opacity: 1, y: 0, duration: 0.5, stagger: 0.055, ease: 'power3.out', clearProps: 'transform,opacity' }
     );
   }
 }
-
-tabs.forEach((t) => {
-  t.addEventListener('click', () => {
-    activeTag = t.dataset.tag;
-    tabs.forEach((x) => {
-      const a = x === t;
-      x.classList.toggle('is-active', a);
-      x.setAttribute('aria-selected', String(a));
-    });
-    renderRoster();
-  });
-});
 
 // 4. Right-Side Editorial Concierge Slide-Over Sheet
 const sheet = document.getElementById('sales-sheet');
@@ -227,20 +124,22 @@ function openSheet(salesObj, triggerEl) {
   activeCardEl = triggerEl || null;
 
   let chosenIntent = INTENTS[0].key;
-  let chosenUnit = last?.summary || salesObj.focusModels?.[0] || 'Daihatsu Ambon';
+  const defaultUnit = last?.summary || 'Semua Model Daihatsu';
+  let chosenUnit = defaultUnit;
   const unitOptions = Array.from(new Set([
     ...(last?.summary ? [last.summary] : []),
-    ...(salesObj.focusModels || [])
+    'Semua Model Daihatsu',
+    ...VEHICLES.slice(0, 5).map((car) => car.name)
   ]));
 
   function buildMessage() {
     if (chosenIntent === 'Simulasi Kredit') {
-      return `Halo tim sales Daihatsu Kharisma Sentosa Ambon (${salesObj.name}), saya ingin minta simulasi kredit DP 25% untuk unit ${chosenUnit}.`;
+      return `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin minta simulasi kredit DP 25% untuk ${chosenUnit}.`;
     }
     if (chosenIntent === 'Jadwal Test Drive') {
-      return `Halo tim sales Daihatsu Kharisma Sentosa Ambon (${salesObj.name}), saya ingin menjadwalkan test drive untuk unit ${chosenUnit} di showroom Passo.`;
+      return `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin menjadwalkan test drive untuk ${chosenUnit} di showroom Passo.`;
     }
-    return `Halo tim sales Daihatsu Kharisma Sentosa Ambon (${salesObj.name}), mohon informasi harga OTR Ambon dan stok untuk unit ${chosenUnit}.`;
+    return `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), mohon informasi harga OTR Ambon dan stok untuk ${chosenUnit}.`;
   }
 
   const waUrl = buildWhatsAppUrl(salesObj.phone, buildMessage());
@@ -250,9 +149,9 @@ function openSheet(salesObj, triggerEl) {
 
   sheetBody.innerHTML = `
     <div class="sheet-portrait-wrap">
-      <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="600" height="420">
+      <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="600" height="750">
       <div class="sheet-portrait-meta">
-        <span class="sales-spec-pill">${escapeHtml(salesObj.tierLabel)}</span>
+        <span class="sales-spec-pill">Showroom Passo, Ambon</span>
         <h2 id="sheet-name">${escapeHtml(salesObj.name)}</h2>
         <p>${escapeHtml(salesObj.role)}</p>
       </div>
@@ -260,8 +159,8 @@ function openSheet(salesObj, triggerEl) {
 
     <div class="sheet-content">
       <div class="sheet-facts">
-        <div><span>Fokus</span><strong>${escapeHtml(salesObj.area)}</strong></div>
-        <div><span>Area</span><strong>${escapeHtml(salesObj.coverage || 'Kota Ambon & Passo')}</strong></div>
+        <div><span>Layanan</span><strong>Harga OTR Ambon, Kredit, Tukar Tambah &amp; Test Drive</strong></div>
+        <div><span>Area</span><strong>${escapeHtml(salesObj.coverage || 'Kota Ambon & Maluku')}</strong></div>
         <div><span>Bahasa</span><strong>${escapeHtml(salesObj.languages)}</strong></div>
         <div><span>Status WIT</span><strong>${escapeHtml(status.badge)} (${escapeHtml(status.detail)})</strong></div>
       </div>
@@ -274,7 +173,7 @@ function openSheet(salesObj, triggerEl) {
           `).join('')}
         </div>
 
-        <span class="mini-label" style="margin-top:14px;">Unit Tujuan</span>
+        <span class="mini-label" style="margin-top:14px;">Unit Tujuan (Opsional)</span>
         <div class="slot-pills" id="sheet-units">
           ${unitOptions.map((u) => `
             <button type="button" class="sim-pill-btn ${u === chosenUnit ? 'is-active' : ''}" data-unit="${escapeHtml(u)}">${escapeHtml(u)}</button>
