@@ -415,6 +415,37 @@ const PHRASE_MAP_EN = new Map([
   ['Baguala, Kota Ambon', 'Baguala, Ambon City'],
   ['Dealer Resmi', 'Official Dealer'],
   ['Tentang PT Kharisma Sentosa Daihatsu Ambon', 'About PT Kharisma Sentosa Daihatsu Ambon'],
+  ['Identitas Resmi', 'Official Identity'],
+  ['Satu Pusat 3S untuk Kota Ambon & Maluku', 'One Integrated 3S Hub for Ambon & Maluku'],
+  ['PT Kharisma Sentosa mengelola penjualan unit baru Daihatsu, perawatan berkala di bengkel resmi, serta ketersediaan suku cadang asli di satu kawasan terpadu Passo.', 'PT Kharisma Sentosa operates new Daihatsu vehicle sales, certified periodic workshop maintenance, and genuine spare parts under one integrated Passo facility.'],
+  ['SHOWROOM 3S PASSO', 'PASSO 3S SHOWROOM'],
+  ['Jl. Laksdya Leo Wattimena, Kec. Baguala, Ambon', 'Jl. Laksdya Leo Wattimena, Baguala, Ambon'],
+  ['10 Model · 8 Konsultan', '10 Models · 8 Consultants'],
+  ['Pilihan 10 model Daihatsu mulai dari LCGC, MPV keluarga, SUV hingga armada niaga Gran Max dengan pendampingan 8 sales konsultan resmi.', 'Choose from 10 official Daihatsu models across LCGC, family MPV, SUV, and Gran Max commercial fleets guided by 8 official sales consultants.'],
+  ['Buka Katalog Unit ›', 'Explore Model Catalog ›'],
+  ['Bengkel Resmi & Perawatan', 'Official Workshop & Service'],
+  ['Senin - Sabtu WIT', 'Mon - Sat WIT'],
+  ['Fasilitas servis berkala, pengecekan rem, kaki-kaki, dan diagnosa elektronik langsung oleh teknisi bersertifikat Daihatsu di Passo.', 'Periodic maintenance, brake and suspension checks, and electronic diagnostics handled directly by certified Daihatsu technicians in Passo.'],
+  ['Booking Jadwal Bengkel ›', 'Book Workshop Slot ›'],
+  ['Suku Cadang Asli', 'Genuine Spare Parts'],
+  ['Komponen Resmi Daihatsu', 'Genuine Daihatsu Parts'],
+  ['Pemesanan komponen orisinal Daihatsu sesuai model, varian mesin, dan tahun perakitan untuk menjaga keawetan kendaraan jangka panjang.', 'Genuine Daihatsu OEM component ordering matched accurately to your vehicle model, engine variant, and production year.'],
+  ['Cek Ketersediaan Stok ›', 'Check Parts Stock ›'],
+  ['Cakupan Operasional', 'Operational Reach'],
+  ['Terpusat di Passo, Melayani Pulau Ambon hingga Seram & Lease', 'Based in Passo, Serving Ambon Island through Seram & Lease'],
+  ['Penyerahan unit dan pengurusan dokumen kendaraan dijalankan terkoordinasi di showroom resmi Passo agar pembeli dari dalam kota maupun luar pulau menerima unit secara tepat.', 'Vehicle handover and registration administration are coordinated directly at our official Passo showroom for buyers across Ambon City and surrounding islands.'],
+  ['Area Dalam Kota', 'Ambon City Area'],
+  ['Sirimau, Nusaniwe, Baguala & Teluk Ambon', 'Sirimau, Nusaniwe, Baguala & Teluk Ambon'],
+  ['Antar Pulau Maluku', 'Outer Maluku Islands'],
+  ['Seram, Haruku, Saparua & Nusa Laut (serah terima di Passo)', 'Seram, Haruku, Saparua & Nusa Laut (handover in Passo)'],
+  ['Identitas & Jam WIT', 'Identity & WIT Hours'],
+  ['08.00 - 16.30 WIT', '08:00 - 16:30 WIT'],
+  ['08.00 - 12.00 WIT', '08:00 - 12:00 WIT'],
+  ['Tim Konsultan Passo', 'Passo Consultant Team'],
+  ['Konsultasi Langsung atau Jadwalkan Kunjungan', 'Direct Consultation or Showroom Visit'],
+  ['Temui tim konsultan penjualan resmi kami untuk perbandingan unit, ketersediaan warna, dan jadwal test drive di Showroom Passo.', 'Meet our official sales consultants for model comparisons, color stock updates, and scheduled test drives at Passo Showroom.'],
+  ['Kenali Tim Sales Passo', 'Meet Passo Sales Team'],
+  ['Hubungi Showroom', 'Contact Showroom'],
   ['Penjualan unit baru, perawatan bengkel resmi, dan ketersediaan suku cadang asli terintegrasi di kawasan Passo.', 'New car sales, official workshop maintenance, and genuine spare parts integrated in Passo, Ambon.'],
   ['Sejarah resmi perusahaan dan foto showroom asli akan ditambahkan setelah konfirmasi pihak dealer.', 'Official company history and authentic showroom photography will be added upon dealer confirmation.'],
   ['Pusat Daihatsu Ambon', 'Ambon Daihatsu Center'],
@@ -479,7 +510,7 @@ export function applyTranslations(root = document) {
 
   // Walk visible static & heading elements without ever corrupting SVGs or child [data-i18n] nodes
   const textCandidates = root.querySelectorAll(
-    'h1, h2, h3, p, a, button, li, dt, dd, th, td, label, span.eyebrow, span.sales-count-pill, span.sales-toolbar-sub, span.vw-drag-hint, .porsche-hero-tag, .btn > span, .btn-porsche-hero > span, .hero-seg-name, .breadcrumbs span, .mega-eyebrow, .regional-tab-copy strong, .regional-tab-copy span, .doc-strip-item > span, .sb-tag, .sb-cell-title, .sb-mini-foot, .sb-mini-sub, .sb-link-row, .sb-kicker-light, .sb-tenor-tag, .sb-readout-cap, .sb-calc-cta > span, .sb-gauge-meta span, .sb-t-chip > span, .sb-micro-label, .sb-slot-badge, .sb-capability-pills span, .sb-card-action-bar > span, .sb-mini-tags span, .sb-glass-tag, .sb-num-lbl, .pano-tag, .pano-spec, .tool-medallion strong, .tool-medallion span, .svc-chip, .svc-title, .svc-desc, .katalog-compare-badge, .sim-side-sub, .vdp-sec-cap, .mini-label, .sim-bar-legend span, .sim-calc-note, .price-footnote'
+    'h1, h2, h3, p, a, button, li, dt, dd, th, td, label, span.eyebrow, span.sales-count-pill, span.sales-toolbar-sub, span.vw-drag-hint, .porsche-hero-tag, .btn > span, .btn-porsche-hero > span, .hero-seg-name, .breadcrumbs span, .mega-eyebrow, .regional-tab-copy strong, .regional-tab-copy span, .doc-strip-item > span, .sb-tag, .sb-cell-title, .sb-mini-foot, .sb-mini-sub, .sb-link-row, .sb-kicker-light, .sb-tenor-tag, .sb-readout-cap, .sb-calc-cta > span, .sb-gauge-meta span, .sb-t-chip > span, .sb-micro-label, .sb-slot-badge, .sb-capability-pills span, .sb-card-action-bar > span, .sb-mini-tags span, .sb-glass-tag, .sb-num-lbl, .pano-tag, .pano-spec, .tool-medallion strong, .tool-medallion span, .svc-chip, .svc-title, .svc-desc, .katalog-compare-badge, .sim-side-sub, .vdp-sec-cap, .mini-label, .sim-bar-legend span, .sim-calc-note, .price-footnote, .about-plate-kicker, .about-3s-tag, .about-reach-label'
   );
 
   textCandidates.forEach((el) => {
