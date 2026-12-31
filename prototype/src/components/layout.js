@@ -56,7 +56,8 @@ export function initLayout(activeKey = 'beranda') {
         </nav>
 
         <div class="header-right">
-          <div class="lang-switch" id="lang-switch" role="group" aria-label="Pilihan Bahasa / Language Switch">
+          <div class="lang-switch" id="lang-switch" data-lang-state="${getLang()}" role="group" aria-label="Pilihan Bahasa / Language Switch">
+            <span class="lang-switch-thumb" aria-hidden="true"></span>
             <button type="button" class="lang-btn ${getLang() === 'id' ? 'is-active' : ''}" data-set-lang="id" aria-pressed="${getLang() === 'id'}">ID</button>
             <button type="button" class="lang-btn ${getLang() === 'en' ? 'is-active' : ''}" data-set-lang="en" aria-pressed="${getLang() === 'en'}">EN</button>
           </div>
@@ -197,7 +198,8 @@ export function initLayout(activeKey = 'beranda') {
         <a href="/kontak.html" data-i18n="drawer.contact">Hubungi Kami</a>
       </nav>
       <div class="drawer-foot">
-        <div class="lang-switch lang-switch-drawer" id="mobile-lang-switch" role="group" aria-label="Pilihan Bahasa / Language Switch">
+        <div class="lang-switch lang-switch-drawer" id="mobile-lang-switch" data-lang-state="${getLang()}" role="group" aria-label="Pilihan Bahasa / Language Switch">
+          <span class="lang-switch-thumb" aria-hidden="true"></span>
           <button type="button" class="lang-btn ${getLang() === 'id' ? 'is-active' : ''}" data-set-lang="id" aria-pressed="${getLang() === 'id'}">Indonesia (ID)</button>
           <button type="button" class="lang-btn ${getLang() === 'en' ? 'is-active' : ''}" data-set-lang="en" aria-pressed="${getLang() === 'en'}">English (EN)</button>
         </div>

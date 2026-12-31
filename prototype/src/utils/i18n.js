@@ -524,6 +524,15 @@ export function applyTranslations(root = document) {
     }
   });
 
+  syncLangButtons(lang);
+}
+
+let langTransitionTimer = null;
+
+function syncLangButtons(lang) {
+  document.querySelectorAll('.lang-switch').forEach((sw) => {
+    sw.setAttribute('data-lang-state', lang);
+  });
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
     const active = btn.dataset.setLang === lang;
     btn.classList.toggle('is-active', active);
@@ -534,13 +543,42 @@ export function applyTranslations(root = document) {
 export function setLang(nextLang) {
   const normalized = nextLang === 'en' ? 'en' : 'id';
   const prev = getLang();
+  if (prev === normalized) return;
+
   try {
     localStorage.setItem(STORAGE_KEY, normalized);
   } catch {
     // ignore storage errors
   }
-  applyTranslations(document);
-  if (prev !== normalized) {
+
+  // Immediately glide the segmented thumb before page copy crossfades
+  syncLangButtons(normalized);
+
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    applyTranslations(document);
     window.dispatchEvent(new CustomEvent('ks:lang-change', { detail: { lang: normalized } }));
+    return;
   }
+
+  if (langTransitionTimer) {
+    window.clearTimeout(langTransitionTimer);
+    langTransitionTimer = null;
+  }
+
+  const root = document.documentElement;
+  root.classList.remove('is-lang-entering');
+  root.classList.add('is-lang-leaving');
+
+  langTransitionTimer = window.setTimeout(() => {
+    applyTranslations(document);
+    window.dispatchEvent(new CustomEvent('ks:lang-change', { detail: { lang: normalized } }));
+    root.classList.remove('is-lang-leaving');
+    root.classList.add('is-lang-entering');
+    void root.offsetWidth;
+    window.requestAnimationFrame(() => {
+      root.classList.remove('is-lang-entering');
+    });
+    langTransitionTimer = null;
+  }, 165);
 }
