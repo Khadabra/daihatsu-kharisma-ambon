@@ -1,12 +1,11 @@
 import EmblaCarousel from 'embla-carousel';
-import Autoplay from 'embla-carousel-autoplay';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initLayout } from '../components/layout.js';
 import { initPanoramaStrips, initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES, ARTICLES, formatRupiah } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
-import { applyTranslations, getLang } from '../utils/i18n.js';
+import { getLang } from '../utils/i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
 initLayout('beranda');
@@ -31,7 +30,7 @@ function renderHomeWit() {
 }
 renderHomeWit();
 
-// 1. Hero Full-Bleed Photographic Carousel (Embla + Synchronized Progress Rail)
+// 1. Hero Full-Bleed Infinite Conveyor Deck (GSAP Single-Timer Progress + Drag Swipe)
 const heroViewport = document.getElementById('hero-viewport');
 const heroSegBtns = Array.from(document.querySelectorAll('.hero-seg-btn'));
 const heroPrev = document.getElementById('hero-prev');
@@ -39,190 +38,268 @@ const heroNext = document.getElementById('hero-next');
 const heroCarouselEl = document.querySelector('.hero-carousel');
 
 if (heroViewport) {
-  const heroTrack = document.getElementById('hero-track');
-  const baseSlides = Array.from(heroViewport.querySelectorAll('.hero-photo-slide'));
-  const logicalCount = baseSlides.length || 3;
-
-  // Duplicate slide cycle in DOM so Embla's loop always advances seamlessly right-to-left without rewinding
-  if (heroTrack && baseSlides.length === 3) {
-    baseSlides.forEach((origSlide) => {
-      const clone = origSlide.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      const dupVideo = clone.querySelector('#hero-rocky-video');
-      if (dupVideo) dupVideo.removeAttribute('id');
-      const dupH1 = clone.querySelector('h1');
-      if (dupH1) {
-        const dupH2 = document.createElement('h2');
-        dupH2.className = dupH1.className;
-        dupH2.innerHTML = dupH1.innerHTML;
-        dupH1.replaceWith(dupH2);
-      }
-      heroTrack.appendChild(clone);
-    });
-    applyTranslations(heroTrack);
-  }
-
   const slides = Array.from(heroViewport.querySelectorAll('.hero-photo-slide'));
-  const heroVideos = Array.from(heroViewport.querySelectorAll('video.hero-bg-video'));
-  const AUTO_DELAY = 6500;
-  const plugins = reduced
-    ? []
-    : [Autoplay({ delay: AUTO_DELAY, stopOnInteraction: false, stopOnMouseEnter: true })];
-
-  const heroEmbla = EmblaCarousel(heroViewport, { loop: true, duration: 30, watchDrag: true }, plugins);
+  const totalSlides = slides.length;
+  const AUTO_DELAY = 6.5;
+  const heroVideo = document.getElementById('hero-rocky-video');
   const heroVidToggle = document.getElementById('hero-vid-toggle');
-  let heroDragged = false;
+
+  let activeIdx = 0;
+  let slideTl = null;
   let fillTween = null;
   let userPausedVideo = false;
-  let lastAnimatedRawIdx = -1;
+  let isHovering = false;
+  let introComplete = !document.getElementById('ks-loader');
 
-  const getLogicalIdx = (rawIdx) => ((rawIdx % logicalCount) + logicalCount) % logicalCount;
-  const getActiveVideo = () => slides[heroEmbla.selectedScrollSnap()]?.querySelector('video.hero-bg-video') || heroVideos[0];
-
-  if (reduced) {
-    heroVideos.forEach((v) => v.pause());
+  if (heroVideo && reduced) {
+    heroVideo.pause();
   }
 
-  heroVidToggle?.addEventListener('click', () => {
-    const activeVid = getActiveVideo();
-    if (!activeVid) return;
-    if (activeVid.paused) {
-      userPausedVideo = false;
-      activeVid.play().catch(() => {});
-      heroVidToggle.setAttribute('aria-label', 'Jeda video latar');
-      heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-    } else {
-      userPausedVideo = true;
-      heroVideos.forEach((v) => v.pause());
-      heroVidToggle.setAttribute('aria-label', 'Putar video latar');
-      heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>';
-    }
-  });
+  function syncSlideA11yAndVideo(idx) {
+    slides.forEach((s, i) => {
+      const isCurrent = i === idx;
+      s.setAttribute('aria-hidden', String(!isCurrent));
+      const link = s.querySelector('a.btn-porsche-hero');
+      if (link) link.tabIndex = isCurrent ? 0 : -1;
+    });
 
-  heroEmbla.on('pointerDown', () => {
-    heroDragged = false;
-    heroViewport.classList.add('is-dragging');
-  });
-  heroEmbla.on('scroll', () => {
-    heroDragged = true;
-  });
-  heroEmbla.on('pointerUp', () => {
-    heroViewport.classList.remove('is-dragging');
-  });
-  heroViewport.addEventListener('click', (e) => {
-    if (heroDragged && e.target.closest('a')) {
-      e.preventDefault();
-      heroDragged = false;
-    }
-  }, true);
+    const onVideoSlide = idx === 1;
+    if (heroVidToggle) heroVidToggle.hidden = !onVideoSlide;
 
-  function runHeroProgress(rawIdx) {
-    const activeIdx = getLogicalIdx(rawIdx);
+    if (heroVideo) {
+      if (onVideoSlide && !reduced && !userPausedVideo) {
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    }
+  }
+
+  function runHeroProgress(idx) {
     if (fillTween) {
       fillTween.kill();
       fillTween = null;
     }
+
     heroSegBtns.forEach((btn, i) => {
       const fill = btn.querySelector('.hero-seg-fill');
-      const isActive = i === activeIdx;
+      const isActive = i === idx;
       btn.classList.toggle('is-active', isActive);
       btn.setAttribute('aria-selected', String(isActive));
       if (fill) {
         gsap.set(fill, { scaleX: isActive && reduced ? 1 : 0, transformOrigin: 'left center' });
       }
     });
-    if (!reduced) {
-      const activeFill = heroSegBtns[activeIdx]?.querySelector('.hero-seg-fill');
-      if (activeFill) {
-        fillTween = gsap.fromTo(
-          activeFill,
-          { scaleX: 0 },
-          { scaleX: 1, duration: AUTO_DELAY / 1000, ease: 'none' }
-        );
+
+    if (reduced || !introComplete || totalSlides <= 1) return;
+
+    const activeFill = heroSegBtns[idx]?.querySelector('.hero-seg-fill');
+    if (!activeFill) return;
+
+    fillTween = gsap.fromTo(
+      activeFill,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: AUTO_DELAY,
+        ease: 'none',
+        onComplete: () => {
+          goToSlide((activeIdx + 1) % totalSlides, 1);
+        }
       }
+    );
+
+    if (isHovering || document.hidden) {
+      fillTween.pause();
     }
   }
 
-  function animateActiveHeroSlide(rawIdx) {
-    const logIdx = getLogicalIdx(rawIdx);
+  function goToSlide(targetIdx, dir = 1) {
+    if (totalSlides <= 1) return;
+    const nextIdx = ((targetIdx % totalSlides) + totalSlides) % totalSlides;
+
+    if (nextIdx === activeIdx) {
+      runHeroProgress(activeIdx);
+      return;
+    }
+
+    if (slideTl) {
+      slideTl.kill();
+      slideTl = null;
+    }
+
+    const prevIdx = activeIdx;
+    activeIdx = nextIdx;
+
     slides.forEach((s, i) => {
-      const isActive = i === rawIdx;
-      s.setAttribute('aria-hidden', String(!isActive));
-      const link = s.querySelector('a.btn-porsche-hero');
-      if (link) link.tabIndex = isActive ? 0 : -1;
-    });
-
-    const isVideoSlide = logIdx === 1;
-    if (heroVidToggle) heroVidToggle.hidden = !isVideoSlide;
-
-    heroVideos.forEach((v) => {
-      const ownsActive = v.closest('.hero-photo-slide') === slides[rawIdx];
-      if (ownsActive && isVideoSlide && !reduced && !userPausedVideo) {
-        v.play().catch(() => {});
-      } else {
-        v.pause();
+      if (i !== prevIdx && i !== nextIdx) {
+        gsap.set(s, { xPercent: 100, autoAlpha: 0, zIndex: 1 });
       }
     });
 
-    if (reduced || rawIdx === lastAnimatedRawIdx) return;
-    lastAnimatedRawIdx = rawIdx;
-    const slide = slides[rawIdx];
-    if (!slide) return;
-    const img = slide.querySelector('img.hero-bg-photo');
-    const copy = slide.querySelector('.hero-photo-copy');
-    if (img) {
-      gsap.fromTo(img, { scale: 1.05 }, { scale: 1, duration: 1.15, ease: 'power3.out', overwrite: 'auto' });
+    syncSlideA11yAndVideo(nextIdx);
+    runHeroProgress(nextIdx);
+
+    const outSlide = slides[prevIdx];
+    const inSlide = slides[nextIdx];
+
+    if (reduced) {
+      gsap.set(outSlide, { autoAlpha: 0, xPercent: 100, zIndex: 1 });
+      gsap.set(inSlide, { autoAlpha: 1, xPercent: 0, zIndex: 2 });
+      return;
     }
-    if (copy) {
-      gsap.fromTo(copy, { opacity: 0.2, y: 14 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', overwrite: 'auto' });
+
+    const forward = dir >= 0;
+    gsap.set(outSlide, { autoAlpha: 1, xPercent: 0, zIndex: 2 });
+    gsap.set(inSlide, { autoAlpha: 1, xPercent: forward ? 100 : -100, zIndex: 3 });
+
+    const inCopy = inSlide.querySelector('.hero-photo-copy');
+    slideTl = gsap.timeline({
+      onComplete: () => {
+        gsap.set(outSlide, { autoAlpha: 0, xPercent: 100, zIndex: 1 });
+        gsap.set(inSlide, { xPercent: 0, zIndex: 2 });
+        slideTl = null;
+      }
+    });
+
+    slideTl.to(outSlide, {
+      xPercent: forward ? -100 : 100,
+      duration: 0.62,
+      ease: 'power3.inOut',
+      force3D: true
+    }, 0);
+
+    slideTl.to(inSlide, {
+      xPercent: 0,
+      duration: 0.62,
+      ease: 'power3.inOut',
+      force3D: true
+    }, 0);
+
+    if (inCopy) {
+      slideTl.fromTo(
+        inCopy,
+        { opacity: 0.25, y: 12 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
+        0.14
+      );
     }
   }
 
-  const onHeroSelect = () => {
-    const idx = heroEmbla.selectedScrollSnap();
-    runHeroProgress(idx);
-    animateActiveHeroSlide(idx);
-  };
+  // Park slides cleanly on boot (Slide 1 at xPercent: 0 without zoom-in)
+  slides.forEach((s, i) => {
+    gsap.set(s, {
+      xPercent: i === 0 ? 0 : 100,
+      autoAlpha: i === 0 ? 1 : 0,
+      zIndex: i === 0 ? 2 : 1
+    });
+  });
+  syncSlideA11yAndVideo(0);
+  runHeroProgress(0);
 
-  const resetHeroAutoplay = () => {
-    const ap = heroEmbla.plugins()?.autoplay;
-    if (ap && typeof ap.reset === 'function') ap.reset();
-  };
+  if (!introComplete) {
+    const startAfterIntro = () => {
+      if (introComplete) return;
+      introComplete = true;
+      runHeroProgress(activeIdx);
+    };
+    window.addEventListener('ks:page-revealed', startAfterIntro, { once: true });
+    setTimeout(startAfterIntro, 1800);
+  }
 
-  heroEmbla.on('select', onHeroSelect);
-  onHeroSelect();
+  heroVidToggle?.addEventListener('click', () => {
+    if (!heroVideo) return;
+    if (heroVideo.paused) {
+      userPausedVideo = false;
+      heroVideo.play().catch(() => {});
+      heroVidToggle.setAttribute('aria-label', 'Jeda video latar');
+      heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    } else {
+      userPausedVideo = true;
+      heroVideo.pause();
+      heroVidToggle.setAttribute('aria-label', 'Putar video latar');
+      heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>';
+    }
+  });
 
-  window.addEventListener('ks:page-revealed', () => {
-    runHeroProgress(heroEmbla.selectedScrollSnap());
-    resetHeroAutoplay();
-  }, { once: true });
+  heroPrev?.addEventListener('click', () => goToSlide(activeIdx - 1, -1));
+  heroNext?.addEventListener('click', () => goToSlide(activeIdx + 1, 1));
 
-  heroPrev?.addEventListener('click', () => { heroEmbla.scrollPrev(); resetHeroAutoplay(); });
-  heroNext?.addEventListener('click', () => { heroEmbla.scrollNext(); resetHeroAutoplay(); });
   heroSegBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const targetLog = Number(btn.dataset.slide);
-      const curRaw = heroEmbla.selectedScrollSnap();
-      const curLog = getLogicalIdx(curRaw);
-      if (curLog === targetLog) {
-        resetHeroAutoplay();
+      const targetIdx = Number(btn.dataset.slide);
+      if (targetIdx === activeIdx) {
+        runHeroProgress(activeIdx);
         return;
       }
-      const fwdSteps = (targetLog - curLog + logicalCount) % logicalCount;
-      if (fwdSteps === 1) {
-        heroEmbla.scrollNext();
-      } else if (fwdSteps === logicalCount - 1) {
-        heroEmbla.scrollPrev();
-      } else {
-        heroEmbla.scrollTo((curRaw + fwdSteps) % slides.length);
-      }
-      resetHeroAutoplay();
+      let dir = targetIdx > activeIdx ? 1 : -1;
+      if (activeIdx === totalSlides - 1 && targetIdx === 0) dir = 1;
+      else if (activeIdx === 0 && targetIdx === totalSlides - 1) dir = -1;
+      goToSlide(targetIdx, dir);
     });
   });
 
+  // Pointer drag / swipe support across desktop mouse & mobile touch
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let isPointerDown = false;
+  let didSwipe = false;
+
+  heroViewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isPointerDown = true;
+    didSwipe = false;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    heroViewport.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isPointerDown) return;
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
+      didSwipe = true;
+    }
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    heroViewport.classList.remove('is-dragging');
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+      goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1, dx < 0 ? 1 : -1);
+    }
+  });
+
+  window.addEventListener('pointercancel', () => {
+    isPointerDown = false;
+    heroViewport.classList.remove('is-dragging');
+  });
+
+  heroViewport.addEventListener('click', (e) => {
+    if (didSwipe && e.target.closest('a')) {
+      e.preventDefault();
+      didSwipe = false;
+    }
+  }, true);
+
   if (!reduced && heroCarouselEl) {
-    heroCarouselEl.addEventListener('mouseenter', () => fillTween && fillTween.pause());
-    heroCarouselEl.addEventListener('mouseleave', () => fillTween && fillTween.resume());
+    heroCarouselEl.addEventListener('mouseenter', () => {
+      isHovering = true;
+      if (fillTween) fillTween.pause();
+    });
+    heroCarouselEl.addEventListener('mouseleave', () => {
+      isHovering = false;
+      if (fillTween) fillTween.resume();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!fillTween) return;
+      if (document.hidden) fillTween.pause();
+      else if (!isHovering) fillTween.resume();
+    });
   }
 }
 

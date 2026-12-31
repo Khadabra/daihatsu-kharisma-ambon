@@ -42,7 +42,8 @@
 }
 
 .embla__container.hero-track {
-  display: flex;
+  position: relative;
+  display: block;
   touch-action: pan-y pinch-zoom;
 }
 
@@ -51,10 +52,10 @@
 }
 
 .hero-porsche-content {
-  min-height: clamp(540px, 78vh, 760px);
+  height: 100%;
   display: flex;
   align-items: flex-end;
-  padding-block: 48px 116px;
+  padding-block: 48px 112px;
 }
 
 .hero-porsche-copy {
