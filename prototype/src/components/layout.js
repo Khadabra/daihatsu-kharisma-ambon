@@ -2,6 +2,7 @@ import { DEALER, FAQS, VEHICLES, buildWhatsAppUrl } from '../data/dealer-data.js
 import { initMotion } from './motion.js';
 import { initPageTransition } from './page-transition.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
+import { applyTranslations, getLang, setLang } from '../utils/i18n.js';
 
 function renderMegaCars(filterCat = 'all') {
   const list = filterCat === 'all' ? VEHICLES : VEHICLES.filter((v) => v.category === filterCat);
@@ -37,23 +38,28 @@ export function initLayout(activeKey = 'beranda') {
 
         <nav class="nav-desktop nav-center" aria-label="Navigasi utama">
           <button type="button" class="nav-link mega-trigger ${isModel ? 'is-active' : ''}" data-mega="mega-models" aria-expanded="false" aria-controls="mega-models">
-            <span>Model Mobil</span>
+            <span data-i18n="nav.models">Model Mobil</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <button type="button" class="nav-link mega-trigger ${isService ? 'is-active' : ''}" data-mega="mega-services" aria-expanded="false" aria-controls="mega-services">
-            <span>Layanan</span>
+            <span data-i18n="nav.services">Layanan</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <a href="/tim-sales.html" class="${cls('tim-sales')}">Tim Sales</a>
-          <a href="/berita.html" class="${cls('berita')}">Berita</a>
+          <a href="/tim-sales.html" class="${cls('tim-sales')}" data-i18n="nav.sales">Tim Sales</a>
+          <a href="/gallery-delivery.html" class="${cls('gallery-delivery')}" data-i18n="nav.delivery">Gallery Delivery</a>
+          <a href="/berita.html" class="${cls('berita')}" data-i18n="nav.news">Berita</a>
           <button type="button" class="nav-link mega-trigger ${isDealer ? 'is-active' : ''}" data-mega="mega-dealer" aria-expanded="false" aria-controls="mega-dealer">
-            <span>Dealer</span>
+            <span data-i18n="nav.dealer">Dealer</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
         </nav>
 
         <div class="header-right">
-          <a href="/kontak.html" class="btn btn-primary btn-sm nav-cta-btn">Hubungi Kami</a>
+          <div class="lang-switch" id="lang-switch" role="group" aria-label="Pilihan Bahasa / Language Switch">
+            <button type="button" class="lang-btn ${getLang() === 'id' ? 'is-active' : ''}" data-set-lang="id" aria-pressed="${getLang() === 'id'}">ID</button>
+            <button type="button" class="lang-btn ${getLang() === 'en' ? 'is-active' : ''}" data-set-lang="en" aria-pressed="${getLang() === 'en'}">EN</button>
+          </div>
+          <a href="/kontak.html" class="btn btn-primary btn-sm nav-cta-btn" data-i18n="nav.contact">Hubungi Kami</a>
           <button type="button" class="mobile-menu-btn" id="mobile-open" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
@@ -182,14 +188,19 @@ export function initLayout(activeKey = 'beranda') {
         <a href="/simulasi.html">Simulasi Kredit &amp; Trade-In</a>
         <a href="/servis.html">Servis &amp; Bengkel Resmi</a>
         <a href="/kontak.html?topik=Jadwal+Test+Drive">Jadwal Test Drive</a>
-        <span class="drawer-group-title">Dealer</span>
-        <a href="/tim-sales.html">Tim Sales</a>
-        <a href="/lokasi.html">Lokasi Showroom</a>
-        <a href="/berita.html">Berita &amp; Panduan</a>
-        <a href="/tentang.html">Tentang Kami</a>
-        <a href="/kontak.html">Hubungi Kami</a>
+        <span class="drawer-group-title" data-i18n="drawer.dealer">Dealer</span>
+        <a href="/tim-sales.html" data-i18n="drawer.sales">Tim Sales</a>
+        <a href="/gallery-delivery.html" data-i18n="drawer.delivery">Gallery Delivery</a>
+        <a href="/lokasi.html" data-i18n="drawer.loc">Lokasi Showroom</a>
+        <a href="/berita.html" data-i18n="drawer.news">Berita &amp; Panduan</a>
+        <a href="/tentang.html" data-i18n="drawer.about">Tentang Kami</a>
+        <a href="/kontak.html" data-i18n="drawer.contact">Hubungi Kami</a>
       </nav>
       <div class="drawer-foot">
+        <div class="lang-switch lang-switch-drawer" id="mobile-lang-switch" role="group" aria-label="Pilihan Bahasa / Language Switch">
+          <button type="button" class="lang-btn ${getLang() === 'id' ? 'is-active' : ''}" data-set-lang="id" aria-pressed="${getLang() === 'id'}">Indonesia (ID)</button>
+          <button type="button" class="lang-btn ${getLang() === 'en' ? 'is-active' : ''}" data-set-lang="en" aria-pressed="${getLang() === 'en'}">English (EN)</button>
+        </div>
         <a href="${DEALER.phoneHref}" class="btn btn-outline btn-full">${DEALER.phone}</a>
       </div>
     </aside>
@@ -212,8 +223,9 @@ export function initLayout(activeKey = 'beranda') {
           <a href="/katalog.html">Model Mobil</a>
           <a href="/simulasi.html">Simulasi Kredit</a>
           <a href="/servis.html">Servis &amp; Bengkel</a>
-          <a href="/tim-sales.html">Tim Sales</a>
-          <a href="/lokasi.html">Lokasi Showroom</a>
+          <a href="/tim-sales.html" data-i18n="nav.sales">Tim Sales</a>
+          <a href="/gallery-delivery.html" data-i18n="nav.delivery">Gallery Delivery</a>
+          <a href="/lokasi.html" data-i18n="drawer.loc">Lokasi Showroom</a>
           <a href="/berita.html">Berita &amp; Panduan</a>
           <a href="/tentang.html">Tentang Kami</a>
           <a href="/kontak.html">Hubungi Kami</a>
@@ -718,6 +730,14 @@ export function initLayout(activeKey = 'beranda') {
     }
   });
 
+  // Bilingual Language Switcher (ID / EN)
+  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setLang(btn.dataset.setLang);
+    });
+  });
+
+  applyTranslations(document);
   initMotion();
   initPageTransition();
 }

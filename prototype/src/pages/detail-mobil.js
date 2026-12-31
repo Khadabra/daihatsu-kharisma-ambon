@@ -3,6 +3,7 @@ import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES, formatRupiah, getColorsForVehicle } from '../data/dealer-data.js';
 import { saveLastInterest, copyTextToClipboard } from '../utils/human-logic.js';
+import { getLang, applyTranslations } from '../utils/i18n.js';
 
 initLayout('detail');
 
@@ -232,10 +233,16 @@ function applyVisualVehicleColor(colorObj) {
   pre.src = targetSrc;
 
   if (pillText) {
-    pillText.textContent = isDefault ? `Warna Standar: ${colorObj.name}` : `Warna Dipilih: ${colorObj.name}`;
+    const en = getLang() === 'en';
+    pillText.textContent = isDefault
+      ? `${en ? 'Standard Color' : 'Warna Standar'}: ${colorObj.name}`
+      : `${en ? 'Selected Color' : 'Warna Dipilih'}: ${colorObj.name}`;
   }
   if (noteEl) {
-    noteEl.textContent = `Menampilkan pratinjau ${colorObj.name}. Ketersediaan stok warna final dikonfirmasi tim sales Passo.`;
+    const en = getLang() === 'en';
+    noteEl.textContent = en
+      ? `Previewing ${colorObj.name}. Final unit color stock is confirmed with our Passo sales team.`
+      : `Menampilkan pratinjau ${colorObj.name}. Ketersediaan stok warna final dikonfirmasi tim sales Passo.`;
   }
 }
 
@@ -243,10 +250,12 @@ const colorBox = document.getElementById('vdp-color-box');
 function renderColorPicker() {
   if (!colorBox) return;
   const activeObj = colors.find((c) => c.name === pickedColor) || colors[0];
+  const isDefault = pickedColor === defaultColorName;
+  const en = getLang() === 'en';
   colorBox.innerHTML = `
     <div class="vdp-stage-color-meta">
       <span class="vdp-stage-dot" id="vdp-stage-color-deck-dot" style="background:${activeObj?.hex || '#f4f4f2'}"></span>
-      <span id="vdp-stage-color-text">Warna Standar: ${pickedColor}</span>
+      <span id="vdp-stage-color-text">${isDefault ? (en ? 'Standard Color' : 'Warna Standar') : (en ? 'Selected Color' : 'Warna Dipilih')}: ${pickedColor}</span>
     </div>
     <div class="vdp-stage-swatch-row" role="radiogroup" aria-label="Pilih warna unit langsung">
       ${colors.map((c) => {
@@ -266,7 +275,7 @@ function renderColorPicker() {
         `;
       }).join('')}
     </div>
-    <p class="vdp-stage-color-note" id="vdp-color-note">Menampilkan pratinjau ${pickedColor}. Ketersediaan stok warna final dikonfirmasi tim sales Passo.</p>
+    <p class="vdp-stage-color-note" id="vdp-color-note">${getLang() === 'en' ? `Previewing ${pickedColor}. Final unit color stock is confirmed with our Passo sales team.` : `Menampilkan pratinjau ${pickedColor}. Ketersediaan stok warna final dikonfirmasi tim sales Passo.`}</p>
   `;
 
   colorBox.querySelectorAll('.vdp-stage-swatch-btn').forEach((btn) => {
@@ -573,3 +582,8 @@ if (related) {
 }
 
 requestAnimationFrame(() => initScrollChoreography());
+
+window.addEventListener('ks:lang-change', () => {
+  renderColorPicker();
+  applyTranslations(document);
+});

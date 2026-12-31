@@ -11,6 +11,7 @@ export default defineConfig({
         simulasi: resolve(__dirname, 'simulasi.html'),
         servis: resolve(__dirname, 'servis.html'),
         timSales: resolve(__dirname, 'tim-sales.html'),
+        galleryDelivery: resolve(__dirname, 'gallery-delivery.html'),
         lokasi: resolve(__dirname, 'lokasi.html'),
         berita: resolve(__dirname, 'berita.html'),
         artikel: resolve(__dirname, 'artikel.html'),

@@ -13,7 +13,13 @@
 .nav-center {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.nav-center .nav-link {
+  padding: 8px 11px;
+  white-space: nowrap;
 }
 
 .header-right {
@@ -21,6 +27,50 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+  min-height: 28px;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.is-active {
+  background: var(--dark);
+  color: #ffffff;
+}
+
+.lang-switch-drawer {
+  width: 100%;
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.lang-switch-drawer .lang-btn {
+  min-height: 38px;
+  font-size: 0.8rem;
 }
 
 .mega-trigger svg {
@@ -796,7 +846,7 @@
 }
 
 /* Responsive Header & Tahap 3 */
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .nav-center,
   .nav-cta-btn {
     display: none;

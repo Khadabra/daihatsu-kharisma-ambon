@@ -1,8 +1,9 @@
 import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
-import { SALES_TEAM, DELIVERY_GALLERY, VEHICLES, DEALER, buildWhatsAppUrl } from '../data/dealer-data.js';
+import { SALES_TEAM, VEHICLES, DEALER, buildWhatsAppUrl } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus, getLastInterest, copyTextToClipboard, escapeHtml } from '../utils/human-logic.js';
+import { getLang } from '../utils/i18n.js';
 
 initLayout('tim-sales');
 
@@ -39,10 +40,14 @@ if (heroInterest && last) {
 const grid = document.getElementById('sales-page-grid');
 
 function renderGridCard(s) {
+  const isEn = getLang() === 'en';
+  const roleText = isEn ? 'Sales Consultant' : s.role;
+  const showroomText = isEn ? 'Passo Showroom, Ambon' : (s.showroom || 'Showroom Passo, Ambon');
+  const ctaText = isEn ? 'Contact' : 'Hubungi';
   return `
-    <article class="sales-member-card sales-card-opsi-b" data-sales-card="${s.id}" data-open-wa="${s.id}" tabindex="0" role="button" aria-label="Hubungi ${escapeHtml(s.name)} via WhatsApp">
+    <article class="sales-member-card sales-card-opsi-b" data-sales-card="${s.id}" data-open-wa="${s.id}" tabindex="0" role="button" aria-label="${ctaText} ${escapeHtml(s.name)} via WhatsApp">
       <div class="sales-member-media is-portrait">
-        <img src="${s.image}" alt="${escapeHtml(s.name)} - ${escapeHtml(s.role)}" width="800" height="1000" loading="lazy">
+        <img src="${s.image}" alt="${escapeHtml(s.name)} - ${escapeHtml(roleText)}" width="800" height="1000" loading="lazy">
         <div class="sales-card-badges">
           <span class="sales-idx-pill">${s.index}</span>
         </div>
@@ -51,15 +56,15 @@ function renderGridCard(s) {
       <div class="sales-member-body">
         <div class="sales-member-head">
           <h3>${escapeHtml(s.name)}</h3>
-          <p class="sales-member-role">${escapeHtml(s.role)}</p>
+          <p class="sales-member-role">${escapeHtml(roleText)}</p>
         </div>
 
         <div class="sales-member-foot">
           <div class="sales-member-cov">
-            <span>${escapeHtml(s.showroom || 'Showroom Passo, Ambon')}</span>
+            <span>${escapeHtml(showroomText)}</span>
           </div>
           <span class="sales-member-cta">
-            <span>Hubungi</span>
+            <span>${ctaText}</span>
             <span class="sales-member-arrow" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
@@ -238,55 +243,6 @@ document.addEventListener('keydown', (e) => {
 
 renderRoster();
 
-// 4B. Gallery Delivery Section (Achievement Serah Terima Unit Ambon)
-const delivGrid = document.getElementById('delivery-grid');
-const delivTabs = Array.from(document.querySelectorAll('#delivery-filters .deliv-tab'));
-
-function renderDeliveryGallery(cat = 'all', animate = false) {
-  if (!delivGrid) return;
-  const items = cat === 'all' ? DELIVERY_GALLERY : DELIVERY_GALLERY.filter((d) => d.category === cat);
-  delivGrid.innerHTML = items.map((d) => `
-    <article class="delivery-card">
-      <div class="delivery-media">
-        <img src="${d.image}" alt="${escapeHtml(d.title)}" width="960" height="720" loading="lazy">
-        <span class="delivery-badge">${escapeHtml(d.model)}</span>
-      </div>
-      <div class="delivery-body">
-        <span class="delivery-cat">${escapeHtml(d.categoryLabel)}</span>
-        <h3>${escapeHtml(d.title)}</h3>
-        <p class="delivery-caption">${escapeHtml(d.caption)}</p>
-        <div class="delivery-foot">
-          <span>Pendamping: <strong>${escapeHtml(d.salesName)}</strong></span>
-          <span>Showroom Passo</span>
-        </div>
-      </div>
-    </article>
-  `).join('');
-
-  if (animate && !reduced) {
-    gsap.fromTo(
-      delivGrid.children,
-      { opacity: 0.01, y: 16 },
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.055, ease: 'power3.out', clearProps: 'transform,opacity' }
-    );
-  }
-}
-
-if (delivGrid) {
-  renderDeliveryGallery('all', false);
-  delivTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.dfilter || 'all';
-      delivTabs.forEach((t) => {
-        const a = t === tab;
-        t.classList.toggle('is-active', a);
-        t.setAttribute('aria-selected', String(a));
-      });
-      renderDeliveryGallery(cat, true);
-    });
-  });
-}
-
 // 5. Interactive 2-Column Single-Showroom Service Scope Selector
 const REGIONS = [
   {
@@ -413,5 +369,9 @@ if (regionalTabs.length && regionalPanel) {
     });
   });
 }
+
+window.addEventListener('ks:lang-change', () => {
+  renderRoster();
+});
 
 requestAnimationFrame(() => initScrollChoreography());
