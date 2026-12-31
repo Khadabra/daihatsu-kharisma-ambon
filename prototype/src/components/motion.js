@@ -234,21 +234,68 @@ export function initPanoramaStrips(containerEl) {
           });
         }
         if (expand) {
+          gsap.killTweensOf(expand);
           if (active) {
+            gsap.set(expand, { height: 'auto', paddingTop: 6 });
             gsap.fromTo(
               expand,
               { opacity: 0, y: 14 },
               { opacity: 1, y: 0, duration: 0.45, delay: 0.16, ease: 'power3.out', overwrite: 'auto' }
             );
           } else {
-            gsap.killTweensOf(expand);
-            gsap.set(expand, { opacity: 0, y: 10 });
+            gsap.set(expand, { opacity: 0, y: 10, height: 0, paddingTop: 0 });
+          }
+        }
+      } else if (!reduced && animate && !isDesktop) {
+        panel.style.flexGrow = '';
+        if (bg) {
+          gsap.to(bg, {
+            scale: active ? 1.0 : 1.08,
+            duration: 0.58,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+        }
+        if (expand) {
+          gsap.killTweensOf(expand);
+          if (active) {
+            gsap.fromTo(
+              expand,
+              { height: 0, opacity: 0, y: 10, paddingTop: 0 },
+              {
+                height: 'auto',
+                opacity: 1,
+                y: 0,
+                paddingTop: 6,
+                duration: 0.46,
+                ease: 'power3.out',
+                clearProps: 'height,transform',
+                onComplete: () => ScrollTrigger.refresh()
+              }
+            );
+          } else {
+            gsap.to(expand, {
+              height: 0,
+              opacity: 0,
+              y: 6,
+              paddingTop: 0,
+              duration: 0.34,
+              ease: 'power2.inOut',
+              overwrite: 'auto'
+            });
           }
         }
       } else {
         panel.style.flexGrow = isDesktop ? (active ? '3.2' : '1') : '';
         if (bg) gsap.set(bg, { scale: active ? 1 : 1.08 });
-        if (expand) gsap.set(expand, { opacity: active ? 1 : 0, y: active ? 0 : 10 });
+        if (expand) {
+          gsap.set(expand, {
+            height: active ? 'auto' : 0,
+            opacity: active ? 1 : 0,
+            y: active ? 0 : 10,
+            paddingTop: active ? 6 : 0
+          });
+        }
       }
     });
   }

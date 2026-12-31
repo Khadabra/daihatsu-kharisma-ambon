@@ -104,7 +104,7 @@ function playPageEntrance() {
   if (isReducedMotion()) return;
   const targets = [];
   const crumbs = document.querySelector('.breadcrumbs');
-  const title = document.querySelector('.hero-photo-copy, .subpage-title, .vdp-copy-col, .article-head');
+  const title = document.querySelector('.subpage-title, .vdp-copy-col, .article-head');
   const subRight = document.querySelector('.sales-head-right, .subpage-counter');
   const metricOrSubbar = document.querySelector('.arch-metric-bar, .sticky-subbar');
   const firstFoldBody = document.querySelector(
@@ -120,13 +120,14 @@ function playPageEntrance() {
   if (!targets.length) return;
   gsap.fromTo(
     targets,
-    { opacity: 0.01, y: 22 },
+    { opacity: 0.01, y: 20 },
     {
       opacity: 1,
       y: 0,
-      duration: 0.66,
-      stagger: 0.055,
+      duration: 0.62,
+      stagger: 0.05,
       ease: 'power3.out',
+      force3D: true,
       clearProps: 'transform,opacity',
       overwrite: 'auto'
     }
@@ -175,9 +176,6 @@ export function initPageTransition() {
     if (introFinished) return;
     introFinished = true;
     sessionStorage.setItem('ks_intro_done', '1');
-    document.documentElement.classList.remove('ks-intro-lock');
-    document.body.style.overflow = '';
-    if (window.__ksLenis) window.__ksLenis.start();
 
     const shutterTop = document.getElementById('ks-shutter-top');
     const shutterBot = document.getElementById('ks-shutter-bot');
@@ -197,6 +195,9 @@ export function initPageTransition() {
         loader.hidden = true;
         loader.style.background = '';
         loader.style.pointerEvents = '';
+        document.documentElement.classList.remove('ks-intro-lock');
+        document.body.style.overflow = '';
+        if (window.__ksLenis) window.__ksLenis.start();
         ScrollTrigger.refresh();
         window.dispatchEvent(new CustomEvent('ks:page-revealed'));
       }
@@ -209,7 +210,7 @@ export function initPageTransition() {
     if (horizonTrack) {
       revealTl.to(
         horizonTrack,
-        { opacity: 0, scaleX: 0.4, duration: 0.16, ease: 'power2.in' },
+        { opacity: 0, scaleX: 0.35, duration: 0.18, ease: 'power2.inOut', force3D: true },
         0
       );
     }
@@ -217,7 +218,7 @@ export function initPageTransition() {
     if (logoFrame) {
       revealTl.to(
         logoFrame,
-        { opacity: 0, y: -8, scale: 1.02, duration: 0.22, ease: 'power2.inOut' },
+        { opacity: 0, y: -10, scale: 0.98, duration: 0.22, ease: 'power2.inOut', force3D: true },
         0.02
       );
     }
@@ -227,20 +228,20 @@ export function initPageTransition() {
         .fromTo(
           centerSeam,
           { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 0.9, duration: 0.26, ease: 'power3.out' },
-          0.2
+          { scaleX: 1, opacity: 0.85, duration: 0.22, ease: 'power3.out', force3D: true },
+          0.08
         )
-        .to(centerSeam, { opacity: 0, duration: 0.18, ease: 'power2.out' }, 0.36);
+        .to(centerSeam, { opacity: 0, duration: 0.20, ease: 'power2.out' }, 0.24);
     }
 
-    revealTl.call(() => playPageEntrance(), null, 0.38);
+    revealTl.call(() => playPageEntrance(), null, 0.22);
 
     if (shutterTop && shutterBot) {
       revealTl
-        .to(shutterTop, { yPercent: -102, duration: durationSec, ease: 'expo.inOut' }, 0.36)
-        .to(shutterBot, { yPercent: 102, duration: durationSec, ease: 'expo.inOut' }, 0.36);
+        .to(shutterTop, { yPercent: -102, duration: durationSec, ease: 'power4.inOut', force3D: true }, 0.16)
+        .to(shutterBot, { yPercent: 102, duration: durationSec, ease: 'power4.inOut', force3D: true }, 0.16);
     } else {
-      revealTl.to(loader, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.36);
+      revealTl.to(loader, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.16);
     }
   }
 

@@ -174,7 +174,7 @@ const catTabs = Array.from(document.querySelectorAll('#katalog .cat-tab'));
 
 let catalogEmbla = null;
 
-function renderCatalogCards(filterCat) {
+function renderCatalogCards(filterCat, immediate = false) {
   if (!catalogTrack) return;
   const list = filterCat === 'all' ? VEHICLES : VEHICLES.filter((v) => v.category === filterCat);
   catalogTrack.innerHTML = list.map((v) => `
@@ -209,11 +209,32 @@ function renderCatalogCards(filterCat) {
 
   if (!reduced) {
     const cards = catalogTrack.querySelectorAll('.vw-car-card');
-    gsap.fromTo(
-      cards,
-      { opacity: 0.01, y: 14 },
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.045, ease: 'power3.out', clearProps: 'transform,opacity' }
-    );
+    if (immediate) {
+      gsap.fromTo(
+        cards,
+        { opacity: 0.01, y: 16, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.045, ease: 'power3.out', force3D: true, clearProps: 'transform,opacity' }
+      );
+    } else {
+      gsap.set(cards, { opacity: 0.01, y: 26, scale: 0.96 });
+      ScrollTrigger.create({
+        trigger: catalogViewport,
+        start: 'top 86%',
+        once: true,
+        onEnter: () => {
+          gsap.to(cards, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.62,
+            stagger: 0.06,
+            ease: 'power3.out',
+            force3D: true,
+            clearProps: 'transform,opacity'
+          });
+        }
+      });
+    }
   }
 }
 
@@ -269,7 +290,7 @@ catTabs.forEach((tab) => {
       x.classList.toggle('is-active', active);
       x.setAttribute('aria-selected', String(active));
     });
-    renderCatalogCards(cat);
+    renderCatalogCards(cat, true);
   });
 });
 

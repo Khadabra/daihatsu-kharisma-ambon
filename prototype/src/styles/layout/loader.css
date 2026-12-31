@@ -24,7 +24,7 @@ html.ks-intro-lock body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  animation: ksLoaderSafety 0.4s ease 3.8s forwards;
+  animation: ksLoaderSafety 0.4s ease 6s forwards;
 }
 
 .ks-loader.is-done,

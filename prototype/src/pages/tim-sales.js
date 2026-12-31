@@ -262,13 +262,13 @@ document.addEventListener('keydown', (e) => {
 
 renderRoster();
 
-// 5. Interactive 2-Column Regional Selector
+// 5. Interactive 2-Column Single-Showroom Service Scope Selector
 const REGIONS = [
   {
-    code: 'AREA 01 · PUSAT 3S PASSO',
+    code: 'LOKASI TUNGGAL · SHOWROOM 3S PASSO',
     badge: 'Showroom & Test Drive',
-    title: 'Showroom Resmi Passo, Kecamatan Baguala',
-    desc: 'Lihat langsung unit display SUV, MPV, Hatchback, dan Gran Max di Jl. Laksdya Leo Wattimena, lengkap dengan jalur uji kendara dan ruang konsultasi kredit.',
+    title: 'Showroom Resmi Daihatsu Passo, Ambon',
+    desc: 'Seluruh unit display, ruang konsultasi kredit, dan bengkel resmi 3S kami berpusat di 1 lokasi di Jl. Laksdya Leo Wattimena, Passo, Kecamatan Baguala.',
     points: [
       'Unit display dan jadwal test drive terjadwal di Passo',
       'Konsultasi tunai, kredit keluarga, dan tukar tambah',
@@ -282,27 +282,27 @@ const REGIONS = [
     secondaryHref: '/kontak.html?topik=Jadwal+Test+Drive'
   },
   {
-    code: 'AREA 02 · KOTA AMBON',
+    code: 'LAYANAN 02 · KOTA AMBON',
     badge: 'Konsultasi & Dokumen',
-    title: 'Sirimau, Nusaniwe, Poka & Teluk Ambon',
-    desc: 'Pendampingan hitung simulasi DP dan cicilan, pengecekan kelengkapan berkas leasing, serta janji temu presentasi unit di wilayah Kota Ambon.',
+    title: 'Pendampingan Kredit & Jemput Berkas',
+    desc: 'Tim sales dari Showroom Passo siap membantu simulasi DP, pengecekan kelengkapan berkas leasing, dan janji temu konsultasi di area Sirimau, Nusaniwe, hingga Teluk Ambon.',
     points: [
       'Simulasi angsuran transparan sesuai tenor 12 hingga 60 bulan',
       'Koordinasi survei dan jemput dokumen persyaratan kredit',
       'Taksiran awal tukar tambah kendaraan lama ke unit baru'
     ],
-    metaLabel: 'Layanan Area Kota',
-    metaValue: 'Senin - Sabtu (Jam Operasional WIT)',
+    metaLabel: 'Pusat Layanan',
+    metaValue: 'Showroom Passo · Senin - Sabtu WIT',
     ctaLabel: 'Buka Simulasi Kredit',
     ctaHref: '/simulasi.html',
     secondaryLabel: 'Tanya OTR Kota Ambon',
     secondaryHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo'
   },
   {
-    code: 'AREA 03 · NIAGA & INSTANSI',
+    code: 'LAYANAN 03 · NIAGA & INSTANSI',
     badge: 'Lini Usaha Lokal',
     title: 'Pengadaan Armada Gran Max & Operasional',
-    desc: 'Pendampingan pengadaan Gran Max Pick Up, Minibus, Blind Van, dan Luxio untuk logistik toko, distribusi barang, koperasi, maupun perusahaan.',
+    desc: 'Pendampingan pengadaan Gran Max Pick Up, Minibus, Blind Van, dan Luxio dari Showroom Passo untuk logistik toko, distribusi barang, koperasi, maupun perusahaan.',
     points: [
       'Konsultasi pilihan varian 1.3L dan 1.5L sesuai muatan',
       'Informasi kebutuhan karoseri boks atau bak standar niaga',
@@ -316,17 +316,17 @@ const REGIONS = [
     secondaryHref: '/kontak.html?topik=Armada+Niaga&unit=Gran+Max+Pick+Up'
   },
   {
-    code: 'AREA 04 · LINTAS PULAU',
-    badge: 'Maluku & Sekitarnya',
-    title: 'Koordinasi Wilayah Seram & Kepulauan Lease',
-    desc: 'Informasi alur administrasi faktur, estimasi waktu pengurusan STNK/BPKB, serta koordinasi jadwal serah terima unit bagi pembeli dari luar Pulau Ambon.',
+    code: 'LAYANAN 04 · LUAR PULAU AMBON',
+    badge: 'Seram, Lease & Sekitarnya',
+    title: 'Koordinasi Serah Terima Pembeli Luar Pulau',
+    desc: 'Bagi pelanggan dari Pulau Seram dan Kepulauan Lease, transaksi tetap terpusat di Showroom Passo dengan pendampingan faktur, STNK/BPKB, dan jadwal serah terima unit.',
     points: [
       'Konfirmasi kesiapan unit dan jadwal serah terima di Passo',
       'Penjelasan persyaratan dokumen domisili luar Kota Ambon',
       'Koordinasi penyeberangan dan pengiriman unit terencana'
     ],
     metaLabel: 'Titik Serah Terima',
-    metaValue: 'Showroom Passo · Koordinasi Terjadwal',
+    metaValue: '1 Showroom Passo · Koordinasi Terjadwal',
     ctaLabel: 'Tanya Prosedur Luar Pulau',
     ctaHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo',
     secondaryLabel: 'Hubungi Kantor (0911) 3682299',
