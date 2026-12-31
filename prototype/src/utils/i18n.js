@@ -162,6 +162,8 @@ const PHRASE_MAP_EN = new Map([
   // Hero & Homepage
   ['Kenali Rocky Hybrid', 'Explore Rocky Hybrid'],
   ['Dealer Resmi Daihatsu Ambon', 'Official Daihatsu Dealer Ambon'],
+  ['Showroom Resmi Passo Ambon.', 'Official Passo Showroom Ambon.'],
+  ['Showroom Passo Ambon', 'Passo Ambon Showroom'],
   ['Lineup Resmi Siap Jalan.', 'Official Road-Ready Lineup.'],
   ['Lihat 10 Model', 'View 10 Models'],
   ['Bengkel Resmi & Suku Cadang', 'Official Workshop & Genuine Parts'],

@@ -6,7 +6,7 @@ import { initLayout } from '../components/layout.js';
 import { initPanoramaStrips, initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES, ARTICLES, formatRupiah } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
-import { getLang } from '../utils/i18n.js';
+import { applyTranslations, getLang } from '../utils/i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
 initLayout('beranda');
@@ -39,30 +39,61 @@ const heroNext = document.getElementById('hero-next');
 const heroCarouselEl = document.querySelector('.hero-carousel');
 
 if (heroViewport) {
+  const heroTrack = document.getElementById('hero-track');
+  const baseSlides = Array.from(heroViewport.querySelectorAll('.hero-photo-slide'));
+  const logicalCount = baseSlides.length || 3;
+
+  // Duplicate slide cycle in DOM so Embla's loop always advances seamlessly right-to-left without rewinding
+  if (heroTrack && baseSlides.length === 3) {
+    baseSlides.forEach((origSlide) => {
+      const clone = origSlide.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      const dupVideo = clone.querySelector('#hero-rocky-video');
+      if (dupVideo) dupVideo.removeAttribute('id');
+      const dupH1 = clone.querySelector('h1');
+      if (dupH1) {
+        const dupH2 = document.createElement('h2');
+        dupH2.className = dupH1.className;
+        dupH2.innerHTML = dupH1.innerHTML;
+        dupH1.replaceWith(dupH2);
+      }
+      heroTrack.appendChild(clone);
+    });
+    applyTranslations(heroTrack);
+  }
+
   const slides = Array.from(heroViewport.querySelectorAll('.hero-photo-slide'));
+  const heroVideos = Array.from(heroViewport.querySelectorAll('video.hero-bg-video'));
   const AUTO_DELAY = 6500;
   const plugins = reduced
     ? []
     : [Autoplay({ delay: AUTO_DELAY, stopOnInteraction: false, stopOnMouseEnter: true })];
 
   const heroEmbla = EmblaCarousel(heroViewport, { loop: true, duration: 30, watchDrag: true }, plugins);
-  const heroVideo = document.getElementById('hero-rocky-video');
   const heroVidToggle = document.getElementById('hero-vid-toggle');
   let heroDragged = false;
   let fillTween = null;
+  let userPausedVideo = false;
+  let lastAnimatedRawIdx = -1;
 
-  if (heroVideo && reduced) {
-    heroVideo.pause();
+  const getLogicalIdx = (rawIdx) => ((rawIdx % logicalCount) + logicalCount) % logicalCount;
+  const getActiveVideo = () => slides[heroEmbla.selectedScrollSnap()]?.querySelector('video.hero-bg-video') || heroVideos[0];
+
+  if (reduced) {
+    heroVideos.forEach((v) => v.pause());
   }
 
   heroVidToggle?.addEventListener('click', () => {
-    if (!heroVideo) return;
-    if (heroVideo.paused) {
-      heroVideo.play().catch(() => {});
+    const activeVid = getActiveVideo();
+    if (!activeVid) return;
+    if (activeVid.paused) {
+      userPausedVideo = false;
+      activeVid.play().catch(() => {});
       heroVidToggle.setAttribute('aria-label', 'Jeda video latar');
       heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
     } else {
-      heroVideo.pause();
+      userPausedVideo = true;
+      heroVideos.forEach((v) => v.pause());
       heroVidToggle.setAttribute('aria-label', 'Putar video latar');
       heroVidToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>';
     }
@@ -85,7 +116,8 @@ if (heroViewport) {
     }
   }, true);
 
-  function runHeroProgress(activeIdx) {
+  function runHeroProgress(rawIdx) {
+    const activeIdx = getLogicalIdx(rawIdx);
     if (fillTween) {
       fillTween.kill();
       fillTween = null;
@@ -111,18 +143,30 @@ if (heroViewport) {
     }
   }
 
-  function animateActiveHeroSlide(idx) {
-    slides.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== idx)));
-    if (heroVidToggle) heroVidToggle.hidden = idx !== 0;
-    if (heroVideo && !reduced) {
-      if (idx === 0 && heroVidToggle?.getAttribute('aria-label') !== 'Putar video latar') {
-        heroVideo.play().catch(() => {});
-      } else if (idx !== 0) {
-        heroVideo.pause();
+  function animateActiveHeroSlide(rawIdx) {
+    const logIdx = getLogicalIdx(rawIdx);
+    slides.forEach((s, i) => {
+      const isActive = i === rawIdx;
+      s.setAttribute('aria-hidden', String(!isActive));
+      const link = s.querySelector('a.btn-porsche-hero');
+      if (link) link.tabIndex = isActive ? 0 : -1;
+    });
+
+    const isVideoSlide = logIdx === 1;
+    if (heroVidToggle) heroVidToggle.hidden = !isVideoSlide;
+
+    heroVideos.forEach((v) => {
+      const ownsActive = v.closest('.hero-photo-slide') === slides[rawIdx];
+      if (ownsActive && isVideoSlide && !reduced && !userPausedVideo) {
+        v.play().catch(() => {});
+      } else {
+        v.pause();
       }
-    }
-    if (reduced) return;
-    const slide = slides[idx];
+    });
+
+    if (reduced || rawIdx === lastAnimatedRawIdx) return;
+    lastAnimatedRawIdx = rawIdx;
+    const slide = slides[rawIdx];
     if (!slide) return;
     const img = slide.querySelector('img.hero-bg-photo');
     const copy = slide.querySelector('.hero-photo-copy');
@@ -157,7 +201,21 @@ if (heroViewport) {
   heroNext?.addEventListener('click', () => { heroEmbla.scrollNext(); resetHeroAutoplay(); });
   heroSegBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      heroEmbla.scrollTo(Number(btn.dataset.slide));
+      const targetLog = Number(btn.dataset.slide);
+      const curRaw = heroEmbla.selectedScrollSnap();
+      const curLog = getLogicalIdx(curRaw);
+      if (curLog === targetLog) {
+        resetHeroAutoplay();
+        return;
+      }
+      const fwdSteps = (targetLog - curLog + logicalCount) % logicalCount;
+      if (fwdSteps === 1) {
+        heroEmbla.scrollNext();
+      } else if (fwdSteps === logicalCount - 1) {
+        heroEmbla.scrollPrev();
+      } else {
+        heroEmbla.scrollTo((curRaw + fwdSteps) % slides.length);
+      }
       resetHeroAutoplay();
     });
   });

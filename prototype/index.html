@@ -17,21 +17,36 @@
   <div id="site-header-mount"></div>
 
   <main id="main">
-    <!-- 1. Hero Full-Bleed Porsche-Style Carousel (3 Slides, Slide 1 Rocky Hybrid Video) -->
+    <!-- 1. Hero Full-Bleed Showroom & Highlight Carousel (3 Slides, Slide 1 Real Passo Showroom) -->
     <section class="hero-carousel" id="beranda" aria-roledescription="carousel" aria-label="Sorotan Daihatsu Kharisma Sentosa Ambon">
       <div class="embla hero-embla" id="hero-embla-drag">
         <div class="embla__viewport" id="hero-viewport">
           <div class="embla__container hero-track" id="hero-track">
-            <!-- Slide 1: Signature Daihatsu Rocky e-Smart Hybrid Video -->
+            <!-- Slide 1: Real Passo Showroom Architectural Hero -->
             <article class="embla__slide hero-photo-slide is-porsche-slide" aria-hidden="false">
+              <img src="/assets/hero/hero-showroom-passo.jpg" alt="Gedung showroom resmi Daihatsu PT Kharisma Sentosa Passo Ambon" class="hero-bg-photo" draggable="false" fetchpriority="high" width="2560" height="1440">
+              <div class="hero-scrim hero-scrim-porsche" aria-hidden="true"></div>
+              <div class="container hero-photo-content hero-porsche-content">
+                <div class="hero-photo-copy hero-porsche-copy">
+                  <span class="porsche-hero-tag">Dealer Resmi Daihatsu Ambon</span>
+                  <h1 class="porsche-hero-title">Showroom Resmi <strong>Passo Ambon.</strong></h1>
+                  <a href="/katalog.html" class="btn-porsche-hero" draggable="false">
+                    <span>Lihat 10 Model</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2: Signature Daihatsu Rocky e-Smart Hybrid Video -->
+            <article class="embla__slide hero-photo-slide is-porsche-slide" aria-hidden="true">
               <video
                 id="hero-rocky-video"
                 class="hero-bg-photo hero-bg-video"
-                autoplay
                 muted
                 loop
                 playsinline
-                preload="auto"
+                preload="metadata"
                 poster="/assets/hero/hero-rocky-poster.jpg"
                 aria-label="Video showcase Daihatsu Rocky e-Smart Hybrid"
               >
@@ -41,25 +56,9 @@
               <div class="container hero-photo-content hero-porsche-content">
                 <div class="hero-photo-copy hero-porsche-copy">
                   <span class="porsche-hero-tag">Daihatsu Flagship &middot; Passo Ambon</span>
-                  <h1 class="porsche-hero-title">Rocky <strong>e-Smart Hybrid.</strong></h1>
+                  <h2 class="porsche-hero-title">Rocky <strong>e-Smart Hybrid.</strong></h2>
                   <a href="/detail-mobil.html?id=rocky-hybrid" class="btn-porsche-hero" draggable="false">
                     <span>Kenali Rocky Hybrid</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 2: Showroom Architectural Lineup -->
-            <article class="embla__slide hero-photo-slide is-porsche-slide" aria-hidden="true">
-              <img src="/assets/hero/hero-1-lineup.jpg" alt="Showroom modern Daihatsu Kharisma Sentosa Ambon" class="hero-bg-photo" draggable="false" loading="lazy" width="1344" height="756">
-              <div class="hero-scrim hero-scrim-porsche" aria-hidden="true"></div>
-              <div class="container hero-photo-content hero-porsche-content">
-                <div class="hero-photo-copy hero-porsche-copy">
-                  <span class="porsche-hero-tag">Dealer Resmi Daihatsu Ambon</span>
-                  <h2 class="porsche-hero-title">Lineup Resmi <strong>Siap Jalan.</strong></h2>
-                  <a href="/katalog.html" class="btn-porsche-hero" draggable="false">
-                    <span>Lihat 10 Model</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                   </a>
                 </div>
@@ -92,14 +91,14 @@
             <button type="button" class="hero-seg-btn is-active" data-slide="0" role="tab" aria-selected="true">
               <span class="hero-seg-meta">
                 <span class="hero-seg-num">01</span>
-                <span class="hero-seg-name">Rocky e-Smart Hybrid</span>
+                <span class="hero-seg-name">Showroom Passo Ambon</span>
               </span>
               <span class="hero-seg-track" aria-hidden="true"><span class="hero-seg-fill"></span></span>
             </button>
             <button type="button" class="hero-seg-btn" data-slide="1" role="tab" aria-selected="false">
               <span class="hero-seg-meta">
                 <span class="hero-seg-num">02</span>
-                <span class="hero-seg-name">Lineup Showroom Ambon</span>
+                <span class="hero-seg-name">Rocky e-Smart Hybrid</span>
               </span>
               <span class="hero-seg-track" aria-hidden="true"><span class="hero-seg-fill"></span></span>
             </button>
@@ -113,7 +112,7 @@
           </div>
 
           <div class="hero-ctrl-arrows">
-            <button type="button" class="hero-ctrl-btn" id="hero-vid-toggle" aria-label="Jeda video latar" title="Jeda / Putar Video">
+            <button type="button" class="hero-ctrl-btn" id="hero-vid-toggle" aria-label="Jeda video latar" title="Jeda / Putar Video" hidden>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
             </button>
             <button type="button" class="hero-ctrl-btn" id="hero-prev" aria-label="Slide sebelumnya">
