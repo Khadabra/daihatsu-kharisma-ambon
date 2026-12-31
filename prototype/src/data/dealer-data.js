@@ -60,8 +60,8 @@ export const DELIVERY_GALLERY = [
     model: 'New Rocky 1.2 X',
     title: 'Unit Siap Jalan Rute Pesisir Maluku',
     titleEn: 'Ready for Maluku Coastal Routes',
-    caption: 'Unit Icy White · Pendampingan Tukar Tambah',
-    captionEn: 'Icy White · Trade-In Consultation',
+    caption: 'Unit Icy White · Pembelian Ritel Passo',
+    captionEn: 'Icy White · Passo Retail Purchase',
     salesName: 'Onda',
     image: '/assets/delivery/delivery-03.jpg'
   },
@@ -1425,16 +1425,16 @@ export const ARTICLES = [
       <ul>
         <li><strong>Pemohon Perorangan / Karyawan:</strong> KTP pemohon (serta KTP pasangan bila sudah menikah), Kartu Keluarga, NPWP, bukti domisili atau rekening listrik/PBB, serta slip gaji 3 bulan terakhir atau surat keterangan penghasilan.</li>
         <li><strong>Pemohon Wiraswasta / Pemilik Usaha:</strong> KTP pemohon &amp; pasangan, Kartu Keluarga, NPWP, mutasi rekening koran 3 bulan terakhir, serta dokumen legalitas usaha (NIB / SKU / SIUP) sesuai ketentuan lembaga pembiayaan.</li>
-        <li><strong>Menentukan Gambaran DP &amp; Tenor:</strong> Anda bisa menghitung estimasi awal angsuran bulanan memakai halaman <a href="/simulasi.html" style="color:var(--accent); font-weight:700;">Simulasi Kredit</a>, lalu mengonfirmasi harga OTR Ambon final bersama konsultan sales kami.</li>
+        <li><strong>Menentukan Gambaran Unit &amp; Penawaran Resmi:</strong> Konfirmasikan tipe kendaraan serta harga OTR Ambon final langsung bersama <a href="/tim-sales.html" style="color:var(--accent); font-weight:700;">konsultan sales kami</a> atau melalui halaman <a href="/kontak.html" style="color:var(--accent); font-weight:700;">Hubungi Kami</a>.</li>
       </ul>
-      <p><em>Catatan: Ketentuan uang muka minimum, besaran suku bunga, dan persyaratan khusus mengikuti verifikasi resmi lembaga pembiayaan rekanan dealer.</em></p>
+      <p><em>Catatan: Ketentuan uang muka, suku bunga, dan persyaratan dokumen mengikuti verifikasi resmi lembaga pembiayaan rekanan dealer di Ambon.</em></p>
     `,
     bodyEn: `
-      <p>New-car credit approval moves noticeably faster when core documents are ready prior to leasing verification. Prepare the following files:</p>
+      <p>New-car financing approval moves noticeably faster when core documents are ready prior to leasing verification. Prepare the following files:</p>
       <ul>
         <li><strong>Individual / Salaried Applicants:</strong> Applicant ID (KTP) and spouse ID if married, Family Card (KK), Tax ID (NPWP), proof of residence, and last 3 months of pay slips or income statements.</li>
         <li><strong>Business Owners / Self-Employed:</strong> Applicant &amp; spouse ID, Family Card (KK), NPWP, 3-month bank statements, and business registration documents (NIB / SKU / SIUP).</li>
-        <li><strong>Planning Your Down Payment &amp; Tenor:</strong> Estimate your monthly payment first using our <a href="/simulasi.html" style="color:var(--accent); font-weight:700;">Credit Simulator</a>, then confirm final Ambon OTR pricing with a consultant.</li>
+        <li><strong>Confirming Final Ambon OTR &amp; Terms:</strong> Verify unit availability and official leasing figures directly with our <a href="/tim-sales.html" style="color:var(--accent); font-weight:700;">sales consultants</a> or via our <a href="/kontak.html" style="color:var(--accent); font-weight:700;">Contact Us</a> page.</li>
       </ul>
       <p><em>Note: Minimum down payment ratios, interest rates, and eligibility remain subject to verification by partner leasing institutions.</em></p>
     `
@@ -1471,11 +1471,11 @@ export const FAQS = [
   },
   {
     id: 4,
-    question: 'Apa syarat dokumen kredit mobil baru dan bisa DP berapa?',
-    questionEn: 'What documents are required for car financing and what is the minimum DP?',
-    answer: 'Syarat umum meliputi KTP pemohon/pasangan, KK, NPWP, bukti tempat tinggal, serta bukti penghasilan atau rekening koran usaha. Anda bisa mengatur simulasi DP mulai 20% dan tenor 12-60 bulan di menu Simulasi Kredit.',
-    answerEn: 'Standard documents include applicant/spouse ID (KTP), Family Card (KK), NPWP, proof of address, and income or bank statements. You can simulate down payments from 20% and 12-60 month tenors in Credit Simulator.',
-    keywords: ['kredit', 'cicilan', 'dp', 'uang muka', 'tenor', 'syarat kredit', 'simulasi', 'credit', 'financing', 'installment', 'down payment'],
+    question: 'Bagaimana rincian pembelian dan syarat dokumen kredit di Ambon?',
+    questionEn: 'What documents are required for purchasing a new Daihatsu in Ambon?',
+    answer: 'Syarat umum meliputi KTP pemohon/pasangan, KK, NPWP, bukti tempat tinggal, serta bukti penghasilan atau rekening koran usaha. Hubungi tim sales Passo untuk rincian harga OTR Ambon dan opsi pembiayaan resmi terbaru.',
+    answerEn: 'Standard documents include applicant/spouse ID (KTP), Family Card (KK), NPWP, proof of address, and income or bank statements. Contact our Passo sales team for current Ambon OTR pricing and official financing details.',
+    keywords: ['kredit', 'cicilan', 'dp', 'uang muka', 'tenor', 'syarat kredit', 'credit', 'financing', 'installment', 'down payment', 'dokumen'],
     suggested: true
   },
   {
@@ -1489,11 +1489,11 @@ export const FAQS = [
   },
   {
     id: 6,
-    question: 'Apakah melayani test drive dan tukar tambah mobil lama?',
-    questionEn: 'Do you offer test drives and used car trade-ins?',
-    answer: 'Ya. Anda dapat menjadwalkan test drive di showroom Passo (Senin - Sabtu WIT) serta menaksir tukar tambah mobil lama Anda melalui formulir Hubungi Kami atau Tim Sales.',
-    answerEn: 'Yes. You can schedule a test drive at our Passo showroom (Monday - Saturday WIT) and arrange a trade-in appraisal through Contact Us or our Sales Team.',
-    keywords: ['test drive', 'uji coba', 'tukar tambah', 'trade in', 'trade-in', 'mobil lama'],
+    question: 'Bagaimana cara jadwalkan test drive di showroom Passo?',
+    questionEn: 'How do I schedule a test drive at the Passo showroom?',
+    answer: 'Anda dapat menjadwalkan test drive langsung di showroom Passo (Senin - Sabtu WIT) melalui halaman Hubungi Kami atau dengan memilih konsultan di Tim Sales.',
+    answerEn: 'You can schedule a test drive at our Passo showroom (Monday - Saturday WIT) through the Contact Us form or by selecting a consultant on our Sales Team page.',
+    keywords: ['test drive', 'uji coba', 'coba mobil'],
     suggested: false
   },
   {

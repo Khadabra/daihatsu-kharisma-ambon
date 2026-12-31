@@ -124,7 +124,6 @@ function renderHeroStage(animateIntro = false) {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
               </span>
             </a>
-            ${v.priceRef > 0 ? `<a id="detail-sim-cta" href="/simulasi.html?model=${v.id}&dp=${miniDpPct}" class="btn btn-glass btn-lg">${en ? 'Credit Simulator' : 'Simulasi Kredit'}</a>` : ''}
             <a href="/katalog.html?compare=${v.id}#bandingkan" class="btn btn-outline-light btn-lg">${en ? 'Compare' : 'Bandingkan'}</a>
             <button type="button" id="detail-share-btn" class="btn btn-outline-light btn-lg">${en ? 'Copy Link' : 'Salin Link'}</button>
           </div>
@@ -344,59 +343,10 @@ function renderVariants() {
       if (labelEl) labelEl.textContent = pickedVariant;
       syncDetailLinks();
       renderVariants();
-      renderMiniCalc();
     });
   });
 }
 renderVariants();
-
-const miniCalcEl = document.getElementById('vdp-mini-calc');
-function renderMiniCalc() {
-  if (!miniCalcEl || v.priceRef <= 0) return;
-  const en = getLang() === 'en';
-  miniCalcEl.hidden = false;
-  const activePrice = parseRupiahToInt(pickedPrice) || v.priceRef;
-  const dp = activePrice * (miniDpPct / 100);
-  const principal = Math.max(0, activePrice - dp);
-  const totalInterest = principal * 0.065 * 5;
-  const monthly = Math.round((principal + totalInterest) / 60);
-
-  miniCalcEl.innerHTML = `
-    <div class="vdp-subblock-head">
-      <span class="mini-label">${en ? `Installment Estimate (${pickedVariant || v.name}, 60 Mos)` : `Estimasi Cicilan (${pickedVariant || v.name}, Tenor 60 Bln)`}</span>
-      <div class="vdp-dp-pills" role="group" aria-label="${en ? 'Choose down payment percentage' : 'Pilih persentase DP'}">
-        ${[20, 25, 30].map((d) => `
-          <button type="button" class="sim-pill-btn ${d === miniDpPct ? 'is-active' : ''}" data-dp="${d}">DP ${d}%</button>
-        `).join('')}
-      </div>
-    </div>
-    <div class="vdp-mini-calc-readout">
-      <div>
-        <span>${en ? 'Estimated Monthly' : 'Estimasi Angsuran'}</span>
-        <strong>${formatRupiah(monthly)} <small>/ ${en ? 'mo*' : 'bln*'}</small></strong>
-      </div>
-      <div>
-        <span>${en ? `Down Payment (${miniDpPct}%)` : `Uang Muka (${miniDpPct}%)`}</span>
-        <strong>${formatRupiah(dp)}</strong>
-      </div>
-    </div>
-    <p class="vdp-mini-calc-note">${
-      en
-        ? '*Indicative calculation with 6.5% flat rate. Confirm final leasing quote in Ambon.'
-        : '*Simulasi indikatif bunga flat 6,5%/thn. Hitungan final mengikuti lembaga pembiayaan di Ambon.'
-    }</p>
-  `;
-
-  miniCalcEl.querySelectorAll('.sim-pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      miniDpPct = Number(btn.dataset.dp) || 25;
-      const simCta = document.getElementById('detail-sim-cta');
-      if (simCta) simCta.href = `/simulasi.html?model=${v.id}&dp=${miniDpPct}`;
-      renderMiniCalc();
-    });
-  });
-}
-renderMiniCalc();
 
 // 3. BMW-Inspired Multi-View Studio: 3D Exterior + Real Exterior Detail + Real Interior Cockpit + Real Cabin Space
 const bpEl = document.getElementById('vdp-blueprint');
@@ -677,7 +627,6 @@ window.addEventListener('ks:lang-change', () => {
   syncDetailLinks();
   renderHeroStage(false);
   renderVariants();
-  renderMiniCalc();
   renderStudioDetailsPanel();
   renderRelated();
   applyTranslations(document);

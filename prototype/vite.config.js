@@ -8,7 +8,6 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         katalog: resolve(__dirname, 'katalog.html'),
         detailMobil: resolve(__dirname, 'detail-mobil.html'),
-        simulasi: resolve(__dirname, 'simulasi.html'),
         servis: resolve(__dirname, 'servis.html'),
         timSales: resolve(__dirname, 'tim-sales.html'),
         galleryDelivery: resolve(__dirname, 'gallery-delivery.html'),

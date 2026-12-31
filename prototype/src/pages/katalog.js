@@ -84,9 +84,7 @@ function renderGrid() {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
           </a>
-          ${v.priceRef > 0
-            ? `<a href="/simulasi.html?model=${v.id}" class="btn btn-outline btn-sm">${en ? 'Simulator' : 'Simulasi'}</a>`
-            : `<a href="/kontak.html?unit=${encodeURIComponent(v.name)}&topik=Tanya+Harga+%2F+Promo" class="btn btn-outline btn-sm">${en ? 'Ask OTR' : 'Tanya OTR'}</a>`}
+          ${`<a href="/kontak.html?unit=${encodeURIComponent(v.name)}&topik=Tanya+Harga+%2F+Promo" class="btn btn-outline btn-sm">${en ? 'Ask OTR' : 'Tanya OTR'}</a>`}
         </div>
       </div>
     </article>

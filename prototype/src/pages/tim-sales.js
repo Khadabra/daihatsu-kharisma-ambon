@@ -137,7 +137,7 @@ function openWaModal(salesObj, triggerEl) {
   const unitOptions = Array.from(new Set([
     ...(last?.summary ? [`${en ? 'Consult on' : 'Konsultasi'} ${last.summary}`] : []),
     en ? 'Ask Ambon OTR Price & Promo' : 'Tanya Harga OTR Ambon & Promo',
-    en ? 'Credit Simulation & DP' : 'Simulasi Kredit & DP',
+    en ? 'Check Unit & Color Availability' : 'Cek Ketersediaan Unit & Warna',
     en ? 'Passo Showroom Test Drive Schedule' : 'Jadwal Test Drive Showroom Passo',
     en ? 'Gran Max Commercial Fleet Order' : 'Pengadaan Armada Gran Max Niaga'
   ]));
@@ -267,12 +267,12 @@ const REGIONS = [
     descEn: 'All display cars, credit consultation desks, and our official 3S workshop operate in 1 location at Jl. Laksdya Leo Wattimena, Passo, Baguala.',
     points: [
       'Unit display dan jadwal test drive terjadwal di Passo',
-      'Konsultasi tunai, kredit keluarga, dan tukar tambah',
+      'Konsultasi harga OTR Ambon, stok warna & serah terima unit',
       'Terintegrasi dengan bengkel resmi dan suku cadang 3S'
     ],
     pointsEn: [
       'Showroom display vehicles and scheduled test drives in Passo',
-      'Cash purchases, family financing, and vehicle trade-ins',
+      'Ambon OTR pricing, color stock & handover consultation',
       'Integrated with official 3S workshop and genuine spare parts'
     ],
     metaLabel: 'Jam Operasional WIT',
@@ -289,29 +289,29 @@ const REGIONS = [
   {
     code: 'LAYANAN 02 · KOTA AMBON',
     codeEn: 'SERVICE 02 · AMBON CITY',
-    badge: 'Konsultasi & Dokumen',
-    badgeEn: 'Consultation & Docs',
-    title: 'Pendampingan Kredit & Jemput Berkas',
-    titleEn: 'Credit Assistance & Document Pickup',
-    desc: 'Tim sales dari Showroom Passo siap membantu simulasi DP, pengecekan kelengkapan berkas leasing, dan janji temu konsultasi di area Sirimau, Nusaniwe, hingga Teluk Ambon.',
-    descEn: 'Our Passo consultants assist with down payment simulations, leasing document verification, and in-city appointments across Sirimau, Nusaniwe, and Teluk Ambon.',
+    badge: 'Harga OTR & Unit',
+    badgeEn: 'OTR Price & Stock',
+    title: 'Konsultasi Harga OTR & Kunjungan Kota Ambon',
+    titleEn: 'Ambon City OTR Consultation & Visit Scheduling',
+    desc: 'Tim sales dari Showroom Passo siap membantu konfirmasi harga OTR Ambon, ketersediaan warna unit pilihan, serta janji temu kunjungan di Sirimau, Nusaniwe, hingga Teluk Ambon.',
+    descEn: 'Our Passo consultants assist with Ambon OTR pricing verification, unit color stock, and in-city consultation appointments across Sirimau, Nusaniwe, and Teluk Ambon.',
     points: [
-      'Simulasi angsuran transparan sesuai tenor 12 hingga 60 bulan',
-      'Koordinasi survei dan jemput dokumen persyaratan kredit',
-      'Taksiran awal tukar tambah kendaraan lama ke unit baru'
+      'Konfirmasi harga OTR Ambon terbaru serta program promo resmi',
+      'Pemeriksaan ketersediaan varian dan warna unit di Showroom Passo',
+      'Penjadwalan konsultasi unit keluarga maupun armada harian'
     ],
     pointsEn: [
-      'Transparent installment simulations from 12 to 60 months',
-      'Leasing verification coordination and document pickup',
-      'Initial trade-in appraisal toward a brand-new Daihatsu'
+      'Latest official Ambon OTR pricing and promo confirmation',
+      'Variant and color availability check at Passo Showroom',
+      'Scheduled personal or family vehicle consultation'
     ],
     metaLabel: 'Pusat Layanan',
     metaLabelEn: 'Service Hub',
     metaValue: 'Showroom Passo · Senin - Sabtu WIT',
     metaValueEn: 'Passo Showroom · Mon - Sat WIT',
-    ctaLabel: 'Buka Simulasi Kredit',
-    ctaLabelEn: 'Open Credit Simulator',
-    ctaHref: '/simulasi.html',
+    ctaLabel: 'Lihat Katalog 10 Unit',
+    ctaLabelEn: 'Explore All 10 Models',
+    ctaHref: '/katalog.html',
     secondaryLabel: 'Tanya OTR Kota Ambon',
     secondaryLabelEn: 'Ask Ambon City OTR',
     secondaryHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo'

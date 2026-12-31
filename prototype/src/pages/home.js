@@ -465,54 +465,22 @@ if (sbPodium && sbCarImg && sbWatermark && !reduced && window.matchMedia('(point
   });
 }
 
-// (c) Cell 2: Live Mini Credit Instrument (60 Months Tenor)
+// (c) Cell 2: Live Official OTR Quick Selector
 const calcModelBtns = Array.from(document.querySelectorAll('#sb-calc-models .sb-m-pill'));
-const calcDpBtns = Array.from(document.querySelectorAll('#sb-calc-dps .sb-dp-btn'));
-const calcMonthlyEl = document.getElementById('sb-calc-monthly');
-const calcDpRpEl = document.getElementById('sb-calc-dp-rp');
 const calcOtrRpEl = document.getElementById('sb-calc-otr-rp');
-const calcDpPctLbl = document.getElementById('sb-dp-pct-lbl');
-const gaugeDpEl = document.getElementById('sb-gauge-dp');
-const gaugeLoanEl = document.getElementById('sb-gauge-loan');
+const calcSeatsEl = document.getElementById('sb-calc-seats');
+const calcEngineEl = document.getElementById('sb-calc-engine');
 const calcLinkEl = document.getElementById('sb-calc-link');
 
 let miniModelId = 'all-new-xenia';
-let miniDpPct = 25;
-let currentMonthlyVal = 0;
 
-function updateMiniCalc(animateNum = true) {
+function updateOtrQuickCard() {
+  const en = getLang() === 'en';
   const car = VEHICLES.find((v) => v.id === miniModelId) || VEHICLES[2];
-  const price = car.priceRef || 229650000;
-  const dpAmount = price * (miniDpPct / 100);
-  const principal = Math.max(0, price - dpAmount);
-  const totalInterest = principal * 0.065 * 5; // 60 months (5 years)
-  const monthly = Math.round((principal + totalInterest) / 60);
-
-  if (calcDpPctLbl) calcDpPctLbl.textContent = `${miniDpPct}%`;
-  if (calcDpRpEl) calcDpRpEl.textContent = formatRupiah(dpAmount);
   if (calcOtrRpEl) calcOtrRpEl.textContent = `${car.priceLabel}*`;
-  if (gaugeDpEl) gaugeDpEl.style.width = `${miniDpPct}%`;
-  if (gaugeLoanEl) gaugeLoanEl.style.width = `${100 - miniDpPct}%`;
-  if (calcLinkEl) calcLinkEl.href = `/simulasi.html?model=${car.id}`;
-
-  if (!calcMonthlyEl) return;
-  if (!animateNum || reduced || currentMonthlyVal === 0) {
-    currentMonthlyVal = monthly;
-    calcMonthlyEl.textContent = formatRupiah(monthly);
-    return;
-  }
-
-  const tweenObj = { val: currentMonthlyVal };
-  currentMonthlyVal = monthly;
-  gsap.killTweensOf(tweenObj);
-  gsap.to(tweenObj, {
-    val: monthly,
-    duration: 0.48,
-    ease: 'power2.out',
-    onUpdate: () => {
-      calcMonthlyEl.textContent = formatRupiah(tweenObj.val);
-    }
-  });
+  if (calcSeatsEl) calcSeatsEl.textContent = en ? (car.seatsEn || car.seats) : car.seats;
+  if (calcEngineEl) calcEngineEl.textContent = car.engineShort;
+  if (calcLinkEl) calcLinkEl.href = `/detail-mobil.html?id=${car.id}`;
 }
 
 calcModelBtns.forEach((btn) => {
@@ -524,25 +492,11 @@ calcModelBtns.forEach((btn) => {
       b.classList.toggle('is-active', a);
       b.setAttribute('aria-checked', String(a));
     });
-    updateMiniCalc(true);
+    updateOtrQuickCard();
   });
 });
 
-calcDpBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const nextDp = Number(btn.dataset.dp);
-    if (nextDp === miniDpPct) return;
-    miniDpPct = nextDp;
-    calcDpBtns.forEach((b) => {
-      const a = b === btn;
-      b.classList.toggle('is-active', a);
-      b.setAttribute('aria-checked', String(a));
-    });
-    updateMiniCalc(true);
-  });
-});
-
-updateMiniCalc(false);
+updateOtrQuickCard();
 
 // (d) Cell 5: Animated SVG Passo Route Stroke on Scroll
 const routePath = document.getElementById('sb-route-path');
@@ -610,6 +564,7 @@ window.addEventListener('ks:lang-change', () => {
   const en = getLang() === 'en';
   renderHomeWit();
   renderCatalogCards(currentHomeCat, true);
+  updateOtrQuickCard();
   const segItem = STUDIO_SEGMENTS[activeSegIdx];
   if (segItem) {
     if (sbDesc) sbDesc.textContent = en ? (segItem.descEn || segItem.desc) : segItem.desc;

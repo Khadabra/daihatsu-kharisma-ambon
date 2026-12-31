@@ -22,7 +22,7 @@ function renderMegaCars(filterCat = 'all') {
 
 export function initLayout(activeKey = 'beranda') {
   const isModel = activeKey === 'katalog' || activeKey === 'detail';
-  const isService = activeKey === 'servis' || activeKey === 'simulasi';
+  const isService = activeKey === 'servis';
   const isDealer = activeKey === 'lokasi' || activeKey === 'tentang';
   const cls = (k) => (k === activeKey ? 'nav-link is-active' : 'nav-link');
   const witStatus = getAmbonShowroomStatus(new Date(), getLang());
@@ -80,9 +80,9 @@ export function initLayout(activeKey = 'beranda') {
               <button type="button" class="mega-filter-btn" data-mcat="Niaga" role="tab" aria-selected="false">Niaga <span>2</span></button>
             </div>
             <div class="mega-side-links">
-              <a href="/katalog.html">Lihat Semua Katalog</a>
-              <a href="/katalog.html#bandingkan">Bandingkan 2 Unit</a>
-              <a href="/simulasi.html">Simulasi Kredit</a>
+              <a href="/katalog.html" data-i18n="mega.viewAll">Lihat Semua Katalog</a>
+              <a href="/katalog.html#bandingkan" data-i18n="mega.compare">Bandingkan 2 Unit</a>
+              <a href="/tim-sales.html" data-i18n="nav.sales">Tim Sales</a>
             </div>
           </aside>
           <div class="mega-car-grid" id="mega-car-grid">
@@ -95,26 +95,26 @@ export function initLayout(activeKey = 'beranda') {
       <div class="mega-panel" id="mega-services" aria-hidden="true">
         <div class="container mega-split-layout">
           <div class="mega-svc-grid">
-            <a href="/simulasi.html" class="mega-svc-card">
+            <a href="/tim-sales.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
-                <img src="/assets/sections/leasing-desk-brochure.jpg" alt="Simulasi Kredit dan Trade-In" width="420" height="240" loading="lazy">
+                <img src="/assets/sections/leasing-desk-brochure.jpg" alt="Konsultasi Unit dan Harga OTR Daihatsu Ambon" width="420" height="240" loading="lazy">
               </div>
-              <strong>Simulasi Kredit &amp; Tukar Tambah</strong>
-              <span>Atur DP mulai 20% &amp; estimasi cicilan</span>
+              <strong data-i18n="mega.svcSalesTitle">Konsultasi Unit &amp; Harga OTR</strong>
+              <span data-i18n="mega.svcSalesSub">Info harga Ambon &amp; ketersediaan stok Passo</span>
             </a>
             <a href="/servis.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
                 <img src="/assets/sections/parts-workshop-macro.jpg" alt="Servis dan Bengkel Resmi 3S" width="420" height="240" loading="lazy">
               </div>
-              <strong>Servis &amp; Suku Cadang Asli</strong>
-              <span>Booking jadwal bengkel Passo (WIT)</span>
+              <strong data-i18n="mega.svcBookTitle">Servis &amp; Suku Cadang Asli</strong>
+              <span data-i18n="mega.svcBookSub">Booking jadwal bengkel Passo (WIT)</span>
             </a>
             <a href="/kontak.html?topik=Jadwal+Test+Drive" class="mega-svc-card">
               <div class="mega-svc-thumb">
                 <img src="/assets/sections/test-drive-coastal.jpg" alt="Jadwal Test Drive" width="420" height="240" loading="lazy">
               </div>
-              <strong>Jadwal Test Drive</strong>
-              <span>Uji coba unit langsung di Ambon</span>
+              <strong data-i18n="mega.svcTdTitle">Jadwal Test Drive</strong>
+              <span data-i18n="mega.svcTdSub">Uji coba unit langsung di Ambon</span>
             </a>
           </div>
           <aside class="mega-info-col">
@@ -186,7 +186,6 @@ export function initLayout(activeKey = 'beranda') {
         <a href="/katalog.html" data-i18n="drawer.allModels">Semua Model (10 Unit)</a>
         <a href="/katalog.html#bandingkan" data-i18n="drawer.compare">Bandingkan 2 Unit</a>
         <span class="drawer-group-title" data-i18n="drawer.services">Layanan</span>
-        <a href="/simulasi.html" data-i18n="drawer.sim">Simulasi Kredit &amp; Trade-In</a>
         <a href="/servis.html" data-i18n="drawer.svcBook">Servis &amp; Bengkel Resmi</a>
         <a href="/kontak.html?topik=Jadwal+Test+Drive" data-i18n="drawer.td">Jadwal Test Drive</a>
         <span class="drawer-group-title" data-i18n="drawer.dealer">Dealer</span>
@@ -222,7 +221,6 @@ export function initLayout(activeKey = 'beranda') {
           <h3 data-i18n="footer.pages">Halaman</h3>
           <a href="/index.html" data-i18n="footer.home">Beranda</a>
           <a href="/katalog.html" data-i18n="nav.models">Model Mobil</a>
-          <a href="/simulasi.html" data-i18n="mega.sim">Simulasi Kredit</a>
           <a href="/servis.html" data-i18n="drawer.svcBook">Servis &amp; Bengkel</a>
           <a href="/tim-sales.html" data-i18n="nav.sales">Tim Sales</a>
           <a href="/gallery-delivery.html" data-i18n="nav.delivery">Gallery Delivery</a>
@@ -254,9 +252,9 @@ export function initLayout(activeKey = 'beranda') {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span data-i18n="dock.loc">Lokasi</span>
         </a>
-        <a href="/simulasi.html" class="dock-link${activeKey === 'simulasi' ? ' is-current' : ''}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          <span data-i18n="dock.sim">Simulasi</span>
+        <a href="/tim-sales.html" class="dock-link${activeKey === 'tim-sales' ? ' is-current' : ''}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span data-i18n="dock.sales">Tim Sales</span>
         </a>
         <a href="/servis.html" class="dock-link${activeKey === 'servis' ? ' is-current' : ''}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
@@ -548,8 +546,8 @@ export function initLayout(activeKey = 'beranda') {
     if (lower.length < 3 || /^[^a-z0-9]+$/i.test(lower)) {
       appendMsg(
         en
-          ? 'Please enter at least one keyword or topic, such as model name (Xenia, Terios, Rocky), financing, service, or showroom hours.'
-          : 'Ketik minimal satu kata kunci atau topik, misalnya nama mobil (Xenia, Terios, Rocky), kredit, servis, atau jam buka showroom.',
+          ? 'Please enter at least one keyword or topic, such as model name (Xenia, Terios, Rocky), pricing, service, or showroom hours.'
+          : 'Ketik minimal satu kata kunci atau topik, misalnya nama mobil (Xenia, Terios, Rocky), harga, servis, atau jam buka showroom.',
         'bot',
         { chips: suggestedFaqs.slice(0, 3) }
       );
@@ -560,8 +558,8 @@ export function initLayout(activeKey = 'beranda') {
       const st = getAmbonShowroomStatus(new Date(), getLang());
       appendMsg(
         en
-          ? `Hello! Currently: ${st.badge} (${st.detail}). Would you like info on Daihatsu models, credit simulation, or workshop service booking?`
-          : `Halo! Saat ini ${st.badge.toLowerCase()} (${st.detail}). Ada info unit Daihatsu, simulasi kredit, atau jadwal servis yang ingin Anda tanyakan?`,
+          ? `Hello! Currently: ${st.badge} (${st.detail}). Would you like info on Daihatsu models, Ambon OTR pricing, or workshop service booking?`
+          : `Halo! Saat ini ${st.badge.toLowerCase()} (${st.detail}). Ada info unit Daihatsu, harga OTR Ambon, atau jadwal servis yang ingin Anda tanyakan?`,
         'bot',
         { chips: suggestedFaqs.slice(0, 3) }
       );
@@ -600,13 +598,18 @@ export function initLayout(activeKey = 'beranda') {
       return;
     }
 
-    if (/tukar tambah|trade ?in|mobil lama|tukar unit/.test(lower)) {
+    if (/tukar tambah|trade ?in|mobil lama|tukar unit|kredit|cicilan|dp|uang muka|tenor|angsuran/.test(lower)) {
       appendMsg(
         en
-          ? 'PT Kharisma Sentosa accepts trade-ins of your current car toward a new Daihatsu. Share your make, model, and year for an initial sales appraisal.'
-          : 'PT Kharisma Sentosa melayani tukar tambah unit lama Anda dengan mobil baru Daihatsu. Isi merek, tipe, dan tahun kendaraan lama Anda untuk taksasi awal tim sales.',
+          ? 'Online credit calculations are temporarily paused so every price and installment estimate is confirmed directly against the latest official Ambon leasing terms with our Passo sales team.'
+          : 'Simulasi kredit dan taksiran tukar tambah online sementara ditiadakan agar perhitungan harga dan skema pembelian dikonfirmasi langsung sesuai ketentuan resmi bersama tim sales Passo.',
         'bot',
-        { links: [{ label: en ? 'Trade-In Form' : 'Form Tukar Tambah', href: `/kontak.html?topik=Tukar+Tambah&pesan=${encodeURIComponent(q)}`, primary: true }] }
+        {
+          links: [
+            { label: en ? 'Meet Passo Sales Team' : 'Hubungi Tim Sales', href: '/tim-sales.html', primary: true },
+            { label: en ? 'Contact Showroom' : 'Form Kontak', href: `/kontak.html?topik=Tanya+Harga+%2F+Promo&pesan=${encodeURIComponent(q)}` }
+          ]
+        }
       );
       return;
     }
@@ -632,17 +635,15 @@ export function initLayout(activeKey = 'beranda') {
       return;
     }
 
-    if (matchedCars.length === 1 && !/kredit|credit|financing|dp|cicil|angsuran|seram|masohi|karoseri|indent|stok|stock/.test(lower)) {
+    if (matchedCars.length === 1 && !/seram|masohi|karoseri|indent|stok|stock/.test(lower)) {
       const matchedCar = matchedCars[0];
       const priceText = matchedCar.priceRef > 0
         ? (en ? `reference price starting from ${matchedCar.priceLabel}* (confirm final Ambon OTR with sales)` : `harga referensi mulai ${matchedCar.priceLabel}* (konfirmasi OTR Ambon final ke tim sales)`)
         : (en ? 'pricing confirmed with Ambon sales team' : 'harga mengikuti konfirmasi OTR Ambon ke tim sales');
-      const links = [{ label: en ? `${matchedCar.name} Details` : `Detail ${matchedCar.name}`, href: `/detail-mobil.html?id=${matchedCar.id}`, primary: true }];
-      if (matchedCar.priceRef > 0) {
-        links.push({ label: en ? 'Credit Simulator' : 'Simulasi Kredit', href: `/simulasi.html?model=${matchedCar.id}` });
-      } else {
-        links.push({ label: en ? 'Ask Ambon OTR' : 'Tanya OTR Ambon', href: `/kontak.html?unit=${encodeURIComponent(matchedCar.name)}&topik=Tanya+Harga+%2F+Promo` });
-      }
+      const links = [
+        { label: en ? `${matchedCar.name} Details` : `Detail ${matchedCar.name}`, href: `/detail-mobil.html?id=${matchedCar.id}`, primary: true },
+        { label: en ? 'Ask Ambon OTR' : 'Tanya OTR Ambon', href: `/kontak.html?unit=${encodeURIComponent(matchedCar.name)}&topik=Tanya+Harga+%2F+Promo` }
+      ];
       appendMsg(
         en
           ? `Daihatsu ${matchedCar.name} (${matchedCar.categoryEn || matchedCar.category}): ${matchedCar.seatsEn || matchedCar.seats}, ${matchedCar.engineShort} engine, ${matchedCar.transShortEn || matchedCar.transShort} transmission, ${priceText}.`

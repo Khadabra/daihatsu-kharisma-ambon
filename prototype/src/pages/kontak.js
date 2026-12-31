@@ -53,7 +53,6 @@ function setTopic(nextTopic) {
   activeTopic = nextTopic;
   topicPills.forEach((p) => p.classList.toggle('is-active', p.dataset.topic === activeTopic));
   if (tdWrap) tdWrap.hidden = activeTopic !== 'Jadwal Test Drive';
-  if (tiWrap) tiWrap.hidden = activeTopic !== 'Tukar Tambah';
   validateTdDate();
 }
 
@@ -139,7 +138,6 @@ form?.addEventListener('submit', (e) => {
     `Telepon: ${phone}`,
     unit ? `Unit: ${unit}` : '',
     activeTopic === 'Jadwal Test Drive' && td ? `Rencana Test Drive: ${td}` : '',
-    activeTopic === 'Tukar Tambah' && oldCar ? `Mobil Lama: ${oldCar}` : '',
     msg ? `Pesan: ${msg}` : ''
   ].filter(Boolean).join('\n');
 
