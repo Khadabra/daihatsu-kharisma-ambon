@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { ARTICLES } from '../data/dealer-data.js';
+import { getLang } from '../utils/i18n.js';
 
 initLayout('berita');
 
@@ -17,14 +18,16 @@ const tabs = Array.from(document.querySelectorAll('#berita-tabs .cat-tab'));
 let activeCat = 'all';
 
 function render() {
+  const en = getLang() === 'en';
   const q = (searchEl?.value || '').trim().toLowerCase();
   const filtered = ARTICLES.filter((a) => {
     const matchCat = activeCat === 'all' || a.category === activeCat;
-    const matchQ = !q || `${a.title} ${a.category} ${a.excerpt}`.toLowerCase().includes(q);
+    const txt = en ? `${a.titleEn || a.title} ${a.categoryEn || a.category} ${a.excerptEn || a.excerpt}` : `${a.title} ${a.category} ${a.excerpt}`;
+    const matchQ = !q || txt.toLowerCase().includes(q);
     return matchCat && matchQ;
   });
 
-  if (countEl) countEl.textContent = `${filtered.length} Artikel`;
+  if (countEl) countEl.textContent = en ? `${filtered.length} Articles` : `${filtered.length} Artikel`;
   if (emptyEl) emptyEl.hidden = filtered.length > 0;
 
   tabs.forEach((t) => {
@@ -47,14 +50,14 @@ function render() {
     featuredEl.innerHTML = lead ? `
       <article class="berita-featured">
         <a href="/artikel.html?slug=${lead.slug}" class="berita-featured-media">
-          <img src="${lead.image}" alt="${lead.title}" width="960" height="600" fetchpriority="high">
+          <img src="${lead.image}" alt="${en && lead.titleEn ? lead.titleEn : lead.title}" width="960" height="600" fetchpriority="high">
         </a>
         <div class="berita-featured-body">
-          <div class="news-meta"><span class="news-cat">${lead.category}</span> &middot; ${lead.date}</div>
-          <h2><a href="/artikel.html?slug=${lead.slug}">${lead.title}</a></h2>
-          <p>${lead.excerpt}</p>
+          <div class="news-meta"><span class="news-cat">${en && lead.categoryEn ? lead.categoryEn : lead.category}</span> &middot; ${en && lead.dateEn ? lead.dateEn : lead.date}</div>
+          <h2><a href="/artikel.html?slug=${lead.slug}">${en && lead.titleEn ? lead.titleEn : lead.title}</a></h2>
+          <p>${en && lead.excerptEn ? lead.excerptEn : lead.excerpt}</p>
           <a href="/artikel.html?slug=${lead.slug}" class="btn btn-primary btn-sm" style="align-self:flex-start;">
-            <span>Baca Artikel</span>
+            <span>${en ? 'Read Article' : 'Baca Artikel'}</span>
             <span class="btn-arrow-box" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
@@ -68,14 +71,14 @@ function render() {
     gridEl.innerHTML = rest.map((a) => `
       <article class="berita-card">
         <a href="/artikel.html?slug=${a.slug}" class="berita-card-media">
-          <img src="${a.image}" alt="${a.title}" width="640" height="400" loading="lazy">
+          <img src="${a.image}" alt="${en && a.titleEn ? a.titleEn : a.title}" width="640" height="400" loading="lazy">
         </a>
         <div class="berita-card-body">
-          <div class="news-meta"><span class="news-cat">${a.category}</span> &middot; ${a.date}</div>
-          <h2><a href="/artikel.html?slug=${a.slug}">${a.title}</a></h2>
-          <p>${a.excerpt}</p>
+          <div class="news-meta"><span class="news-cat">${en && a.categoryEn ? a.categoryEn : a.category}</span> &middot; ${en && a.dateEn ? a.dateEn : a.date}</div>
+          <h2><a href="/artikel.html?slug=${a.slug}">${en && a.titleEn ? a.titleEn : a.title}</a></h2>
+          <p>${en && a.excerptEn ? a.excerptEn : a.excerpt}</p>
           <a class="text-arrow-link" href="/artikel.html?slug=${a.slug}">
-            <span>Baca Selengkapnya</span>
+            <span>${en ? 'Read More' : 'Baca Selengkapnya'}</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -102,6 +105,10 @@ resetBtn?.addEventListener('click', () => {
   if (searchEl) searchEl.value = '';
   render();
 });
+
+render();
+window.addEventListener('ks:lang-change', render);
+requestAnimationFrame(() => initScrollChoreography());
 
 render();
 requestAnimationFrame(() => initScrollChoreography());

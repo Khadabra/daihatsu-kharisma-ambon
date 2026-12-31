@@ -13,28 +13,36 @@ const last = getLastInterest();
 
 // 1. Live WIT Status Pill
 const statusMount = document.getElementById('sales-status-mount');
-if (statusMount) {
-  statusMount.innerHTML = `
-    <span class="status-pill ${status.isOpen ? 'is-open' : 'is-closed'}">
-      <i class="status-dot" aria-hidden="true"></i>
-      <span>${status.badge} &middot; ${status.detail}</span>
-    </span>
-  `;
+function renderSalesWit() {
+  const st = getAmbonShowroomStatus(new Date(), getLang());
+  if (statusMount) {
+    statusMount.innerHTML = `
+      <span class="status-pill ${st.isOpen ? 'is-open' : 'is-closed'}">
+        <i class="status-dot" aria-hidden="true"></i>
+        <span>${st.badge} &middot; ${st.detail}</span>
+      </span>
+    `;
+  }
 }
+renderSalesWit();
 
 // 2. Clean Contextual Last-Viewed Chip
 const heroInterest = document.getElementById('sales-hero-interest');
-if (heroInterest && last) {
-  const carMatch = VEHICLES.find((v) => v.id === last.id || v.name === last.name);
-  heroInterest.hidden = false;
-  heroInterest.innerHTML = `
-    ${carMatch ? `<img src="${carMatch.stageImage}" alt="${carMatch.name}" width="76" height="44">` : ''}
-    <div class="sales-interest-meta">
-      <span>Terakhir Dilihat</span>
-      <strong>${escapeHtml(last.summary)}</strong>
-    </div>
-  `;
+function renderSalesInterest() {
+  const en = getLang() === 'en';
+  if (heroInterest && last) {
+    const carMatch = VEHICLES.find((v) => v.id === last.id || v.name === last.name);
+    heroInterest.hidden = false;
+    heroInterest.innerHTML = `
+      ${carMatch ? `<img src="${carMatch.stageImage}" alt="${carMatch.name}" width="76" height="44">` : ''}
+      <div class="sales-interest-meta">
+        <span>${en ? 'Last Viewed' : 'Terakhir Dilihat'}</span>
+        <strong>${escapeHtml(last.summary)}</strong>
+      </div>
+    `;
+  }
 }
+renderSalesInterest();
 
 // 3. Render Symmetrical 4x2 Opsi B Showroom Roster (All Sales Konsultan)
 const grid = document.getElementById('sales-page-grid');
@@ -121,20 +129,23 @@ let activeCardEl = null;
 function openWaModal(salesObj, triggerEl) {
   if (!waModal || !waBackdrop || !waBody || !salesObj) return;
   activeCardEl = triggerEl || null;
+  const en = getLang() === 'en';
 
   const defaultTopic = last?.summary
-    ? `Konsultasi ${last.summary}`
-    : 'Tanya Harga OTR Ambon & Promo';
+    ? `${en ? 'Consult on' : 'Konsultasi'} ${last.summary}`
+    : (en ? 'Ask Ambon OTR Price & Promo' : 'Tanya Harga OTR Ambon & Promo');
   const unitOptions = Array.from(new Set([
-    ...(last?.summary ? [`Konsultasi ${last.summary}`] : []),
-    'Tanya Harga OTR Ambon & Promo',
-    'Simulasi Kredit & DP',
-    'Jadwal Test Drive Showroom Passo',
-    'Pengadaan Armada Gran Max Niaga'
+    ...(last?.summary ? [`${en ? 'Consult on' : 'Konsultasi'} ${last.summary}`] : []),
+    en ? 'Ask Ambon OTR Price & Promo' : 'Tanya Harga OTR Ambon & Promo',
+    en ? 'Credit Simulation & DP' : 'Simulasi Kredit & DP',
+    en ? 'Passo Showroom Test Drive Schedule' : 'Jadwal Test Drive Showroom Passo',
+    en ? 'Gran Max Commercial Fleet Order' : 'Pengadaan Armada Gran Max Niaga'
   ]));
 
   const composeText = (topic) =>
-    `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin ${topic.toLowerCase()}.`;
+    en
+      ? `Hello ${salesObj.name} (Daihatsu Kharisma Sentosa Ambon Sales Consultant), I would like to inquire about: ${topic}.`
+      : `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin ${topic.toLowerCase()}.`;
 
   const hasWa = buildWhatsAppUrl(salesObj.whatsapp || salesObj.phone || DEALER.whatsapp, composeText(defaultTopic));
 
@@ -142,34 +153,34 @@ function openWaModal(salesObj, triggerEl) {
     <div class="wa-modal-profile">
       <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="160" height="200">
       <div>
-        <span class="wa-modal-eyebrow">Showroom Passo, Ambon</span>
+        <span class="wa-modal-eyebrow">${en ? 'Passo Showroom, Ambon' : 'Showroom Passo, Ambon'}</span>
         <h2 id="wa-modal-title">${escapeHtml(salesObj.name)}</h2>
-        <p>${escapeHtml(salesObj.role)}</p>
+        <p>${escapeHtml(en ? (salesObj.roleEn || salesObj.role) : salesObj.role)}</p>
       </div>
     </div>
 
     <div class="wa-modal-copy">
-      <p class="wa-modal-confirm-q">Konfirmasi lanjut ke WhatsApp konsultan <strong>${escapeHtml(salesObj.name)}</strong>?</p>
-      <label class="wa-topic-label" for="wa-topic-select">Topik / Unit (Opsional)</label>
+      <p class="wa-modal-confirm-q">${en ? `Confirm continuing to WhatsApp with consultant <strong>${escapeHtml(salesObj.name)}</strong>?` : `Konfirmasi lanjut ke WhatsApp konsultan <strong>${escapeHtml(salesObj.name)}</strong>?`}</p>
+      <label class="wa-topic-label" for="wa-topic-select">${en ? 'Topic / Model (Optional)' : 'Topik / Unit (Opsional)'}</label>
       <select id="wa-topic-select" class="wa-topic-select">
         ${unitOptions.map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('')}
       </select>
     </div>
 
     <div class="wa-modal-fallback" id="wa-modal-fallback" hidden>
-      <p>Nomor WhatsApp pribadi ${escapeHtml(salesObj.name)} belum diisi admin. Gunakan saluran resmi di bawah atau salin pesan:</p>
+      <p>${en ? `${escapeHtml(salesObj.name)}'s personal WhatsApp number has not been entered by the admin yet. Use an official channel below or copy the message:` : `Nomor WhatsApp pribadi ${escapeHtml(salesObj.name)} belum diisi admin. Gunakan saluran resmi di bawah atau salin pesan:`}</p>
       <div class="wa-fallback-links">
-        <a href="${DEALER.phoneHref}" class="btn btn-outline btn-sm">Telepon ${DEALER.phone}</a>
-        <a href="/kontak.html" class="btn btn-outline btn-sm" id="wa-fallback-form">Form Kontak</a>
-        <button type="button" class="btn btn-outline btn-sm" id="wa-copy-msg">Salin Pesan</button>
+        <a href="${DEALER.phoneHref}" class="btn btn-outline btn-sm">${en ? 'Call' : 'Telepon'} ${DEALER.phone}</a>
+        <a href="/kontak.html" class="btn btn-outline btn-sm" id="wa-fallback-form">${en ? 'Contact Form' : 'Form Kontak'}</a>
+        <button type="button" class="btn btn-outline btn-sm" id="wa-copy-msg">${en ? 'Copy Message' : 'Salin Pesan'}</button>
       </div>
     </div>
 
     <div class="wa-modal-actions">
-      <button type="button" class="btn btn-outline" id="wa-modal-cancel">Batal</button>
+      <button type="button" class="btn btn-outline" id="wa-modal-cancel">${en ? 'Cancel' : 'Batal'}</button>
       ${hasWa
-        ? `<a href="${hasWa}" target="_blank" rel="noopener noreferrer" class="btn btn-wa" id="wa-confirm-go">Lanjut ke WhatsApp</a>`
-        : `<button type="button" class="btn btn-wa" id="wa-confirm-go">Lanjut ke WhatsApp</button>`
+        ? `<a href="${hasWa}" target="_blank" rel="noopener noreferrer" class="btn btn-wa" id="wa-confirm-go">${en ? 'Continue to WhatsApp' : 'Lanjut ke WhatsApp'}</a>`
+        : `<button type="button" class="btn btn-wa" id="wa-confirm-go">${en ? 'Continue to WhatsApp' : 'Lanjut ke WhatsApp'}</button>`
       }
     </div>
   `;
@@ -247,70 +258,122 @@ renderRoster();
 const REGIONS = [
   {
     code: 'LOKASI TUNGGAL · SHOWROOM 3S PASSO',
+    codeEn: 'SINGLE LOCATION · PASSO 3S SHOWROOM',
     badge: 'Showroom & Test Drive',
+    badgeEn: 'Showroom & Test Drive',
     title: 'Showroom Resmi Daihatsu Passo, Ambon',
+    titleEn: 'Official Daihatsu Passo Showroom, Ambon',
     desc: 'Seluruh unit display, ruang konsultasi kredit, dan bengkel resmi 3S kami berpusat di 1 lokasi di Jl. Laksdya Leo Wattimena, Passo, Kecamatan Baguala.',
+    descEn: 'All display cars, credit consultation desks, and our official 3S workshop operate in 1 location at Jl. Laksdya Leo Wattimena, Passo, Baguala.',
     points: [
       'Unit display dan jadwal test drive terjadwal di Passo',
       'Konsultasi tunai, kredit keluarga, dan tukar tambah',
       'Terintegrasi dengan bengkel resmi dan suku cadang 3S'
     ],
+    pointsEn: [
+      'Showroom display vehicles and scheduled test drives in Passo',
+      'Cash purchases, family financing, and vehicle trade-ins',
+      'Integrated with official 3S workshop and genuine spare parts'
+    ],
     metaLabel: 'Jam Operasional WIT',
+    metaLabelEn: 'WIT Operating Hours',
     metaValue: 'Sen - Jum 08.00 - 16.30 · Sab 08.00 - 12.00',
+    metaValueEn: 'Mon - Fri 08:00 - 16:30 · Sat 08:00 - 12:00',
     ctaLabel: 'Lihat Peta Showroom Passo',
+    ctaLabelEn: 'View Passo Showroom Map',
     ctaHref: '/lokasi.html',
     secondaryLabel: 'Jadwalkan Kunjungan',
+    secondaryLabelEn: 'Schedule Visit',
     secondaryHref: '/kontak.html?topik=Jadwal+Test+Drive'
   },
   {
     code: 'LAYANAN 02 · KOTA AMBON',
+    codeEn: 'SERVICE 02 · AMBON CITY',
     badge: 'Konsultasi & Dokumen',
+    badgeEn: 'Consultation & Docs',
     title: 'Pendampingan Kredit & Jemput Berkas',
+    titleEn: 'Credit Assistance & Document Pickup',
     desc: 'Tim sales dari Showroom Passo siap membantu simulasi DP, pengecekan kelengkapan berkas leasing, dan janji temu konsultasi di area Sirimau, Nusaniwe, hingga Teluk Ambon.',
+    descEn: 'Our Passo consultants assist with down payment simulations, leasing document verification, and in-city appointments across Sirimau, Nusaniwe, and Teluk Ambon.',
     points: [
       'Simulasi angsuran transparan sesuai tenor 12 hingga 60 bulan',
       'Koordinasi survei dan jemput dokumen persyaratan kredit',
       'Taksiran awal tukar tambah kendaraan lama ke unit baru'
     ],
+    pointsEn: [
+      'Transparent installment simulations from 12 to 60 months',
+      'Leasing verification coordination and document pickup',
+      'Initial trade-in appraisal toward a brand-new Daihatsu'
+    ],
     metaLabel: 'Pusat Layanan',
+    metaLabelEn: 'Service Hub',
     metaValue: 'Showroom Passo · Senin - Sabtu WIT',
+    metaValueEn: 'Passo Showroom · Mon - Sat WIT',
     ctaLabel: 'Buka Simulasi Kredit',
+    ctaLabelEn: 'Open Credit Simulator',
     ctaHref: '/simulasi.html',
     secondaryLabel: 'Tanya OTR Kota Ambon',
+    secondaryLabelEn: 'Ask Ambon City OTR',
     secondaryHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo'
   },
   {
     code: 'LAYANAN 03 · NIAGA & INSTANSI',
+    codeEn: 'SERVICE 03 · COMMERCIAL & FLEET',
     badge: 'Lini Usaha Lokal',
+    badgeEn: 'Local Business Line',
     title: 'Pengadaan Armada Gran Max & Operasional',
+    titleEn: 'Gran Max Fleet & Commercial Procurement',
     desc: 'Pendampingan pengadaan Gran Max Pick Up, Minibus, Blind Van, dan Luxio dari Showroom Passo untuk logistik toko, distribusi barang, koperasi, maupun perusahaan.',
+    descEn: 'Dedicated fleet procurement for Gran Max Pick Up, Minibus, Blind Van, and Luxio out of Passo for retail logistics, distribution, cooperatives, and institutions.',
     points: [
       'Konsultasi pilihan varian 1.3L dan 1.5L sesuai muatan',
       'Informasi kebutuhan karoseri boks atau bak standar niaga',
       'Koordinasi dokumen faktur dan STNK untuk badan usaha'
     ],
+    pointsEn: [
+      'Payload guidance across 1.3L and 1.5L variants',
+      'Custom box body or standard flat-deck utility guidance',
+      'Invoice and registration handling for business entities'
+    ],
     metaLabel: 'Lini Niaga',
+    metaLabelEn: 'Commercial Lineup',
     metaValue: 'Gran Max Pick Up, Minibus & Luxio',
+    metaValueEn: 'Gran Max Pick Up, Minibus & Luxio',
     ctaLabel: 'Lihat Lini Niaga',
+    ctaLabelEn: 'View Commercial Lineup',
     ctaHref: '/katalog.html?cat=Niaga',
     secondaryLabel: 'Minta Penawaran Armada',
+    secondaryLabelEn: 'Request Fleet Quote',
     secondaryHref: '/kontak.html?topik=Armada+Niaga&unit=Gran+Max+Pick+Up'
   },
   {
     code: 'LAYANAN 04 · LUAR PULAU AMBON',
+    codeEn: 'SERVICE 04 · OUTSIDE AMBON ISLAND',
     badge: 'Seram, Lease & Sekitarnya',
+    badgeEn: 'Seram, Lease & Nearby',
     title: 'Koordinasi Serah Terima Pembeli Luar Pulau',
+    titleEn: 'Out-of-Island Handover Coordination',
     desc: 'Bagi pelanggan dari Pulau Seram dan Kepulauan Lease, transaksi tetap terpusat di Showroom Passo dengan pendampingan faktur, STNK/BPKB, dan jadwal serah terima unit.',
+    descEn: 'For buyers from Seram Island and the Lease Islands, transactions stay centralized at Passo Showroom with complete invoice, STNK/BPKB, and handover coordination.',
     points: [
       'Konfirmasi kesiapan unit dan jadwal serah terima di Passo',
       'Penjelasan persyaratan dokumen domisili luar Kota Ambon',
       'Koordinasi penyeberangan dan pengiriman unit terencana'
     ],
+    pointsEn: [
+      'Confirm unit readiness and handover schedule at Passo',
+      'Guidance on registration documents outside Ambon City',
+      'Planned inter-island crossing and delivery coordination'
+    ],
     metaLabel: 'Titik Serah Terima',
+    metaLabelEn: 'Handover Point',
     metaValue: '1 Showroom Passo · Koordinasi Terjadwal',
+    metaValueEn: '1 Passo Showroom · Scheduled Coordination',
     ctaLabel: 'Tanya Prosedur Luar Pulau',
+    ctaLabelEn: 'Ask Out-of-Island Procedure',
     ctaHref: '/kontak.html?topik=Tanya+Harga+%2F+Promo',
     secondaryLabel: 'Hubungi Kantor (0911) 3682299',
+    secondaryLabelEn: 'Call Office (0911) 3682299',
     secondaryHref: DEALER.phoneHref
   }
 ];
@@ -321,25 +384,27 @@ let activeRegionIdx = 0;
 
 function renderRegionalPanel(idx, animate = true) {
   if (!regionalPanel || !REGIONS[idx]) return;
+  const en = getLang() === 'en';
   const r = REGIONS[idx];
+  const pts = en && r.pointsEn ? r.pointsEn : r.points;
   regionalPanel.innerHTML = `
     <div class="regional-panel-top">
-      <span class="regional-code">${escapeHtml(r.code)}</span>
-      <span class="regional-badge">${escapeHtml(r.badge)}</span>
+      <span class="regional-code">${escapeHtml(en && r.codeEn ? r.codeEn : r.code)}</span>
+      <span class="regional-badge">${escapeHtml(en && r.badgeEn ? r.badgeEn : r.badge)}</span>
     </div>
-    <h3>${escapeHtml(r.title)}</h3>
-    <p class="regional-desc">${escapeHtml(r.desc)}</p>
+    <h3>${escapeHtml(en && r.titleEn ? r.titleEn : r.title)}</h3>
+    <p class="regional-desc">${escapeHtml(en && r.descEn ? r.descEn : r.desc)}</p>
     <ul class="regional-points">
-      ${r.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+      ${pts.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
     </ul>
     <div class="regional-panel-foot">
       <div class="regional-meta">
-        <span>${escapeHtml(r.metaLabel)}</span>
-        <strong>${escapeHtml(r.metaValue)}</strong>
+        <span>${escapeHtml(en && r.metaLabelEn ? r.metaLabelEn : r.metaLabel)}</span>
+        <strong>${escapeHtml(en && r.metaValueEn ? r.metaValueEn : r.metaValue)}</strong>
       </div>
       <div class="regional-actions">
-        <a href="${r.ctaHref}" class="btn btn-primary btn-sm">${escapeHtml(r.ctaLabel)}</a>
-        <a href="${r.secondaryHref}" class="btn btn-outline-light btn-sm">${escapeHtml(r.secondaryLabel)}</a>
+        <a href="${r.ctaHref}" class="btn btn-primary btn-sm">${escapeHtml(en && r.ctaLabelEn ? r.ctaLabelEn : r.ctaLabel)}</a>
+        <a href="${r.secondaryHref}" class="btn btn-outline-light btn-sm">${escapeHtml(en && r.secondaryLabelEn ? r.secondaryLabelEn : r.secondaryLabel)}</a>
       </div>
     </div>
   `;
@@ -371,7 +436,10 @@ if (regionalTabs.length && regionalPanel) {
 }
 
 window.addEventListener('ks:lang-change', () => {
+  renderSalesWit();
+  renderSalesInterest();
   renderRoster();
+  renderRegionalPanel(activeRegionIdx, false);
 });
 
 requestAnimationFrame(() => initScrollChoreography());

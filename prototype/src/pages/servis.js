@@ -8,19 +8,24 @@ import {
   copyTextToClipboard,
   escapeHtml
 } from '../utils/human-logic.js';
+import { getLang } from '../utils/i18n.js';
 
 initLayout('servis');
 
-const status = getAmbonShowroomStatus();
 const statusMount = document.getElementById('svc-status-mount');
-if (statusMount) {
-  statusMount.innerHTML = `
-    <span class="status-pill ${status.isOpen ? 'is-open' : 'is-closed'}">
-      <i class="status-dot" aria-hidden="true"></i>
-      <span>${status.badge} &middot; ${status.detail}</span>
-    </span>
-  `;
+function renderSvcWit() {
+  const st = getAmbonShowroomStatus(new Date(), getLang());
+  if (statusMount) {
+    statusMount.innerHTML = `
+      <span class="status-pill ${st.isOpen ? 'is-open' : 'is-closed'}">
+        <i class="status-dot" aria-hidden="true"></i>
+        <span>${st.badge} &middot; ${st.detail}</span>
+      </span>
+    `;
+  }
 }
+renderSvcWit();
+window.addEventListener('ks:lang-change', renderSvcWit);
 
 const form = document.getElementById('svc-form');
 const receipt = document.getElementById('svc-receipt');

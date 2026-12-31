@@ -6,27 +6,30 @@ import { initLayout } from '../components/layout.js';
 import { initPanoramaStrips, initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES, ARTICLES, formatRupiah } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus } from '../utils/human-logic.js';
+import { getLang } from '../utils/i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
 initLayout('beranda');
 
 const reduced = isReducedMotion();
-const witStatus = getAmbonShowroomStatus();
 
 const homeBentoStatus = document.getElementById('home-bento-status');
-if (homeBentoStatus) {
-  homeBentoStatus.innerHTML = `
-    <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}">
-      <i class="status-dot" aria-hidden="true"></i>
-      <span>${witStatus.badge} &middot; ${witStatus.detail}</span>
-    </span>
-  `;
-}
-
 const workshopWitEl = document.getElementById('sb-workshop-wit');
-if (workshopWitEl) {
-  workshopWitEl.textContent = `${witStatus.badge} · Passo`;
+function renderHomeWit() {
+  const witStatus = getAmbonShowroomStatus(new Date(), getLang());
+  if (homeBentoStatus) {
+    homeBentoStatus.innerHTML = `
+      <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}">
+        <i class="status-dot" aria-hidden="true"></i>
+        <span>${witStatus.badge} &middot; ${witStatus.detail}</span>
+      </span>
+    `;
+  }
+  if (workshopWitEl) {
+    workshopWitEl.textContent = `${witStatus.badge} · Passo`;
+  }
 }
+renderHomeWit();
 
 // 1. Hero Full-Bleed Photographic Carousel (Embla + Synchronized Progress Rail)
 const heroViewport = document.getElementById('hero-viewport');
@@ -174,8 +177,12 @@ const catTabs = Array.from(document.querySelectorAll('#katalog .cat-tab'));
 
 let catalogEmbla = null;
 
+let currentHomeCat = 'all';
+
 function renderCatalogCards(filterCat, immediate = false) {
   if (!catalogTrack) return;
+  currentHomeCat = filterCat;
+  const en = getLang() === 'en';
   const list = filterCat === 'all' ? VEHICLES : VEHICLES.filter((v) => v.category === filterCat);
   catalogTrack.innerHTML = list.map((v) => `
     <article class="vw-car-card" data-category="${v.category}">
@@ -195,7 +202,7 @@ function renderCatalogCards(filterCat, immediate = false) {
         </div>
         <div class="vw-card-info">
           <h3 class="vw-card-name">${v.name}</h3>
-          <p class="vw-card-meta">${v.seats} &middot; ${v.priceRef > 0 ? `Mulai ${v.priceLabel}*` : v.priceLabel}</p>
+          <p class="vw-card-meta">${en ? (v.seatsEn || v.seats) : v.seats} &middot; ${v.priceRef > 0 ? `${en ? 'Starts' : 'Mulai'} ${v.priceLabel}*` : (en ? (v.priceLabelEn || v.priceLabel) : v.priceLabel)}</p>
         </div>
       </a>
     </article>
@@ -319,9 +326,12 @@ const STUDIO_SEGMENTS = [
     cutImg: '/assets/cars/rocky-hybrid-cut.png',
     title: 'Rocky e-Smart Hybrid',
     desc: 'SUV kompak bertenaga motor listrik e-Smart dengan akselerasi responsif dan konsumsi BBM efisien di jalur kota maupun tanjakan Ambon.',
+    descEn: 'Compact series-hybrid SUV powered by an e-Smart electric drive motor for responsive acceleration and strong economy across Ambon.',
     seats: '5 Penumpang',
+    seatsEn: '5 Passengers',
     engine: '1.2L Hybrid · e-Smart',
-    price: 'Rp 299.850.000*'
+    price: 'Rp 299.850.000*',
+    priceEn: 'Rp 299.850.000*'
   },
   {
     id: 'all-new-xenia',
@@ -329,9 +339,12 @@ const STUDIO_SEGMENTS = [
     cutImg: '/assets/cars/all-new-xenia-cut.png',
     title: 'All New Xenia',
     desc: 'MPV 7 penumpang dengan kabin lega dan fleksibel untuk keluarga Maluku, tersedia dalam pilihan mesin 1.3L dan 1.5L serta transmisi Manual atau CVT.',
+    descEn: 'Spacious 7-seater family MPV with versatile cabin comfort for Maluku journeys, offered in 1.3L or 1.5L Manual and CVT.',
     seats: '7 Penumpang',
+    seatsEn: '7 Passengers',
     engine: '1.3L / 1.5L · MT / CVT',
-    price: 'Rp 229.650.000*'
+    price: 'Rp 229.650.000*',
+    priceEn: 'Rp 229.650.000*'
   },
   {
     id: 'new-sirion',
@@ -339,9 +352,12 @@ const STUDIO_SEGMENTS = [
     cutImg: '/assets/cars/new-sirion-cut.png',
     title: 'New Sirion',
     desc: 'Hatchback lincah dengan radius putar ringkas dan transmisi CVT halus untuk mobilitas harian di jalanan padat pusat Kota Ambon.',
+    descEn: 'Nimble urban hatchback with tight turning radius and smooth CVT tuned for busy Ambon city streets.',
     seats: '5 Penumpang',
+    seatsEn: '5 Passengers',
     engine: '1.3L Dual VVT-i · CVT',
-    price: 'Rp 236.350.000*'
+    price: 'Rp 236.350.000*',
+    priceEn: 'Rp 236.350.000*'
   },
   {
     id: 'gran-max-pickup',
@@ -349,9 +365,12 @@ const STUDIO_SEGMENTS = [
     cutImg: '/assets/cars/gran-max-pickup-cut.png',
     title: 'Gran Max Pick Up',
     desc: 'Armada niaga bak terbuka yang lapang dan tangguh untuk distribusi toko, hasil bumi, dan pengiriman proyek di Ambon serta Maluku.',
+    descEn: 'Heavy-duty flat-deck pickup built to haul store goods, project cargo, and agricultural distribution across Ambon and Maluku.',
     seats: '3 Penumpang',
+    seatsEn: '3 Passengers',
     engine: '1.3L / 1.5L · Manual',
-    price: 'Konfirmasi OTR Ambon'
+    price: 'Konfirmasi OTR Ambon',
+    priceEn: 'Confirm Ambon OTR'
   }
 ];
 
@@ -382,16 +401,17 @@ function setStudioSegment(nextIdx) {
   });
 
   const applyContent = () => {
+    const en = getLang() === 'en';
     if (sbCarImg) {
       sbCarImg.src = item.cutImg;
       sbCarImg.alt = `Daihatsu ${item.title}`;
     }
     if (sbWatermark) sbWatermark.textContent = item.watermark;
     if (sbTitle) sbTitle.textContent = item.title;
-    if (sbDesc) sbDesc.textContent = item.desc;
-    if (sbSeats) sbSeats.textContent = item.seats;
+    if (sbDesc) sbDesc.textContent = en ? (item.descEn || item.desc) : item.desc;
+    if (sbSeats) sbSeats.textContent = en ? (item.seatsEn || item.seats) : item.seats;
     if (sbEngine) sbEngine.textContent = item.engine;
-    if (sbPrice) sbPrice.textContent = item.price;
+    if (sbPrice) sbPrice.textContent = en ? (item.priceEn || item.price) : item.price;
     if (sbCtaDetail) sbCtaDetail.href = `/detail-mobil.html?id=${item.id}`;
     if (sbCtaCompare) sbCtaCompare.href = `/katalog.html?compare=${item.id}#bandingkan`;
   };
@@ -545,19 +565,21 @@ if (routePath && !reduced && typeof routePath.getTotalLength === 'function') {
 
 // 4. Balanced Asymmetric Editorial News Grid (1 Lead + 3 Indexed Rows)
 const newsGrid = document.getElementById('home-news-grid');
-if (newsGrid && ARTICLES.length) {
+function renderHomeNews() {
+  if (!newsGrid || !ARTICLES.length) return;
+  const en = getLang() === 'en';
   const [lead, ...rest] = ARTICLES.slice(0, 4);
   newsGrid.innerHTML = `
     <article class="ed-lead">
       <a class="ed-lead-media" href="/artikel.html?slug=${lead.slug}" data-curtain data-parallax>
-        <img src="${lead.image}" alt="${lead.title}" width="960" height="600" loading="lazy">
+        <img src="${lead.image}" alt="${en && lead.titleEn ? lead.titleEn : lead.title}" width="960" height="600" loading="lazy">
       </a>
       <div class="ed-lead-copy">
-        <div class="news-meta"><span class="news-cat">${lead.category}</span> &middot; ${lead.date}</div>
-        <h3 class="ed-lead-title"><a href="/artikel.html?slug=${lead.slug}">${lead.title}</a></h3>
-        <p class="ed-lead-excerpt">${lead.excerpt}</p>
+        <div class="news-meta"><span class="news-cat">${en && lead.categoryEn ? lead.categoryEn : lead.category}</span> &middot; ${en && lead.dateEn ? lead.dateEn : lead.date}</div>
+        <h3 class="ed-lead-title"><a href="/artikel.html?slug=${lead.slug}">${en && lead.titleEn ? lead.titleEn : lead.title}</a></h3>
+        <p class="ed-lead-excerpt">${en && lead.excerptEn ? lead.excerptEn : lead.excerpt}</p>
         <a class="text-arrow-link" href="/artikel.html?slug=${lead.slug}">
-          <span>Baca Artikel Lengkap</span>
+          <span>${en ? 'Read Full Article' : 'Baca Artikel Lengkap'}</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
       </div>
@@ -567,13 +589,13 @@ if (newsGrid && ARTICLES.length) {
         <article class="ed-row">
           <span class="ed-row-num" aria-hidden="true">0${idx + 1}</span>
           <a class="ed-row-thumb" href="/artikel.html?slug=${a.slug}" data-curtain>
-            <img src="${a.image}" alt="${a.title}" width="320" height="220" loading="lazy">
+            <img src="${a.image}" alt="${en && a.titleEn ? a.titleEn : a.title}" width="320" height="220" loading="lazy">
           </a>
           <div class="ed-row-body">
-            <div class="news-meta"><span class="news-cat">${a.category}</span> &middot; ${a.date}</div>
-            <h3><a href="/artikel.html?slug=${a.slug}">${a.title}</a></h3>
+            <div class="news-meta"><span class="news-cat">${en && a.categoryEn ? a.categoryEn : a.category}</span> &middot; ${en && a.dateEn ? a.dateEn : a.date}</div>
+            <h3><a href="/artikel.html?slug=${a.slug}">${en && a.titleEn ? a.titleEn : a.title}</a></h3>
             <a class="text-arrow-link" href="/artikel.html?slug=${a.slug}">
-              <span>Baca Artikel</span>
+              <span>${en ? 'Read Article' : 'Baca Artikel'}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
           </div>
@@ -582,5 +604,19 @@ if (newsGrid && ARTICLES.length) {
     </div>
   `;
 }
+renderHomeNews();
+
+window.addEventListener('ks:lang-change', () => {
+  const en = getLang() === 'en';
+  renderHomeWit();
+  renderCatalogCards(currentHomeCat, true);
+  const segItem = STUDIO_SEGMENTS[activeSegIdx];
+  if (segItem) {
+    if (sbDesc) sbDesc.textContent = en ? (segItem.descEn || segItem.desc) : segItem.desc;
+    if (sbSeats) sbSeats.textContent = en ? (segItem.seatsEn || segItem.seats) : segItem.seats;
+    if (sbPrice) sbPrice.textContent = en ? (segItem.priceEn || segItem.price) : segItem.price;
+  }
+  renderHomeNews();
+});
 
 requestAnimationFrame(() => initScrollChoreography());

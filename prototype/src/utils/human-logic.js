@@ -12,6 +12,16 @@ const DAY_MAP = {
 };
 
 const DAY_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function resolveLang(langOverride) {
+  if (langOverride === 'en' || langOverride === 'id') return langOverride;
+  try {
+    return localStorage.getItem('ks_lang') === 'en' ? 'en' : 'id';
+  } catch {
+    return 'id';
+  }
+}
 
 function getAmbonParts(now = new Date()) {
   try {
@@ -55,8 +65,10 @@ function getAmbonParts(now = new Date()) {
   }
 }
 
-export function getAmbonShowroomStatus(now = new Date()) {
+export function getAmbonShowroomStatus(now = new Date(), langOverride = null) {
   const { dayIdx, dayName, minutesOfDay } = getAmbonParts(now);
+  const en = resolveLang(langOverride) === 'en';
+  const localizedDay = en ? DAY_EN[dayIdx] : dayName;
   const openMin = 8 * 60;
   const closeWeekday = 16 * 60 + 30;
   const closeSat = 12 * 60;
@@ -64,33 +76,35 @@ export function getAmbonShowroomStatus(now = new Date()) {
   if (dayIdx >= 1 && dayIdx <= 5 && minutesOfDay >= openMin && minutesOfDay < closeWeekday) {
     return {
       isOpen: true,
-      badge: 'Showroom Buka',
-      detail: 'Tutup pukul 16.30 WIT',
-      dayName
+      badge: en ? 'Showroom Open' : 'Showroom Buka',
+      detail: en ? 'Closes at 16:30 WIT' : 'Tutup pukul 16.30 WIT',
+      dayName: localizedDay
     };
   }
 
   if (dayIdx === 6 && minutesOfDay >= openMin && minutesOfDay < closeSat) {
     return {
       isOpen: true,
-      badge: 'Showroom Buka',
-      detail: 'Tutup pukul 12.00 WIT',
-      dayName
+      badge: en ? 'Showroom Open' : 'Showroom Buka',
+      detail: en ? 'Closes at 12:00 WIT' : 'Tutup pukul 12.00 WIT',
+      dayName: localizedDay
     };
   }
 
-  let detail = 'Buka Senin 08.00 WIT';
+  let detail = en ? 'Opens Monday 08:00 WIT' : 'Buka Senin 08.00 WIT';
   if (dayIdx >= 1 && dayIdx <= 6 && minutesOfDay < openMin) {
-    detail = 'Buka pukul 08.00 WIT';
+    detail = en ? 'Opens at 08:00 WIT' : 'Buka pukul 08.00 WIT';
   } else if (dayIdx >= 1 && dayIdx <= 5 && minutesOfDay >= closeWeekday) {
-    detail = dayIdx === 5 ? 'Buka Sabtu 08.00 WIT' : 'Buka besok 08.00 WIT';
+    detail = dayIdx === 5
+      ? (en ? 'Opens Saturday 08:00 WIT' : 'Buka Sabtu 08.00 WIT')
+      : (en ? 'Opens tomorrow 08:00 WIT' : 'Buka besok 08.00 WIT');
   }
 
   return {
     isOpen: false,
-    badge: 'Showroom Tutup',
+    badge: en ? 'Showroom Closed' : 'Showroom Tutup',
     detail,
-    dayName
+    dayName: localizedDay
   };
 }
 

@@ -1685,7 +1685,64 @@
 }
 
 .vdp-car-img {
-  transition: filter 260ms var(--ease), opacity 140ms var(--ease);
+  position: relative;
+  z-index: 2;
+  transition: opacity 220ms var(--ease);
+}
+
+.vdp-car-img-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bp-hd-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+  color: rgba(236, 240, 246, 0.9);
+}
+
+.bp-hd-caption-bar span {
+  font-size: 0.72rem;
+  color: var(--dark-muted);
+  white-space: nowrap;
+}
+
+.bp-hd-img.is-photo-view {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.bp-hd-viewport.is-photo-mode {
+  cursor: default;
+}
+
+.bp-hd-viewport.is-photo-mode .bp-hd-car-wrap {
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+}
+
+.bp-hd-viewport.is-photo-mode .bp-hd-grid-floor,
+.bp-hd-viewport.is-photo-mode .bp-hd-floor-shadow,
+.bp-hd-viewport.is-photo-mode .bp-hd-height-guide,
+.bp-hd-viewport.is-photo-mode .bp-hd-length-guide,
+.bp-hd-viewport.is-photo-mode .bp-hd-hint,
+.bp-hd-viewport.is-photo-mode .bp-hotspot {
+  display: none;
 }
 
 .vdp-car-canvas {

@@ -9,20 +9,25 @@ import {
   copyTextToClipboard,
   escapeHtml
 } from '../utils/human-logic.js';
+import { getLang } from '../utils/i18n.js';
 
 initLayout('kontak');
 
-const status = getAmbonShowroomStatus();
-const statusHtml = `
-  <span class="status-pill ${status.isOpen ? 'is-open' : 'is-closed'}">
-    <i class="status-dot" aria-hidden="true"></i>
-    <span>${status.badge} &middot; ${status.detail}</span>
-  </span>
-`;
 const statusMount = document.getElementById('cnt-status-mount');
 const darkStatus = document.getElementById('cnt-dark-status');
-if (statusMount) statusMount.innerHTML = statusHtml;
-if (darkStatus) darkStatus.innerHTML = statusHtml;
+function renderKontakWit() {
+  const st = getAmbonShowroomStatus(new Date(), getLang());
+  const html = `
+    <span class="status-pill ${st.isOpen ? 'is-open' : 'is-closed'}">
+      <i class="status-dot" aria-hidden="true"></i>
+      <span>${st.badge} &middot; ${st.detail}</span>
+    </span>
+  `;
+  if (statusMount) statusMount.innerHTML = html;
+  if (darkStatus) darkStatus.innerHTML = html;
+}
+renderKontakWit();
+window.addEventListener('ks:lang-change', renderKontakWit);
 
 const params = new URLSearchParams(window.location.search);
 const topicPills = Array.from(document.querySelectorAll('#cnt-topic-pills .sim-pill-btn'));

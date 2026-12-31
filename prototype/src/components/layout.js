@@ -5,6 +5,7 @@ import { getAmbonShowroomStatus } from '../utils/human-logic.js';
 import { applyTranslations, getLang, setLang } from '../utils/i18n.js';
 
 function renderMegaCars(filterCat = 'all') {
+  const en = getLang() === 'en';
   const list = filterCat === 'all' ? VEHICLES : VEHICLES.filter((v) => v.category === filterCat);
   return list.map((v) => `
     <a href="/detail-mobil.html?id=${v.id}" class="mega-car-item">
@@ -13,7 +14,7 @@ function renderMegaCars(filterCat = 'all') {
       </div>
       <div class="mega-car-meta">
         <strong>${v.name}</strong>
-        <span>${v.priceRef > 0 ? `Mulai ${v.priceLabel}*` : 'Konfirmasi OTR'}</span>
+        <span>${v.priceRef > 0 ? `${en ? 'Starts' : 'Mulai'} ${v.priceLabel}*` : (en ? 'Confirm OTR' : 'Konfirmasi OTR')}</span>
       </div>
     </a>
   `).join('');
@@ -24,10 +25,10 @@ export function initLayout(activeKey = 'beranda') {
   const isService = activeKey === 'servis' || activeKey === 'simulasi';
   const isDealer = activeKey === 'lokasi' || activeKey === 'tentang';
   const cls = (k) => (k === activeKey ? 'nav-link is-active' : 'nav-link');
-  const witStatus = getAmbonShowroomStatus();
+  const witStatus = getAmbonShowroomStatus(new Date(), getLang());
 
   const headerHtml = `
-    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    <a class="skip-link" href="#main" data-i18n="skip.main">Lewati ke konten utama</a>
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a class="brand-lockup" href="/index.html" aria-label="Beranda Daihatsu Kharisma Sentosa Ambon">
@@ -117,14 +118,14 @@ export function initLayout(activeKey = 'beranda') {
             </a>
           </div>
           <aside class="mega-info-col">
-            <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}">
+            <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}" data-wit-pill>
               <i class="status-dot" aria-hidden="true"></i>
-              <span>${witStatus.badge}</span>
+              <span data-wit-badge>${witStatus.badge}</span>
             </span>
-            <p class="mega-info-detail">${witStatus.detail}</p>
+            <p class="mega-info-detail" data-wit-detail>${witStatus.detail}</p>
             <div class="mega-hours">
-              <span>Senin - Jumat: ${DEALER.hoursWeekday}</span>
-              <span>Sabtu: ${DEALER.hoursSaturday}</span>
+              <span><span data-i18n="footer.monFri">Senin - Jumat</span>: ${DEALER.hoursWeekday}</span>
+              <span><span data-i18n="footer.sat">Sabtu</span>: ${DEALER.hoursSaturday}</span>
             </div>
             <a href="${DEALER.phoneHref}" class="mega-phone-link">${DEALER.phone}</a>
           </aside>
@@ -139,23 +140,23 @@ export function initLayout(activeKey = 'beranda') {
               <div class="mega-svc-thumb">
                 <img src="/assets/sections/test-drive-coastal.jpg" alt="Lokasi Showroom Passo Ambon" width="480" height="240" loading="lazy">
               </div>
-              <strong>Lokasi Showroom Passo</strong>
-              <span>Peta interaktif, alamat &amp; jam WIT</span>
+              <strong data-i18n="mega.dealerLocTitle">Lokasi Showroom Passo</strong>
+              <span data-i18n="mega.dealerLocSub">Peta interaktif, alamat &amp; jam WIT</span>
             </a>
             <a href="/tentang.html" class="mega-svc-card">
               <div class="mega-svc-thumb">
                 <img src="/assets/hero/hero-1-lineup.jpg" alt="Tentang PT Kharisma Sentosa Daihatsu Ambon" width="480" height="240" loading="lazy">
               </div>
-              <strong>Tentang Kami</strong>
-              <span>Profil dealer resmi 3S di Ambon</span>
+              <strong data-i18n="mega.dealerAboutTitle">Tentang Kami</strong>
+              <span data-i18n="mega.dealerAboutSub">Profil dealer resmi 3S di Ambon</span>
             </a>
           </div>
           <aside class="mega-info-col">
-            <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}">
+            <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}" data-wit-pill>
               <i class="status-dot" aria-hidden="true"></i>
-              <span>${witStatus.badge}</span>
+              <span data-wit-badge>${witStatus.badge}</span>
             </span>
-            <p class="mega-info-detail">${witStatus.detail}</p>
+            <p class="mega-info-detail" data-wit-detail>${witStatus.detail}</p>
             <p class="mega-info-addr">Jl. Laksdya Leo Wattimena, Passo, Baguala, Kota Ambon 97232</p>
             <a href="${DEALER.phoneHref}" class="mega-phone-link">${DEALER.phone}</a>
           </aside>
@@ -168,26 +169,26 @@ export function initLayout(activeKey = 'beranda') {
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu seluler" aria-hidden="true">
       <div class="drawer-head">
-        <strong>Menu Dealer</strong>
+        <strong data-i18n="drawer.title">Menu Dealer</strong>
         <button type="button" class="icon-close-btn" id="mobile-close" aria-label="Tutup menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="drawer-status-row">
-        <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}">
+        <span class="status-pill ${witStatus.isOpen ? 'is-open' : 'is-closed'}" data-wit-pill>
           <i class="status-dot" aria-hidden="true"></i>
-          <span>${witStatus.badge}</span>
+          <span data-wit-badge>${witStatus.badge}</span>
         </span>
-        <span class="drawer-status-detail">${witStatus.detail}</span>
+        <span class="drawer-status-detail" data-wit-detail>${witStatus.detail}</span>
       </div>
       <nav class="drawer-links" aria-label="Navigasi seluler">
-        <span class="drawer-group-title">Model Mobil</span>
-        <a href="/katalog.html">Semua Model (10 Unit)</a>
-        <a href="/katalog.html#bandingkan">Bandingkan 2 Unit</a>
-        <span class="drawer-group-title">Layanan</span>
-        <a href="/simulasi.html">Simulasi Kredit &amp; Trade-In</a>
-        <a href="/servis.html">Servis &amp; Bengkel Resmi</a>
-        <a href="/kontak.html?topik=Jadwal+Test+Drive">Jadwal Test Drive</a>
+        <span class="drawer-group-title" data-i18n="drawer.models">Model Mobil</span>
+        <a href="/katalog.html" data-i18n="drawer.allModels">Semua Model (10 Unit)</a>
+        <a href="/katalog.html#bandingkan" data-i18n="drawer.compare">Bandingkan 2 Unit</a>
+        <span class="drawer-group-title" data-i18n="drawer.services">Layanan</span>
+        <a href="/simulasi.html" data-i18n="drawer.sim">Simulasi Kredit &amp; Trade-In</a>
+        <a href="/servis.html" data-i18n="drawer.svcBook">Servis &amp; Bengkel Resmi</a>
+        <a href="/kontak.html?topik=Jadwal+Test+Drive" data-i18n="drawer.td">Jadwal Test Drive</a>
         <span class="drawer-group-title" data-i18n="drawer.dealer">Dealer</span>
         <a href="/tim-sales.html" data-i18n="drawer.sales">Tim Sales</a>
         <a href="/gallery-delivery.html" data-i18n="drawer.delivery">Gallery Delivery</a>
@@ -215,32 +216,32 @@ export function initLayout(activeKey = 'beranda') {
             <img src="/assets/logo-kharisma-ambon-cut.png" alt="Logo Kharisma Sentosa Ambon" class="footer-logo-k" width="64" height="41">
           </div>
           <p>${DEALER.name}. ${DEALER.address}.</p>
-          <p style="margin-top:8px;">Telepon: <a href="${DEALER.phoneHref}" style="color:#fff; font-weight:700; text-decoration:underline;">${DEALER.phone}</a></p>
+          <p style="margin-top:8px;"><span data-i18n="footer.phoneLbl">Telepon</span>: <a href="${DEALER.phoneHref}" style="color:#fff; font-weight:700; text-decoration:underline;">${DEALER.phone}</a></p>
         </div>
         <div class="footer-col">
-          <h3>Halaman</h3>
-          <a href="/index.html">Beranda</a>
-          <a href="/katalog.html">Model Mobil</a>
-          <a href="/simulasi.html">Simulasi Kredit</a>
-          <a href="/servis.html">Servis &amp; Bengkel</a>
+          <h3 data-i18n="footer.pages">Halaman</h3>
+          <a href="/index.html" data-i18n="footer.home">Beranda</a>
+          <a href="/katalog.html" data-i18n="nav.models">Model Mobil</a>
+          <a href="/simulasi.html" data-i18n="mega.sim">Simulasi Kredit</a>
+          <a href="/servis.html" data-i18n="drawer.svcBook">Servis &amp; Bengkel</a>
           <a href="/tim-sales.html" data-i18n="nav.sales">Tim Sales</a>
           <a href="/gallery-delivery.html" data-i18n="nav.delivery">Gallery Delivery</a>
           <a href="/lokasi.html" data-i18n="drawer.loc">Lokasi Showroom</a>
-          <a href="/berita.html">Berita &amp; Panduan</a>
-          <a href="/tentang.html">Tentang Kami</a>
-          <a href="/kontak.html">Hubungi Kami</a>
+          <a href="/berita.html" data-i18n="drawer.news">Berita &amp; Panduan</a>
+          <a href="/tentang.html" data-i18n="drawer.about">Tentang Kami</a>
+          <a href="/kontak.html" data-i18n="drawer.contact">Hubungi Kami</a>
         </div>
         <div class="footer-col">
-          <h3>Jam Operasional (WIT)</h3>
-          <p style="margin:0 0 6px;">Senin - Jumat: ${DEALER.hoursWeekday}</p>
-          <p style="margin:0 0 6px;">Sabtu: ${DEALER.hoursSaturday}</p>
-          <p style="margin:0 0 14px;">Minggu &amp; Libur: Tutup</p>
-          <p style="font-size:0.8rem;">Seluruh informasi harga OTR Ambon, promo berlaku, dan ketersediaan unit mengikuti konfirmasi resmi PT Kharisma Sentosa Daihatsu Ambon.</p>
+          <h3 data-i18n="footer.hours">Jam Operasional (WIT)</h3>
+          <p style="margin:0 0 6px;"><span data-i18n="footer.monFri">Senin - Jumat</span>: ${DEALER.hoursWeekday}</p>
+          <p style="margin:0 0 6px;"><span data-i18n="footer.sat">Sabtu</span>: ${DEALER.hoursSaturday}</p>
+          <p style="margin:0 0 14px;" data-i18n="footer.sun">Minggu &amp; Libur: Tutup</p>
+          <p style="font-size:0.8rem;" data-i18n="footer.disclaimer">Seluruh informasi harga OTR Ambon, promo berlaku, dan ketersediaan unit mengikuti konfirmasi resmi PT Kharisma Sentosa Daihatsu Ambon.</p>
         </div>
       </div>
       <div class="container footer-bottom">
         <span>&copy; 2026 ${DEALER.name}.</span>
-        <span>Harga OTR dan promo mengikuti konfirmasi resmi dealer.</span>
+        <span data-i18n="footer.bottomNote">Harga OTR dan promo mengikuti konfirmasi resmi dealer.</span>
       </div>
     </footer>
 
@@ -251,19 +252,19 @@ export function initLayout(activeKey = 'beranda') {
       <nav class="vw-dock" aria-label="Pintasan cepat dealer">
         <a href="/lokasi.html" class="dock-link${activeKey === 'lokasi' ? ' is-current' : ''}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Lokasi</span>
+          <span data-i18n="dock.loc">Lokasi</span>
         </a>
         <a href="/simulasi.html" class="dock-link${activeKey === 'simulasi' ? ' is-current' : ''}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          <span>Simulasi</span>
+          <span data-i18n="dock.sim">Simulasi</span>
         </a>
         <a href="/servis.html" class="dock-link${activeKey === 'servis' ? ' is-current' : ''}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          <span>Servis</span>
+          <span data-i18n="dock.svc">Servis</span>
         </a>
         <button type="button" class="dock-cta" id="faq-toggle" aria-expanded="false" aria-controls="faq-panel" aria-label="Buka Asisten FAQ Daihatsu Ambon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>Tanya FAQ</span>
+          <span data-i18n="dock.faq">Tanya FAQ</span>
         </button>
       </nav>
     </div>
@@ -271,8 +272,8 @@ export function initLayout(activeKey = 'beranda') {
     <section class="faq-panel" id="faq-panel" role="dialog" aria-labelledby="faq-heading" hidden>
       <header class="faq-head">
         <div>
-          <h2 id="faq-heading">Asisten FAQ Daihatsu Ambon</h2>
-          <p>${witStatus.badge} &middot; ${witStatus.detail}</p>
+          <h2 id="faq-heading" data-i18n="faq.heading">Asisten FAQ Daihatsu Ambon</h2>
+          <p id="faq-wit-line">${witStatus.badge} &middot; ${witStatus.detail}</p>
         </div>
         <button type="button" class="icon-close-btn icon-close-light" id="faq-close" aria-label="Tutup FAQ">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -282,8 +283,8 @@ export function initLayout(activeKey = 'beranda') {
       <p class="faq-hint" id="faq-hint" hidden></p>
       <form class="faq-form" id="faq-form" novalidate>
         <label for="faq-input" class="sr-only">Ketik pertanyaan FAQ</label>
-        <input type="text" id="faq-input" placeholder="Tulis pertanyaan, cth: harga xenia..." autocomplete="off">
-        <button type="submit" aria-label="Kirim pertanyaan">
+        <input type="text" id="faq-input" data-i18n-placeholder="faq.placeholder" placeholder="Tulis pertanyaan, cth: harga xenia..." autocomplete="off">
+        <button type="submit" data-i18n-aria="faq.send" aria-label="Kirim pertanyaan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
       </form>
@@ -458,12 +459,13 @@ export function initLayout(activeKey = 'beranda') {
     if (opts.chips && opts.chips.length) {
       const wrap = document.createElement('div');
       wrap.className = 'faq-chips';
+      const en = getLang() === 'en';
       opts.chips.forEach((f) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'faq-chip';
-        b.textContent = f.question;
-        b.addEventListener('click', () => handleFaq(f.question, f));
+        b.textContent = en && f.questionEn ? f.questionEn : f.question;
+        b.addEventListener('click', () => handleFaq(b.textContent, f));
         wrap.appendChild(b);
       });
       box.appendChild(wrap);
@@ -485,7 +487,7 @@ export function initLayout(activeKey = 'beranda') {
     if (lower.includes('rocky hybrid') || lower.includes('e-smart') || lower.includes('hybrid')) {
       pushIf(VEHICLES.find((v) => v.id === 'rocky-hybrid'));
     }
-    if (lower.includes('pick up') || lower.includes('pickup') || lower.includes('bak')) {
+    if (lower.includes('pick up') || lower.includes('pickup') || lower.includes('bak') || lower.includes('cargo')) {
       pushIf(VEHICLES.find((v) => v.id === 'gran-max-pickup'));
     }
     if (lower.includes('minibus') || lower.includes('blind van')) {
@@ -502,9 +504,10 @@ export function initLayout(activeKey = 'beranda') {
   }
 
   function buildFallbackLinks(userQuestion) {
+    const en = getLang() === 'en';
     const links = [
       {
-        label: 'Tanyakan via Form (Terisi Otomatis)',
+        label: en ? 'Ask via Form (Pre-filled)' : 'Tanyakan via Form (Terisi Otomatis)',
         href: `/kontak.html?topik=Pertanyaan+Umum&pesan=${encodeURIComponent(userQuestion)}`,
         primary: true
       }
@@ -514,144 +517,158 @@ export function initLayout(activeKey = 'beranda') {
       `Halo admin PT Kharisma Sentosa Daihatsu Ambon, saya ingin bertanya: ${userQuestion}`
     );
     if (dealerWaUrl) {
-      links.push({ label: 'WhatsApp Dealer', href: dealerWaUrl, external: true });
+      links.push({ label: en ? 'Dealer WhatsApp' : 'WhatsApp Dealer', href: dealerWaUrl, external: true });
     } else {
-      links.push({ label: 'Pilih Tim Sales', href: '/tim-sales.html' });
+      links.push({ label: en ? 'Choose Sales Consultant' : 'Pilih Tim Sales', href: '/tim-sales.html' });
     }
-    links.push({ label: `Telepon ${DEALER.phone}`, href: DEALER.phoneHref });
+    links.push({ label: `${en ? 'Call' : 'Telepon'} ${DEALER.phone}`, href: DEALER.phoneHref });
     return links;
   }
 
   const suggestedFaqs = FAQS.filter((f) => f.suggested !== false);
 
   function handleFaq(raw, direct) {
+    const en = getLang() === 'en';
     faqHint.hidden = true;
     const q = String(raw || '').trim();
     if (!q) {
-      faqHint.textContent = 'Silakan ketik pertanyaan Anda terlebih dahulu.';
+      faqHint.textContent = en ? 'Please enter your question first.' : 'Silakan ketik pertanyaan Anda terlebih dahulu.';
       faqHint.hidden = false;
       return;
     }
     appendMsg(q, 'user');
     faqInput.value = '';
     if (direct) {
-      appendMsg(direct.answer, 'bot');
+      appendMsg(en && direct.answerEn ? direct.answerEn : direct.answer, 'bot');
       return;
     }
 
     const lower = q.toLowerCase();
 
-    // Very short or noisy unclear input -> honest clarifying prompt
     if (lower.length < 3 || /^[^a-z0-9]+$/i.test(lower)) {
       appendMsg(
-        'Ketik minimal satu kata kunci atau topik, misalnya nama mobil (Xenia, Terios, Rocky), kredit, servis, atau jam buka showroom.',
+        en
+          ? 'Please enter at least one keyword or topic, such as model name (Xenia, Terios, Rocky), financing, service, or showroom hours.'
+          : 'Ketik minimal satu kata kunci atau topik, misalnya nama mobil (Xenia, Terios, Rocky), kredit, servis, atau jam buka showroom.',
         'bot',
         { chips: suggestedFaqs.slice(0, 3) }
       );
       return;
     }
 
-    // Polite greetings
-    if (/^(halo|hai|hello|permisi|selamat (pagi|siang|sore|malam))\b/.test(lower) && lower.length < 30) {
-      const st = getAmbonShowroomStatus();
+    if (/^(halo|hai|hello|hi|permisi|selamat (pagi|siang|sore|malam)|good (morning|afternoon|evening))\b/.test(lower) && lower.length < 30) {
+      const st = getAmbonShowroomStatus(new Date(), getLang());
       appendMsg(
-        `Halo! Saat ini ${st.badge.toLowerCase()} (${st.detail}). Ada info unit Daihatsu, simulasi kredit, atau jadwal servis yang ingin Anda tanyakan?`,
+        en
+          ? `Hello! Currently: ${st.badge} (${st.detail}). Would you like info on Daihatsu models, credit simulation, or workshop service booking?`
+          : `Halo! Saat ini ${st.badge.toLowerCase()} (${st.detail}). Ada info unit Daihatsu, simulasi kredit, atau jadwal servis yang ingin Anda tanyakan?`,
         'bot',
         { chips: suggestedFaqs.slice(0, 3) }
       );
       return;
     }
-    if (/terima ?kasih|makasih|thanks/.test(lower)) {
-      appendMsg(`Sama-sama. Silakan hubungi kantor kami di ${DEALER.phone} bila butuh bantuan lanjutan.`, 'bot');
-      return;
-    }
-
-    // Live WIT status intent
-    if (/buka sekarang|sedang buka|masih buka|jam buka|operasional|tutup|hari minggu/.test(lower)) {
-      const st = getAmbonShowroomStatus();
+    if (/terima ?kasih|makasih|thanks|thank you/.test(lower)) {
       appendMsg(
-        `Status saat ini (WIT): ${st.badge}, ${st.detail}. Jadwal rutin: Senin - Jumat ${DEALER.hoursWeekday}, Sabtu ${DEALER.hoursSaturday}. Minggu & libur nasional tutup.`,
-        'bot',
-        { links: [{ label: 'Lokasi Showroom', href: '/lokasi.html' }] }
+        en ? `You are welcome! Feel free to call us at ${DEALER.phone} whenever you need assistance.` : `Sama-sama. Silakan hubungi kantor kami di ${DEALER.phone} bila butuh bantuan lanjutan.`,
+        'bot'
       );
       return;
     }
 
-    // Test Drive & Trade-In intents
+    if (/buka sekarang|sedang buka|masih buka|jam buka|operasional|tutup|hari minggu|open now|opening hours|working hours|sunday/.test(lower)) {
+      const st = getAmbonShowroomStatus(new Date(), getLang());
+      appendMsg(
+        en
+          ? `Live WIT Status: ${st.badge}, ${st.detail}. Regular schedule: Monday - Friday ${DEALER.hoursWeekday}, Saturday ${DEALER.hoursSaturday}. Closed on Sundays & public holidays.`
+          : `Status saat ini (WIT): ${st.badge}, ${st.detail}. Jadwal rutin: Senin - Jumat ${DEALER.hoursWeekday}, Sabtu ${DEALER.hoursSaturday}. Minggu & libur nasional tutup.`,
+        'bot',
+        { links: [{ label: en ? 'Showroom Location' : 'Lokasi Showroom', href: '/lokasi.html' }] }
+      );
+      return;
+    }
+
     if (/test ?drive|uji coba|coba nyetir|coba mobil/.test(lower)) {
       const cars = findVehiclesFromQuery(lower);
       const unitParam = cars[0] ? `&unit=${encodeURIComponent(cars[0].name)}` : '';
       appendMsg(
-        'Jadwal test drive di showroom Passo dibuka Senin sampai Sabtu (waktu WIT). Anda bisa memilih unit dan rencana tanggal kunjungan secara online.',
+        en
+          ? 'Test drives at Passo showroom run Monday to Saturday (WIT hours). You can pick your preferred model and date online.'
+          : 'Jadwal test drive di showroom Passo dibuka Senin sampai Sabtu (waktu WIT). Anda bisa memilih unit dan rencana tanggal kunjungan secara online.',
         'bot',
-        { links: [{ label: 'Jadwalkan Test Drive', href: `/kontak.html?topik=Jadwal+Test+Drive${unitParam}`, primary: true }] }
+        { links: [{ label: en ? 'Schedule Test Drive' : 'Jadwalkan Test Drive', href: `/kontak.html?topik=Jadwal+Test+Drive${unitParam}`, primary: true }] }
       );
       return;
     }
 
     if (/tukar tambah|trade ?in|mobil lama|tukar unit/.test(lower)) {
       appendMsg(
-        'PT Kharisma Sentosa melayani tukar tambah unit lama Anda dengan mobil baru Daihatsu. Isi merek, tipe, dan tahun kendaraan lama Anda untuk taksasi awal tim sales.',
+        en
+          ? 'PT Kharisma Sentosa accepts trade-ins of your current car toward a new Daihatsu. Share your make, model, and year for an initial sales appraisal.'
+          : 'PT Kharisma Sentosa melayani tukar tambah unit lama Anda dengan mobil baru Daihatsu. Isi merek, tipe, dan tahun kendaraan lama Anda untuk taksasi awal tim sales.',
         'bot',
-        { links: [{ label: 'Form Tukar Tambah', href: `/kontak.html?topik=Tukar+Tambah&pesan=${encodeURIComponent(q)}`, primary: true }] }
+        { links: [{ label: en ? 'Trade-In Form' : 'Form Tukar Tambah', href: `/kontak.html?topik=Tukar+Tambah&pesan=${encodeURIComponent(q)}`, primary: true }] }
       );
       return;
     }
 
-    // Compare or multi-model / ambiguous vehicle questions
     const matchedCars = findVehiclesFromQuery(lower);
     if (matchedCars.length >= 2) {
       const summary = matchedCars
         .slice(0, 2)
-        .map((c) => `${c.name} (${c.seatsShort} kursi, ${c.priceRef > 0 ? `mulai ${c.priceLabel}*` : c.priceLabel})`)
+        .map((c) => `${c.name} (${c.seatsShort} ${en ? 'seats' : 'kursi'}, ${c.priceRef > 0 ? `${en ? 'from' : 'mulai'} ${c.priceLabel}*` : (en ? (c.priceLabelEn || c.priceLabel) : c.priceLabel)})`)
         .join(' vs ');
       appendMsg(
-        `Anda menyebut lebih dari satu model: ${summary}. Gunakan fitur Bandingkan 2 Unit untuk melihat selisih dimensi, mesin, dan harganya berdampingan.`,
+        en
+          ? `You mentioned more than one model: ${summary}. Use Compare 2 Models to view dimensions, engine specs, and reference pricing side by side.`
+          : `Anda menyebut lebih dari satu model: ${summary}. Gunakan fitur Bandingkan 2 Unit untuk melihat selisih dimensi, mesin, dan harganya berdampingan.`,
         'bot',
         {
           links: [
-            { label: 'Bandingkan 2 Unit', href: `/katalog.html?compare=${matchedCars[0].id}#bandingkan`, primary: true },
-            { label: `Detail ${matchedCars[0].name}`, href: `/detail-mobil.html?id=${matchedCars[0].id}` }
+            { label: en ? 'Compare 2 Models' : 'Bandingkan 2 Unit', href: `/katalog.html?compare=${matchedCars[0].id}#bandingkan`, primary: true },
+            { label: `${matchedCars[0].name} ${en ? 'Details' : 'Detail'}`, href: `/detail-mobil.html?id=${matchedCars[0].id}` }
           ]
         }
       );
       return;
     }
 
-    if (matchedCars.length === 1 && !/kredit|dp|cicil|angsuran|seram|masohi|karoseri|indent|stok/.test(lower)) {
+    if (matchedCars.length === 1 && !/kredit|credit|financing|dp|cicil|angsuran|seram|masohi|karoseri|indent|stok|stock/.test(lower)) {
       const matchedCar = matchedCars[0];
       const priceText = matchedCar.priceRef > 0
-        ? `harga referensi mulai ${matchedCar.priceLabel}* (konfirmasi OTR Ambon final ke tim sales)`
-        : 'harga mengikuti konfirmasi OTR Ambon ke tim sales';
-      const links = [{ label: `Detail ${matchedCar.name}`, href: `/detail-mobil.html?id=${matchedCar.id}`, primary: true }];
+        ? (en ? `reference price starting from ${matchedCar.priceLabel}* (confirm final Ambon OTR with sales)` : `harga referensi mulai ${matchedCar.priceLabel}* (konfirmasi OTR Ambon final ke tim sales)`)
+        : (en ? 'pricing confirmed with Ambon sales team' : 'harga mengikuti konfirmasi OTR Ambon ke tim sales');
+      const links = [{ label: en ? `${matchedCar.name} Details` : `Detail ${matchedCar.name}`, href: `/detail-mobil.html?id=${matchedCar.id}`, primary: true }];
       if (matchedCar.priceRef > 0) {
-        links.push({ label: 'Simulasi Kredit', href: `/simulasi.html?model=${matchedCar.id}` });
+        links.push({ label: en ? 'Credit Simulator' : 'Simulasi Kredit', href: `/simulasi.html?model=${matchedCar.id}` });
       } else {
-        links.push({ label: 'Tanya OTR Ambon', href: `/kontak.html?unit=${encodeURIComponent(matchedCar.name)}&topik=Tanya+Harga+%2F+Promo` });
+        links.push({ label: en ? 'Ask Ambon OTR' : 'Tanya OTR Ambon', href: `/kontak.html?unit=${encodeURIComponent(matchedCar.name)}&topik=Tanya+Harga+%2F+Promo` });
       }
       appendMsg(
-        `Daihatsu ${matchedCar.name} (${matchedCar.category}): ${matchedCar.seats}, mesin ${matchedCar.engineShort}, transmisi ${matchedCar.transShort}, ${priceText}.`,
+        en
+          ? `Daihatsu ${matchedCar.name} (${matchedCar.categoryEn || matchedCar.category}): ${matchedCar.seatsEn || matchedCar.seats}, ${matchedCar.engineShort} engine, ${matchedCar.transShortEn || matchedCar.transShort} transmission, ${priceText}.`
+          : `Daihatsu ${matchedCar.name} (${matchedCar.category}): ${matchedCar.seats}, mesin ${matchedCar.engineShort}, transmisi ${matchedCar.transShort}, ${priceText}.`,
         'bot',
         { links }
       );
       return;
     }
 
-    if (/bandingkan|perbandingan|rekomendasi|pilih mobil|mending mana/.test(lower)) {
+    if (/bandingkan|perbandingan|rekomendasi|pilih mobil|mending mana|compare|which one|recommend/.test(lower)) {
       appendMsg(
-        'Untuk membandingkan dua model Daihatsu secara berdampingan atau melihat panduan memilih mobil sesuai rute Ambon, silakan cek halaman berikut:',
+        en
+          ? 'Compare two Daihatsu models side by side or read our Ambon family vehicle buying guide below:'
+          : 'Untuk membandingkan dua model Daihatsu secara berdampingan atau melihat panduan memilih mobil sesuai rute Ambon, silakan cek halaman berikut:',
         'bot',
         {
           links: [
-            { label: 'Bandingkan 2 Unit', href: '/katalog.html#bandingkan', primary: true },
-            { label: 'Panduan Mobil Keluarga', href: '/artikel.html?slug=pertimbangan-memilih-mobil-keluarga-ambon' }
+            { label: en ? 'Compare 2 Models' : 'Bandingkan 2 Unit', href: '/katalog.html#bandingkan', primary: true },
+            { label: en ? 'Family Car Guide' : 'Panduan Mobil Keluarga', href: '/artikel.html?slug=pertimbangan-memilih-mobil-keluarga-ambon' }
           ]
         }
       );
       return;
     }
 
-    // Scored Keyword FAQ Match across expanded FAQS
     let best = null;
     let bestScore = 0;
     let secondScore = 0;
@@ -669,10 +686,11 @@ export function initLayout(activeKey = 'beranda') {
       }
     }
 
-    // Handle ambiguous tie across different FAQ categories
     if (best && bestScore >= 2 && bestScore === secondScore) {
       appendMsg(
-        `Pertanyaan Anda mencakup beberapa topik sekaligus. Pilih informasi paling dekat di bawah atau lanjutkan ke tim kami:`,
+        en
+          ? 'Your question touches on multiple topics. Choose the closest option below or contact our Passo team directly:'
+          : 'Pertanyaan Anda mencakup beberapa topik sekaligus. Pilih informasi paling dekat di bawah atau lanjutkan ke tim kami:',
         'bot',
         {
           links: buildFallbackLinks(q),
@@ -683,10 +701,12 @@ export function initLayout(activeKey = 'beranda') {
     }
 
     if (best && bestScore >= 2) {
-      appendMsg(best.answer, 'bot');
+      appendMsg(en && best.answerEn ? best.answerEn : best.answer, 'bot');
     } else {
       appendMsg(
-        'Maaf, pertanyaan ini membutuhkan konfirmasi langsung tim dealer kami karena di luar daftar FAQ otomatis. Silakan kirim langsung pertanyaan Anda (teks sudah terisi otomatis):',
+        en
+          ? 'This question requires direct confirmation from our sales team as it is outside our automated FAQ list. Send it directly with your text pre-filled:'
+          : 'Maaf, pertanyaan ini membutuhkan konfirmasi langsung tim dealer kami karena di luar daftar FAQ otomatis. Silakan kirim langsung pertanyaan Anda (teks sudah terisi otomatis):',
         'bot',
         {
           links: buildFallbackLinks(q),
@@ -697,12 +717,19 @@ export function initLayout(activeKey = 'beranda') {
   }
 
   function setFaq(open) {
+    const en = getLang() === 'en';
     faqPanel.hidden = !open;
     faqToggle.setAttribute('aria-expanded', String(open));
     updateScrollChrome();
     if (open && !faqInit) {
       faqInit = true;
-      appendMsg('Halo! Saya asisten FAQ otomatis dealer (bukan AI generatif). Pilih topik cepat atau ketik pertanyaan Anda:', 'bot', { chips: suggestedFaqs });
+      appendMsg(
+        en
+          ? 'Hello! I am the automated dealer FAQ assistant (not generative AI). Choose a quick topic or type your question:'
+          : 'Halo! Saya asisten FAQ otomatis dealer (bukan AI generatif). Pilih topik cepat atau ketik pertanyaan Anda:',
+        'bot',
+        { chips: suggestedFaqs }
+      );
     }
     if (open) faqInput.focus();
   }
@@ -729,6 +756,23 @@ export function initLayout(activeKey = 'beranda') {
       else if (activeMegaId) closeAllMegas();
     }
   });
+
+  function syncChromeLang() {
+    const curLang = getLang();
+    const st = getAmbonShowroomStatus(new Date(), curLang);
+    document.querySelectorAll('[data-wit-pill]').forEach((el) => {
+      el.classList.toggle('is-open', st.isOpen);
+      el.classList.toggle('is-closed', !st.isOpen);
+    });
+    document.querySelectorAll('[data-wit-badge]').forEach((el) => { el.textContent = st.badge; });
+    document.querySelectorAll('[data-wit-detail]').forEach((el) => { el.textContent = st.detail; });
+    const faqWit = document.getElementById('faq-wit-line');
+    if (faqWit) faqWit.textContent = `${st.badge} · ${st.detail}`;
+    const activeCatBtn = document.querySelector('.mega-filter-btn.is-active');
+    if (megaCarGrid) megaCarGrid.innerHTML = renderMegaCars(activeCatBtn?.dataset?.mcat || 'all');
+  }
+
+  window.addEventListener('ks:lang-change', syncChromeLang);
 
   // Bilingual Language Switcher (ID / EN)
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {

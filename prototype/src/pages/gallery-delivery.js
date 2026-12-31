@@ -11,25 +11,24 @@ const reduced = isReducedMotion();
 const status = getAmbonShowroomStatus();
 
 const statusMount = document.getElementById('delivery-status-mount');
-if (statusMount) {
+function renderDeliveryStatus() {
+  if (!statusMount) return;
+  const st = getAmbonShowroomStatus(new Date(), getLang());
   statusMount.innerHTML = `
-    <span class="status-pill ${status.isOpen ? 'is-open' : 'is-closed'}">
+    <span class="status-pill ${st.isOpen ? 'is-open' : 'is-closed'}">
       <i class="status-dot" aria-hidden="true"></i>
-      <span>${status.badge} &middot; ${status.detail}</span>
+      <span>${st.badge} &middot; ${st.detail}</span>
     </span>
   `;
 }
+renderDeliveryStatus();
 
 const delivGrid = document.getElementById('delivery-grid');
-const delivTabs = Array.from(document.querySelectorAll('#delivery-filters .deliv-tab'));
-let currentCat = 'all';
 
-function renderDeliveryGallery(cat = 'all', animate = false) {
+function renderDeliveryGallery(animate = false) {
   if (!delivGrid) return;
-  currentCat = cat;
   const isEn = getLang() === 'en';
-  const items = cat === 'all' ? DELIVERY_GALLERY : DELIVERY_GALLERY.filter((d) => d.category === cat);
-  delivGrid.innerHTML = items.map((d) => `
+  delivGrid.innerHTML = DELIVERY_GALLERY.map((d) => `
     <article class="delivery-card">
       <div class="delivery-media">
         <img src="${d.image}" alt="${escapeHtml(isEn && d.titleEn ? d.titleEn : d.title)}" width="960" height="720" loading="lazy">
@@ -57,21 +56,10 @@ function renderDeliveryGallery(cat = 'all', animate = false) {
 }
 
 if (delivGrid) {
-  renderDeliveryGallery('all', false);
-  delivTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.dfilter || 'all';
-      delivTabs.forEach((t) => {
-        const a = t === tab;
-        t.classList.toggle('is-active', a);
-        t.setAttribute('aria-selected', String(a));
-      });
-      renderDeliveryGallery(cat, true);
-    });
-  });
-
+  renderDeliveryGallery(false);
   window.addEventListener('ks:lang-change', () => {
-    renderDeliveryGallery(currentCat, false);
+    renderDeliveryStatus();
+    renderDeliveryGallery(false);
   });
 }
 

@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
 import { VEHICLES } from '../data/dealer-data.js';
+import { getLang } from '../utils/i18n.js';
 
 initLayout('katalog');
 
@@ -40,6 +41,7 @@ if (preCompare && VEHICLES.some((v) => v.id === preCompare)) {
 
 function renderGrid() {
   if (!grid) return;
+  const en = getLang() === 'en';
   grid.innerHTML = VEHICLES.map((v) => {
     const transLower = v.transShort.toLowerCase();
     const hasMt = transLower.includes('mt') || transLower.includes('manual');
@@ -54,10 +56,10 @@ function renderGrid() {
       data-search="${(v.name + ' ' + v.category + ' ' + v.engineShort + ' ' + v.transShort).toLowerCase()}"
     >
       <div class="katalog-card-top">
-        <span class="katalog-cat-tag">${v.category}</span>
+        <span class="katalog-cat-tag">${en ? (v.categoryEn || v.category) : v.category}</span>
         <button type="button" class="katalog-pin-btn" data-pin="${v.id}" aria-pressed="false">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Bandingkan</span>
+          <span>${en ? 'Compare' : 'Bandingkan'}</span>
         </button>
       </div>
       <a href="/detail-mobil.html?id=${v.id}" class="katalog-stage-link">
@@ -70,21 +72,21 @@ function renderGrid() {
       <div class="katalog-card-body">
         <h2 class="katalog-name"><a href="/detail-mobil.html?id=${v.id}">${v.name}</a></h2>
         <div class="katalog-specs-row">
-          <span>${v.seatsShort} Kursi</span>
-          <span>${v.transShort}</span>
+          <span>${v.seatsShort} ${en ? 'Seats' : 'Kursi'}</span>
+          <span>${en ? (v.transShortEn || v.transShort) : v.transShort}</span>
           <span>${v.engineShort}</span>
         </div>
-        <p class="katalog-price">${v.priceRef > 0 ? `<strong>${v.priceLabel}*</strong>` : `<strong>${v.priceLabel}</strong>`}</p>
+        <p class="katalog-price">${v.priceRef > 0 ? `<strong>${v.priceLabel}*</strong>` : `<strong>${en ? (v.priceLabelEn || v.priceLabel) : v.priceLabel}</strong>`}</p>
         <div class="katalog-actions">
           <a href="/detail-mobil.html?id=${v.id}" class="btn btn-primary btn-sm katalog-act-main">
-            <span>Detail</span>
+            <span>${en ? 'Details' : 'Detail'}</span>
             <span class="btn-arrow-box" aria-hidden="true">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
           </a>
           ${v.priceRef > 0
-            ? `<a href="/simulasi.html?model=${v.id}" class="btn btn-outline btn-sm">Simulasi</a>`
-            : `<a href="/kontak.html?unit=${encodeURIComponent(v.name)}&topik=Tanya+Harga+%2F+Promo" class="btn btn-outline btn-sm">Tanya OTR</a>`}
+            ? `<a href="/simulasi.html?model=${v.id}" class="btn btn-outline btn-sm">${en ? 'Simulator' : 'Simulasi'}</a>`
+            : `<a href="/kontak.html?unit=${encodeURIComponent(v.name)}&topik=Tanya+Harga+%2F+Promo" class="btn btn-outline btn-sm">${en ? 'Ask OTR' : 'Tanya OTR'}</a>`}
         </div>
       </div>
     </article>
@@ -120,13 +122,14 @@ function togglePin(id) {
 }
 
 function syncPinUI() {
+  const en = getLang() === 'en';
   document.querySelectorAll('.katalog-pin-btn').forEach((btn) => {
     const pinned = pinnedIds.includes(btn.dataset.pin);
     btn.classList.toggle('is-pinned', pinned);
     btn.setAttribute('aria-pressed', String(pinned));
     const label = btn.querySelector('span');
     const svg = btn.querySelector('svg');
-    if (label) label.textContent = pinned ? 'Dipilih' : 'Bandingkan';
+    if (label) label.textContent = pinned ? (en ? 'Selected' : 'Dipilih') : (en ? 'Compare' : 'Bandingkan');
     if (svg) svg.innerHTML = pinned ? ICON_CHECK : ICON_PLUS;
   });
 
@@ -174,7 +177,7 @@ function applyFilter() {
     }
   });
   if (empty) empty.hidden = visible > 0;
-  if (countBadge) countBadge.textContent = `${visible} Unit`;
+  if (countBadge) countBadge.textContent = getLang() === 'en' ? `${visible} Models` : `${visible} Unit`;
 
   if (!reduced && visibleCards.length) {
     gsap.fromTo(
@@ -217,6 +220,7 @@ function textRow(label, aText, bText) {
 
 function renderCompare(animateCars = false) {
   if (!duelEl || !tbl) return;
+  const en = getLang() === 'en';
   const a = VEHICLES.find((v) => v.id === compareA) || VEHICLES[2];
   const b = VEHICLES.find((v) => v.id === compareB) || VEHICLES[1];
   const opts = VEHICLES.map((v) => `<option value="${v.id}">${v.name}</option>`).join('');
@@ -230,8 +234,8 @@ function renderCompare(animateCars = false) {
         <img src="${a.stageImage}" alt="${a.name}" class="compare-car-img" width="420" height="250">
       </div>
       <div class="compare-side-foot">
-        <span class="compare-side-cat">${a.category}</span>
-        <a href="/detail-mobil.html?id=${a.id}" class="btn btn-outline-light btn-sm">Detail ${a.name}</a>
+        <span class="compare-side-cat">${en ? (a.categoryEn || a.category) : a.category}</span>
+        <a href="/detail-mobil.html?id=${a.id}" class="btn btn-outline-light btn-sm">${en ? `${a.name} Details` : `Detail ${a.name}`}</a>
       </div>
     </div>
     <div class="compare-vs-badge" aria-hidden="true">VS</div>
@@ -243,8 +247,8 @@ function renderCompare(animateCars = false) {
         <img src="${b.stageImage}" alt="${b.name}" class="compare-car-img" width="420" height="250">
       </div>
       <div class="compare-side-foot">
-        <span class="compare-side-cat">${b.category}</span>
-        <a href="/detail-mobil.html?id=${b.id}" class="btn btn-outline-light btn-sm">Detail ${b.name}</a>
+        <span class="compare-side-cat">${en ? (b.categoryEn || b.category) : b.category}</span>
+        <a href="/detail-mobil.html?id=${b.id}" class="btn btn-outline-light btn-sm">${en ? `${b.name} Details` : `Detail ${b.name}`}</a>
       </div>
     </div>
   `;
@@ -273,18 +277,18 @@ function renderCompare(animateCars = false) {
   const maxPrice = 320000000;
   const maxSeats = 11;
   const maxLength = 4600;
-  const aPriceText = a.priceRef > 0 ? `${a.priceLabel}*` : a.priceLabel;
-  const bPriceText = b.priceRef > 0 ? `${b.priceLabel}*` : b.priceLabel;
+  const aPriceText = a.priceRef > 0 ? `${a.priceLabel}*` : (en ? (a.priceLabelEn || a.priceLabel) : a.priceLabel);
+  const bPriceText = b.priceRef > 0 ? `${b.priceLabel}*` : (en ? (b.priceLabelEn || b.priceLabel) : b.priceLabel);
 
   tbl.innerHTML = [
-    barRow('Harga Referensi', a.priceRef, b.priceRef, aPriceText, bPriceText, maxPrice),
-    barRow('Kapasitas', a.seatsNum, b.seatsNum, a.seats, b.seats, maxSeats),
-    barRow('Panjang Bodi', a.lengthMm, b.lengthMm, `${a.lengthMm.toLocaleString('id-ID')} mm`, `${b.lengthMm.toLocaleString('id-ID')} mm`, maxLength),
-    textRow('Kategori', a.category, b.category),
-    textRow('Mesin', a.engine, b.engine),
-    textRow('Transmisi', a.transmission, b.transmission),
-    textRow('Bahan Bakar', a.fuel, b.fuel),
-    textRow('Dimensi P x L x T', a.dimensions, b.dimensions)
+    barRow(en ? 'Reference Price' : 'Harga Referensi', a.priceRef, b.priceRef, aPriceText, bPriceText, maxPrice),
+    barRow(en ? 'Seating Capacity' : 'Kapasitas', a.seatsNum, b.seatsNum, en ? (a.seatsEn || a.seats) : a.seats, en ? (b.seatsEn || b.seats) : b.seats, maxSeats),
+    barRow(en ? 'Body Length' : 'Panjang Bodi', a.lengthMm, b.lengthMm, `${a.lengthMm.toLocaleString('id-ID')} mm`, `${b.lengthMm.toLocaleString('id-ID')} mm`, maxLength),
+    textRow(en ? 'Segment' : 'Kategori', en ? (a.categoryEn || a.category) : a.category, en ? (b.categoryEn || b.category) : b.category),
+    textRow(en ? 'Engine' : 'Mesin', en ? (a.engineEn || a.engine) : a.engine, en ? (b.engineEn || b.engine) : b.engine),
+    textRow(en ? 'Transmission' : 'Transmisi', en ? (a.transmissionEn || a.transmission) : a.transmission, en ? (b.transmissionEn || b.transmission) : b.transmission),
+    textRow(en ? 'Fuel Type' : 'Bahan Bakar', en ? (a.fuelEn || a.fuel) : a.fuel, en ? (b.fuelEn || b.fuel) : b.fuel),
+    textRow(en ? 'Dimensions L x W x H' : 'Dimensi P x L x T', a.dimensions, b.dimensions)
   ].join('');
 
   if (animateCars && !reduced) {
@@ -340,5 +344,12 @@ if (preCompare) {
     document.getElementById('bandingkan')?.scrollIntoView({ behavior: 'smooth' });
   });
 }
+
+window.addEventListener('ks:lang-change', () => {
+  renderGrid();
+  applyFilter();
+  syncPinUI();
+  renderCompare(false);
+});
 
 requestAnimationFrame(() => initScrollChoreography());
