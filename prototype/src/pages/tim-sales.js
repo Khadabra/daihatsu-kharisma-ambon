@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { initLayout } from '../components/layout.js';
 import { initScrollChoreography, isReducedMotion } from '../components/motion.js';
-import { SALES_TEAM, VEHICLES, DEALER, buildWhatsAppUrl } from '../data/dealer-data.js';
+import { SALES_TEAM, DELIVERY_GALLERY, VEHICLES, DEALER, buildWhatsAppUrl } from '../data/dealer-data.js';
 import { getAmbonShowroomStatus, getLastInterest, copyTextToClipboard, escapeHtml } from '../utils/human-logic.js';
 
 initLayout('tim-sales');
@@ -35,12 +35,12 @@ if (heroInterest && last) {
   `;
 }
 
-// 3. Render Symmetrical 4x2 Opsi B Showroom Roster (All Sales Konsultan, Zero Unit Fokus, Clean Portrait Cards)
+// 3. Render Symmetrical 4x2 Opsi B Showroom Roster (All Sales Konsultan)
 const grid = document.getElementById('sales-page-grid');
 
 function renderGridCard(s) {
   return `
-    <article class="sales-member-card sales-card-opsi-b" data-sales-card="${s.id}" data-open-sheet="${s.id}" tabindex="0" role="button" aria-label="Konsultasi dengan ${escapeHtml(s.name)}, ${escapeHtml(s.role)}">
+    <article class="sales-member-card sales-card-opsi-b" data-sales-card="${s.id}" data-open-wa="${s.id}" tabindex="0" role="button" aria-label="Hubungi ${escapeHtml(s.name)} via WhatsApp">
       <div class="sales-member-media is-portrait">
         <img src="${s.image}" alt="${escapeHtml(s.name)} - ${escapeHtml(s.role)}" width="800" height="1000" loading="lazy">
         <div class="sales-card-badges">
@@ -78,18 +78,18 @@ function renderRoster() {
     </div>
   `;
 
-  grid.querySelectorAll('[data-open-sheet]').forEach((el) => {
-    const sObj = SALES_TEAM.find((x) => x.id === el.dataset.openSheet);
+  grid.querySelectorAll('[data-open-wa]').forEach((el) => {
+    const sObj = SALES_TEAM.find((x) => x.id === el.dataset.openWa);
     if (!sObj) return;
     el.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      openSheet(sObj, el);
+      openWaModal(sObj, el);
     });
     if (el.getAttribute('role') === 'button') {
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openSheet(sObj, el);
+          openWaModal(sObj, el);
         }
       });
     }
@@ -105,162 +105,187 @@ function renderRoster() {
   }
 }
 
-// 4. Right-Side Editorial Concierge Slide-Over Sheet
-const sheet = document.getElementById('sales-sheet');
-const sheetBackdrop = document.getElementById('sales-sheet-backdrop');
-const sheetBody = document.getElementById('sales-sheet-body');
-const sheetClose = document.getElementById('sheet-close');
-
-const INTENTS = [
-  { key: 'Tanya Harga / Promo', label: 'Minta OTR Ambon' },
-  { key: 'Simulasi Kredit', label: 'Hitungan Kredit DP 25%' },
-  { key: 'Jadwal Test Drive', label: 'Jadwal Test Drive' }
-];
+// 4. Compact WhatsApp Confirmation Dialog
+const waModal = document.getElementById('wa-modal');
+const waBackdrop = document.getElementById('wa-modal-backdrop');
+const waBody = document.getElementById('wa-modal-body');
+const waClose = document.getElementById('wa-modal-close');
 
 let activeCardEl = null;
 
-function openSheet(salesObj, triggerEl) {
-  if (!sheet || !sheetBackdrop || !sheetBody || !salesObj) return;
+function openWaModal(salesObj, triggerEl) {
+  if (!waModal || !waBackdrop || !waBody || !salesObj) return;
   activeCardEl = triggerEl || null;
 
-  let chosenIntent = INTENTS[0].key;
-  const defaultUnit = last?.summary || 'Semua Model Daihatsu';
-  let chosenUnit = defaultUnit;
+  const defaultTopic = last?.summary
+    ? `Konsultasi ${last.summary}`
+    : 'Tanya Harga OTR Ambon & Promo';
   const unitOptions = Array.from(new Set([
-    ...(last?.summary ? [last.summary] : []),
-    'Semua Model Daihatsu',
-    ...VEHICLES.slice(0, 5).map((car) => car.name)
+    ...(last?.summary ? [`Konsultasi ${last.summary}`] : []),
+    'Tanya Harga OTR Ambon & Promo',
+    'Simulasi Kredit & DP',
+    'Jadwal Test Drive Showroom Passo',
+    'Pengadaan Armada Gran Max Niaga'
   ]));
 
-  function buildMessage() {
-    if (chosenIntent === 'Simulasi Kredit') {
-      return `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin minta simulasi kredit DP 25% untuk ${chosenUnit}.`;
-    }
-    if (chosenIntent === 'Jadwal Test Drive') {
-      return `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin menjadwalkan test drive untuk ${chosenUnit} di showroom Passo.`;
-    }
-    return `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), mohon informasi harga OTR Ambon dan stok untuk ${chosenUnit}.`;
-  }
+  const composeText = (topic) =>
+    `Halo ${salesObj.name} (Sales Konsultan Daihatsu Kharisma Sentosa Ambon), saya ingin ${topic.toLowerCase()}.`;
 
-  const waUrl = buildWhatsAppUrl(salesObj.phone, buildMessage());
-  const waBtnHtml = waUrl
-    ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full" id="sheet-wa-btn">Kirim via WhatsApp</a>`
-    : `<button type="button" class="btn btn-primary btn-full" id="sheet-copy-btn">Salin Pesan Konsultasi</button>`;
+  const hasWa = buildWhatsAppUrl(salesObj.whatsapp || salesObj.phone || DEALER.whatsapp, composeText(defaultTopic));
 
-  sheetBody.innerHTML = `
-    <div class="sheet-portrait-wrap">
-      <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="600" height="750">
-      <div class="sheet-portrait-meta">
-        <span class="sales-spec-pill">Showroom Passo, Ambon</span>
-        <h2 id="sheet-name">${escapeHtml(salesObj.name)}</h2>
+  waBody.innerHTML = `
+    <div class="wa-modal-profile">
+      <img src="${salesObj.image}" alt="${escapeHtml(salesObj.name)}" width="160" height="200">
+      <div>
+        <span class="wa-modal-eyebrow">Showroom Passo, Ambon</span>
+        <h2 id="wa-modal-title">${escapeHtml(salesObj.name)}</h2>
         <p>${escapeHtml(salesObj.role)}</p>
       </div>
     </div>
 
-    <div class="sheet-content">
-      <div class="sheet-facts">
-        <div><span>Layanan</span><strong>Harga OTR Ambon, Kredit, Tukar Tambah &amp; Test Drive</strong></div>
-        <div><span>Area</span><strong>${escapeHtml(salesObj.coverage || 'Kota Ambon & Maluku')}</strong></div>
-        <div><span>Bahasa</span><strong>${escapeHtml(salesObj.languages)}</strong></div>
-        <div><span>Status WIT</span><strong>${escapeHtml(status.badge)} (${escapeHtml(status.detail)})</strong></div>
-      </div>
+    <div class="wa-modal-copy">
+      <p class="wa-modal-confirm-q">Konfirmasi lanjut ke WhatsApp konsultan <strong>${escapeHtml(salesObj.name)}</strong>?</p>
+      <label class="wa-topic-label" for="wa-topic-select">Topik / Unit (Opsional)</label>
+      <select id="wa-topic-select" class="wa-topic-select">
+        ${unitOptions.map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('')}
+      </select>
+    </div>
 
-      <div class="sheet-composer">
-        <span class="mini-label">Pilih Keperluan</span>
-        <div class="slot-pills" id="sheet-intents">
-          ${INTENTS.map((it) => `
-            <button type="button" class="sim-pill-btn ${it.key === chosenIntent ? 'is-active' : ''}" data-intent="${it.key}">${it.label}</button>
-          `).join('')}
-        </div>
-
-        <span class="mini-label" style="margin-top:14px;">Unit Tujuan (Opsional)</span>
-        <div class="slot-pills" id="sheet-units">
-          ${unitOptions.map((u) => `
-            <button type="button" class="sim-pill-btn ${u === chosenUnit ? 'is-active' : ''}" data-unit="${escapeHtml(u)}">${escapeHtml(u)}</button>
-          `).join('')}
-        </div>
-
-        <span class="mini-label" style="margin-top:14px;">Pratinjau Pesan</span>
-        <pre class="sales-msg-preview" id="sheet-msg-preview"></pre>
+    <div class="wa-modal-fallback" id="wa-modal-fallback" hidden>
+      <p>Nomor WhatsApp pribadi ${escapeHtml(salesObj.name)} belum diisi admin. Gunakan saluran resmi di bawah atau salin pesan:</p>
+      <div class="wa-fallback-links">
+        <a href="${DEALER.phoneHref}" class="btn btn-outline btn-sm">Telepon ${DEALER.phone}</a>
+        <a href="/kontak.html" class="btn btn-outline btn-sm" id="wa-fallback-form">Form Kontak</a>
+        <button type="button" class="btn btn-outline btn-sm" id="wa-copy-msg">Salin Pesan</button>
       </div>
     </div>
 
-    <div class="sales-sheet-actions sheet-sticky-foot">
-      ${waBtnHtml}
-      <div class="sheet-foot-row">
-        <a href="/kontak.html" class="btn btn-outline btn-sm" id="sheet-to-form">Lanjut ke Form Kontak</a>
-        <a href="${DEALER.phoneHref}" class="btn btn-outline btn-sm">${DEALER.phone}</a>
-      </div>
+    <div class="wa-modal-actions">
+      <button type="button" class="btn btn-outline" id="wa-modal-cancel">Batal</button>
+      ${hasWa
+        ? `<a href="${hasWa}" target="_blank" rel="noopener noreferrer" class="btn btn-wa" id="wa-confirm-go">Lanjut ke WhatsApp</a>`
+        : `<button type="button" class="btn btn-wa" id="wa-confirm-go">Lanjut ke WhatsApp</button>`
+      }
     </div>
   `;
 
-  const previewEl = document.getElementById('sheet-msg-preview');
-  const formLink = document.getElementById('sheet-to-form');
-  const copyBtn = document.getElementById('sheet-copy-btn');
+  const topicSelect = document.getElementById('wa-topic-select');
+  const goBtn = document.getElementById('wa-confirm-go');
+  const cancelBtn = document.getElementById('wa-modal-cancel');
+  const fallbackBox = document.getElementById('wa-modal-fallback');
+  const fallbackForm = document.getElementById('wa-fallback-form');
+  const copyMsgBtn = document.getElementById('wa-copy-msg');
 
-  function syncComposer() {
-    const text = buildMessage();
-    if (previewEl) previewEl.textContent = text;
-    const waBtn = document.getElementById('sheet-wa-btn');
-    if (waBtn) {
-      const nextWa = buildWhatsAppUrl(salesObj.phone, text);
-      if (nextWa) waBtn.href = nextWa;
+  const syncTopic = () => {
+    const topic = topicSelect?.value || defaultTopic;
+    const msg = composeText(topic);
+    const nextUrl = buildWhatsAppUrl(salesObj.whatsapp || salesObj.phone || DEALER.whatsapp, msg);
+    if (nextUrl && goBtn?.tagName === 'A') {
+      goBtn.href = nextUrl;
     }
-    if (formLink) {
-      formLink.href = `/kontak.html?topik=${encodeURIComponent(chosenIntent)}&unit=${encodeURIComponent(chosenUnit)}`;
+    if (fallbackForm) {
+      fallbackForm.href = `/kontak.html?topik=${encodeURIComponent(topic)}`;
     }
+  };
+  syncTopic();
+  topicSelect?.addEventListener('change', syncTopic);
+
+  if (!hasWa && goBtn) {
+    goBtn.addEventListener('click', () => {
+      if (fallbackBox) {
+        fallbackBox.hidden = false;
+        if (!reduced) {
+          gsap.fromTo(fallbackBox, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' });
+        }
+      }
+    });
   }
-  syncComposer();
 
-  sheetBody.querySelectorAll('#sheet-intents .sim-pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      chosenIntent = btn.dataset.intent;
-      sheetBody.querySelectorAll('#sheet-intents .sim-pill-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
-      syncComposer();
-    });
+  copyMsgBtn?.addEventListener('click', async () => {
+    const topic = topicSelect?.value || defaultTopic;
+    const ok = await copyTextToClipboard(composeText(topic));
+    copyMsgBtn.textContent = ok ? 'Pesan Tersalin' : 'Gagal Menyalin';
+    setTimeout(() => { copyMsgBtn.textContent = 'Salin Pesan'; }, 2000);
   });
 
-  sheetBody.querySelectorAll('#sheet-units .sim-pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      chosenUnit = btn.dataset.unit;
-      sheetBody.querySelectorAll('#sheet-units .sim-pill-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
-      syncComposer();
-    });
-  });
+  cancelBtn?.addEventListener('click', closeWaModal);
 
-  copyBtn?.addEventListener('click', async () => {
-    const ok = await copyTextToClipboard(buildMessage());
-    copyBtn.textContent = ok ? 'Pesan Tersalin' : 'Gagal Menyalin';
-    setTimeout(() => { copyBtn.textContent = 'Salin Pesan Konsultasi'; }, 2200);
-  });
-
-  sheetBackdrop.hidden = false;
-  sheet.classList.add('is-open');
-  sheet.setAttribute('aria-hidden', 'false');
+  waBackdrop.hidden = false;
+  waModal.classList.add('is-open');
+  waModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   if (window.__ksLenis) window.__ksLenis.stop();
-  sheetClose?.focus();
+  cancelBtn?.focus();
 }
 
-function closeSheet() {
-  if (!sheet || !sheetBackdrop || !sheet.classList.contains('is-open')) return;
-  sheet.classList.remove('is-open');
-  sheet.setAttribute('aria-hidden', 'true');
-  sheetBackdrop.hidden = true;
+function closeWaModal() {
+  if (!waModal || !waBackdrop || !waModal.classList.contains('is-open')) return;
+  waModal.classList.remove('is-open');
+  waModal.setAttribute('aria-hidden', 'true');
+  waBackdrop.hidden = true;
   document.body.style.overflow = '';
   if (window.__ksLenis) window.__ksLenis.start();
   if (activeCardEl) activeCardEl.focus();
 }
 
-sheetClose?.addEventListener('click', closeSheet);
-sheetBackdrop?.addEventListener('click', closeSheet);
+waClose?.addEventListener('click', closeWaModal);
+waBackdrop?.addEventListener('click', closeWaModal);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && sheet?.classList.contains('is-open')) {
-    closeSheet();
+  if (e.key === 'Escape' && waModal?.classList.contains('is-open')) {
+    closeWaModal();
   }
 });
 
 renderRoster();
+
+// 4B. Gallery Delivery Section (Achievement Serah Terima Unit Ambon)
+const delivGrid = document.getElementById('delivery-grid');
+const delivTabs = Array.from(document.querySelectorAll('#delivery-filters .deliv-tab'));
+
+function renderDeliveryGallery(cat = 'all', animate = false) {
+  if (!delivGrid) return;
+  const items = cat === 'all' ? DELIVERY_GALLERY : DELIVERY_GALLERY.filter((d) => d.category === cat);
+  delivGrid.innerHTML = items.map((d) => `
+    <article class="delivery-card">
+      <div class="delivery-media">
+        <img src="${d.image}" alt="${escapeHtml(d.title)}" width="960" height="720" loading="lazy">
+        <span class="delivery-badge">${escapeHtml(d.model)}</span>
+      </div>
+      <div class="delivery-body">
+        <span class="delivery-cat">${escapeHtml(d.categoryLabel)}</span>
+        <h3>${escapeHtml(d.title)}</h3>
+        <p class="delivery-caption">${escapeHtml(d.caption)}</p>
+        <div class="delivery-foot">
+          <span>Pendamping: <strong>${escapeHtml(d.salesName)}</strong></span>
+          <span>Showroom Passo</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  if (animate && !reduced) {
+    gsap.fromTo(
+      delivGrid.children,
+      { opacity: 0.01, y: 16 },
+      { opacity: 1, y: 0, duration: 0.45, stagger: 0.055, ease: 'power3.out', clearProps: 'transform,opacity' }
+    );
+  }
+}
+
+if (delivGrid) {
+  renderDeliveryGallery('all', false);
+  delivTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.dfilter || 'all';
+      delivTabs.forEach((t) => {
+        const a = t === tab;
+        t.classList.toggle('is-active', a);
+        t.setAttribute('aria-selected', String(a));
+      });
+      renderDeliveryGallery(cat, true);
+    });
+  });
+}
 
 // 5. Interactive 2-Column Single-Showroom Service Scope Selector
 const REGIONS = [
